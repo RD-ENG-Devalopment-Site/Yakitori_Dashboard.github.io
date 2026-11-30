@@ -14,6 +14,7 @@
         let isOpen = false;
         let selectedDataIndex = -1;
         let selectedShiftFilter = 'all';
+        let comparisonBaseline = '';
 
         let trendChart;
         let cycleChart;
@@ -54,7 +55,7 @@
             document.querySelectorAll('tbody').forEach(body => {
                 body.innerHTML = '<tr><td colspan="20" class="p-6 text-center">' + message + '</td></tr>';
             });
-            ['gapComparisonSelect','tableRoundSelect'].forEach(id => {
+            ['gapBaselineSelect','gapComparisonSelect','tableRoundSelect'].forEach(id => {
                 const el = document.getElementById(id);
                 el.innerHTML = '<option value="">ไม่มีข้อมูล</option>';
                 el.disabled = true;
@@ -283,6 +284,7 @@
 
         function refreshShiftView() {
             viewKeys = getVisibleKeys();
+            if (!viewKeys.includes(comparisonBaseline)) comparisonBaseline = '';
             if (!viewKeys.length) { clearDashboard('ยังไม่มีข้อมูลสำหรับกะนี้'); return; }
             document.getElementById('gapComparisonSelect').disabled = false;
             document.getElementById('tableRoundSelect').disabled = false;
@@ -306,15 +308,35 @@
             }
         }
 
+        function getComparisonRoundLabel(key) {
+            const round = isBaselineRecord(key) ? 'กระบวนการเดิม' : `TRIAL ${getTrialLabel(key)}`;
+            return `${round} / SHIFT ${getRecordShift(key)}`;
+        }
+
         function renderGapComparisonOptions() {
-            const select = document.getElementById('gapComparisonSelect');
-            const options = viewKeys.map(key => {
-                const round = isBaselineRecord(key)
-                    ? `กระบวนการเดิม / SHIFT ${getRecordShift(key)}`
-                    : `TRIAL ${getTrialLabel(key)} / SHIFT ${getRecordShift(key)}`;
-                return new Option(`${round} - ${db[key].prod.toFixed(1)}`, key);
-            });
-            select.replaceChildren(...options);
+            const baselineSelect = document.getElementById('gapBaselineSelect');
+            baselineSelect.replaceChildren(new Option('อัตโนมัติ', ''), ...viewKeys.map(key =>
+                new Option(getComparisonRoundLabel(key), key)));
+            baselineSelect.disabled = false;
+            document.getElementById('gapComparisonSelect').replaceChildren(...viewKeys.map(key =>
+                new Option(`${getComparisonRoundLabel(key)} - ${db[key].prod.toFixed(1)}`, key)));
+        }
+
+        function setComparisonBaseline(key) {
+            if (key && !viewKeys.includes(key)) return;
+            comparisonBaseline = key;
+            updateExecutiveComparison(viewKeys[selectedDataIndex]);
+        }
+
+        function updateExecutiveComparison(selectedKey) {
+            if (!selectedKey) return;
+            const defaultBaseline = viewKeys.find(key => getRecordShift(key) === getRecordShift(selectedKey));
+            const baselineKey = comparisonBaseline || defaultBaseline || selectedKey;
+            const baselineSelect = document.getElementById('gapBaselineSelect');
+            baselineSelect.options[0].text = `${getComparisonRoundLabel(defaultBaseline || selectedKey)} (อัตโนมัติ)`;
+            baselineSelect.value = comparisonBaseline;
+            calculateExecutiveSummary(baselineKey, selectedKey);
+            initSummaryCharts(baselineKey, selectedKey);
         }
 
         function setShiftFilter(shift) {
@@ -776,15 +798,7 @@
 
             const baselineProd = Number(baseline.prod) || 0;
             const selectedProd = Number(selected.prod) || 0;
-            const baselineLabel = isBaselineRecord(baselineKey)
-                ? 'การทดลองรอบแรก'
-                : `TRIAL ${getTrialLabel(baselineKey)} / SHIFT ${getRecordShift(baselineKey)}`;
-            const selectedLabel = isBaselineRecord(selectedKey)
-                ? `กระบวนการเดิม / SHIFT ${getRecordShift(selectedKey)}`
-                : `TRIAL ${getTrialLabel(selectedKey)} / SHIFT ${getRecordShift(selectedKey)}`;
-
-            document.getElementById('gap-header-t1').innerText = baselineLabel;
-            document.getElementById('gap-dyn-header').innerText = selectedLabel;
+            document.getElementById('gap-dyn-header').innerText = getComparisonRoundLabel(selectedKey);
 
             let html = '';
             rowsData.forEach(row => {
@@ -822,9 +836,8 @@
             renderTable();
             document.getElementById('header-actual-yield').textContent = actualOutputTarget.toLocaleString();
             document.getElementById('gapComparisonSelect').value = key;
-            calculateExecutiveSummary(sameShift[0] || key, key);
-            initSummaryCharts(sameShift[0] || key, key);
             selectedDataIndex = index;
+            updateExecutiveComparison(key);
 
             let titleText = isBaselineRecord(key)
                 ? 'กระบวนการเดิม'

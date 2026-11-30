@@ -512,13 +512,13 @@
 
             <div class="grid grid-cols-1 gap-6 mb-8">
                 <div class="bg-card rounded-xl border border-[#323248] shadow-lg overflow-hidden flex flex-col">
-                    <div class="p-5 border-b border-[#323248] bg-[#1a1d27] flex justify-between items-start gap-4">
+                    <div class="p-5 border-b border-[#323248] bg-[#1a1d27] flex flex-wrap justify-between items-start gap-4">
                         <div>
                             <h3 class="text-white font-bold text-sm">วิเคราะห์ระยะห่าง (Gap Analysis)</h3>
-                            <p class="text-xs text-[#a1a5b7] mt-1">เปรียบเทียบรอบแรกและรอบที่เลือกกับ Target 120 ไม้/คน/ชั่วโมง • ส่วนต่าง = Actual − Target (ค่าลบคือยังต่ำกว่าเป้าหมาย)</p>
+                            <p class="text-xs text-[#a1a5b7] mt-1">เลือกรอบอ้างอิงในหัวตารางและเลือกรอบเทียบที่ Compare • ส่วนต่าง = Actual − Target (120 ไม้/คน/ชั่วโมง)</p>
                         </div>
                         <div class="flex items-center gap-3 shrink-0">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-[#8b5cf6] font-bold">Compare</span>
+                            <label for="gapComparisonSelect" class="text-[11px] uppercase tracking-[0.2em] text-[#8b5cf6] font-bold">Compare</label>
                             <select id="gapComparisonSelect" onchange="selectIteration(this.value)" class="bg-[#151521] border border-[#323248] text-white text-sm rounded-lg px-3 py-2 outline-none focus:border-[#8b5cf6] min-w-[190px]"></select>
                         </div>
                     </div>
@@ -528,9 +528,13 @@
                                 <tr class="bg-[#151521] text-xs uppercase tracking-wider text-[#a1a5b7] border-b border-[#323248]">
                                     <th class="p-3 font-bold text-white">สายงาน</th>
                                     <th class="p-3 font-medium text-center border-l border-[#323248]">เป้าหมาย</th>
-                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#009ef7] bg-[rgba(0,158,247,0.05)]" id="gap-header-t1">การทดลองรอบแรก</th>
-                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#f1416c]">ส่วนต่าง (รอบแรก)</th>
-                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#f1416c]">GAP % (รอบแรก)</th>
+                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#009ef7] bg-[rgba(0,158,247,0.05)]" id="gap-header-t1">
+                                        <select id="gapBaselineSelect" aria-label="รอบอ้างอิง" onchange="setComparisonBaseline(this.value)" class="bg-[#151521] border border-[#323248] text-[#009ef7] rounded-lg px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#009ef7]" disabled>
+                                            <option value="">รอบอ้างอิง</option>
+                                        </select>
+                                    </th>
+                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#f1416c]">ส่วนต่าง (อ้างอิง)</th>
+                                    <th class="p-3 font-medium text-center border-l border-[#323248] text-[#f1416c]">GAP % (อ้างอิง)</th>
                                     <th class="p-3 font-medium text-center border-l border-[#323248] text-[#8b5cf6] bg-[rgba(139,92,246,0.05)]" id="gap-dyn-header">ล่าสุด</th>
                                     <th class="p-3 font-medium text-center border-l border-[#323248] text-[#8b5cf6]">ส่วนต่าง</th>
                                     <th class="p-3 font-medium text-center border-l border-[#323248] text-[#8b5cf6]">GAP %</th>
@@ -547,6 +551,6 @@
     </main>
 
     <script src="yakitori-runtime.js?v=20260916-02"></script>
-<script src="bb-skin-dashboard.js?v=20261130-01"></script>
+<script src="bb-skin-dashboard.js?v=20261130-02"></script>
 </body>
 </html>

@@ -143,6 +143,7 @@ async function run() {
             assert.match(await dashboard.locator('#table-summary-target').innerText(), file.startsWith('BL') ? /130/ : /120/);
             if (file === 'BB Skin Dashboard.html') {
                 const compare = dashboard.locator('#gapComparisonSelect');
+                const baseline = dashboard.locator('#gapBaselineSelect');
                 const assertSelected = async (shift, productivity) => {
                     assert.equal(await compare.inputValue(), '1_' + shift);
                     assert.match(await dashboard.locator('#selectedIterText').innerText(), new RegExp('Shift ' + shift));
@@ -158,11 +159,19 @@ async function run() {
                 await dashboard.locator('#iterPickerBtn').click();
                 await dashboard.locator('#dropdownList button').filter({ hasText: 'Shift B' }).click();
                 await assertSelected('B', 77.6);
+                await baseline.selectOption('1_A');
+                await assertSelected('B', 77.6);
+                assert.equal(await dashboard.locator('#val-t1-prod').innerText(), '40.7');
+                assert.equal(await dashboard.locator('#executiveGapTableBody td').nth(2).innerText(), '40.7');
+                assert.deepEqual(await dashboard.evaluate(() => prodJourneyChart.data.datasets[0].data), [40.7, 77.6, 120]);
                 await dashboard.setViewportSize({ width: 390, height: 844 });
                 await compare.selectOption('1_A');
                 await assertSelected('A', 40.7);
+                assert.equal(await baseline.inputValue(), '1_A');
                 await dashboard.locator('#shiftFilterSelect').selectOption('B');
                 await assertSelected('B', 77.6);
+                assert.equal(await baseline.inputValue(), '');
+                assert.equal(await dashboard.locator('#val-t1-prod').innerText(), '77.6');
                 console.log('PASS BB Skin Compare: KPI, cards, charts and Gap table follow both round pickers');
             }
             await dashboard.evaluate(() => setShiftFilter('B'));
