@@ -491,7 +491,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 <div class="bg-card rounded-xl p-6 border border-[#323248] shadow-lg flex flex-col">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-white font-bold text-sm">Productivity & Efficiency Journey (Focus: เดิม vs Best vs Target)</h3>
+                        <h3 class="text-white font-bold text-sm">Productivity & Efficiency Journey (Baseline vs Selected vs Target)</h3>
                         <span class="text-xs text-[#f1416c] bg-[rgba(241,65,108,0.1)] px-2 py-1 rounded border border-[rgba(241,65,108,0.2)]" id="chart-target-badge">Target: 120 ไม้/คน/ชั่วโมง</span>
                     </div>
                     <div class="h-[250px] w-full relative flex-1">
@@ -519,7 +519,7 @@
                         </div>
                         <div class="flex items-center gap-3 shrink-0">
                             <span class="text-[11px] uppercase tracking-[0.2em] text-[#8b5cf6] font-bold">Compare</span>
-                            <select id="gapComparisonSelect" onchange="setGapComparison(this.value)" class="bg-[#151521] border border-[#323248] text-white text-sm rounded-lg px-3 py-2 outline-none focus:border-[#8b5cf6] min-w-[190px]"></select>
+                            <select id="gapComparisonSelect" onchange="selectIteration(this.value)" class="bg-[#151521] border border-[#323248] text-white text-sm rounded-lg px-3 py-2 outline-none focus:border-[#8b5cf6] min-w-[190px]"></select>
                         </div>
                     </div>
                     <div class="overflow-x-auto flex-1">
@@ -547,6 +547,6 @@
     </main>
 
     <script src="yakitori-runtime.js?v=20260916-02"></script>
-<script src="bb-skin-dashboard.js?v=20260930-01"></script>
+<script src="bb-skin-dashboard.js?v=20261130-01"></script>
 </body>
 </html>

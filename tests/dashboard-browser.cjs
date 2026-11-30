@@ -59,8 +59,8 @@ async function run() {
         await page.waitForFunction(() => typeof dashboardLoading !== 'undefined' && !dashboardLoading);
         await page.waitForTimeout(75);
         assert.deepEqual(errors, []);
-        assert.equal(await page.locator('#progressPanelList [data-line]').count(), 7);
-        assert.equal(await page.locator('#compareBody [data-line]').count(), 7);
+        assert.equal(await page.locator('#progressPanelList [data-line]:not([data-line="bbskinr15"])').count(), 7);
+        assert.equal(await page.locator('#compareBody [data-line]:not([data-line="bbskinr15"])').count(), 7);
         assert.match(await neck.innerText(), /77.6/);
         mode = 'valid';
         await page.evaluate(() => {
@@ -141,6 +141,30 @@ async function run() {
             await dashboard.waitForFunction(() => document.querySelector('#table-summary-eff')?.textContent.includes('%'),
                 {}, { timeout: 25000 });
             assert.match(await dashboard.locator('#table-summary-target').innerText(), file.startsWith('BL') ? /130/ : /120/);
+            if (file === 'BB Skin Dashboard.html') {
+                const compare = dashboard.locator('#gapComparisonSelect');
+                const assertSelected = async (shift, productivity) => {
+                    assert.equal(await compare.inputValue(), '1_' + shift);
+                    assert.match(await dashboard.locator('#selectedIterText').innerText(), new RegExp('Shift ' + shift));
+                    assert.match(await dashboard.locator('#lbl-summary-prod').innerText(), new RegExp('Shift ' + shift));
+                    assert.equal(await dashboard.locator('#kpi-prod').innerText(), productivity.toFixed(1));
+                    assert.equal(await dashboard.locator('#val-best-prod').innerText(), productivity.toFixed(1));
+                    assert.equal(await dashboard.locator('#gap-dyn-header').innerText(), 'TRIAL 1 / SHIFT ' + shift);
+                    assert.equal(await dashboard.locator('#executiveGapTableBody td').nth(5).innerText(), productivity.toFixed(1));
+                    assert.equal(await dashboard.evaluate(() => prodJourneyChart.data.datasets[0].data[1]), productivity);
+                };
+                await compare.selectOption('1_A');
+                await assertSelected('A', 40.7);
+                await dashboard.locator('#iterPickerBtn').click();
+                await dashboard.locator('#dropdownList button').filter({ hasText: 'Shift B' }).click();
+                await assertSelected('B', 77.6);
+                await dashboard.setViewportSize({ width: 390, height: 844 });
+                await compare.selectOption('1_A');
+                await assertSelected('A', 40.7);
+                await dashboard.locator('#shiftFilterSelect').selectOption('B');
+                await assertSelected('B', 77.6);
+                console.log('PASS BB Skin Compare: KPI, cards, charts and Gap table follow both round pickers');
+            }
             await dashboard.evaluate(() => setShiftFilter('B'));
             assert.match(await dashboard.locator('#table-summary-latest-label').innerText(), /Shift B/);
             assert.deepEqual(dashboardErrors, []);

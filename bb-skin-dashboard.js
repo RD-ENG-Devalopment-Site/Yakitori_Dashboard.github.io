@@ -14,7 +14,6 @@
         let isOpen = false;
         let selectedDataIndex = -1;
         let selectedShiftFilter = 'all';
-        let baselineKey = null;
 
         let trendChart;
         let cycleChart;
@@ -30,7 +29,6 @@
         if (window.Chart) Chart.defaults.font.family = "'Sarabun', sans-serif";
 
         let bestTrialKey = "38"; 
-        let gapComparisonKey = null;
 
         // ==========================================
         // 🌟 Web App URL
@@ -123,11 +121,6 @@
             keys.length = 0; 
             allSheetKeys.forEach(k => keys.push(k));
 
-            bestTrialKey = findBestTrialKey();
-            gapComparisonKey = bestTrialKey;
-
-            baselineKey = keys.find(isBaselineRecord) || keys[0];
-
             let maxYield = Math.max(...keys.map(k => db[k] ? Number(db[k].total) : 0));
             if (maxYield === -Infinity) maxYield = 0;
             document.getElementById('header-max-yield').innerHTML = `${maxYield.toLocaleString()} <span class="text-xs font-normal text-[#6b7280]">ไม้/ชม.</span>`;
@@ -136,9 +129,6 @@
             syncShiftFilterSelect();
             refreshShiftView();
             updateLatestHeaderMetrics();
-
-            let defaultKey = getVisibleKeys().slice(-1)[0] || baselineKey || keys[keys.length - 1] || "เดิม";
-            selectIteration(defaultKey); 
         }
 
         function toggleDropdown() {
@@ -271,17 +261,6 @@
             });
         }
 
-        function getSummaryBaselineKey() {
-            const visibleKeys = getVisibleKeys();
-            if (gapComparisonKey && db[gapComparisonKey]) {
-                return visibleKeys.find(k => getRecordShift(k) === getRecordShift(gapComparisonKey)) || visibleKeys[0];
-            }
-            const shift = String(selectedShiftFilter || 'all').trim().toUpperCase();
-            if (!visibleKeys.length) return baselineKey || keys[0] || "เดิม";
-            if (shift === 'B') return visibleKeys[0];
-            return keys.find(isBaselineRecord) || visibleKeys[0] || keys[0] || "เดิม";
-        }
-
         function getCompareGapPercent(baseValue, selectedValue, inverse = false) {
             const base = Number(baseValue) || 0;
             const selected = Number(selectedValue) || 0;
@@ -308,9 +287,6 @@
             document.getElementById('gapComparisonSelect').disabled = false;
             document.getElementById('tableRoundSelect').disabled = false;
             bestTrialKey = findBestTrialKey(viewKeys);
-            gapComparisonKey = (viewKeys.includes(gapComparisonKey) ? gapComparisonKey : bestTrialKey);
-            const summaryBaselineKey = getSummaryBaselineKey();
-
             chartLabels = viewKeys.map(k => {
                 const trial = getTrialLabel(k);
                 return String(selectedShiftFilter).toUpperCase() === "ALL" && !isBaselineRecord(k)
@@ -319,11 +295,9 @@
             });
             chartData = viewKeys.map(k => db[k] ? Number(db[k].prod) || 0 : 0);
             renderList();
-            renderTable();
             initCharts();
-            syncGapComparisonSelect();
-            calculateExecutiveSummary(summaryBaselineKey, gapComparisonKey);
-            initSummaryCharts(summaryBaselineKey, gapComparisonKey);
+            renderGapComparisonOptions();
+            selectIteration(viewKeys[viewKeys.length - 1]);
         }
         function syncShiftFilterSelect() {
             const select = document.getElementById('shiftFilterSelect');
@@ -332,45 +306,20 @@
             }
         }
 
-        function syncGapComparisonSelect() {
+        function renderGapComparisonOptions() {
             const select = document.getElementById('gapComparisonSelect');
-            if (!select) return;
-
-            const visibleKeys = getVisibleKeys();
-            const compareKeys = visibleKeys.filter(k => !isBaselineRecord(k));
-            const fallbackKey = compareKeys[compareKeys.length - 1] || visibleKeys[visibleKeys.length - 1] || baselineKey || keys[keys.length - 1] || "เดิม";
-
-            if (!compareKeys.length) {
-                select.innerHTML = '<option value="">No data</option>';
-                select.value = '';
-                gapComparisonKey = fallbackKey;
-                return;
-            }
-
-            const currentKey = compareKeys.includes(gapComparisonKey) ? gapComparisonKey : (compareKeys.includes(bestTrialKey) ? bestTrialKey : fallbackKey);
-            gapComparisonKey = currentKey;
-
-            select.innerHTML = compareKeys.map(k => {
-                const record = db[k] || {};
-                const label = 'TRIAL ' + getTrialLabel(k) + ' / SHIFT ' + getRecordShift(k) + ' - ' + Number(record.prod || 0).toFixed(1);
-                return '<option value="' + k + '">' + label + '</option>';
-            }).join('');
-            select.value = currentKey;
+            const options = viewKeys.map(key => {
+                const round = isBaselineRecord(key)
+                    ? `กระบวนการเดิม / SHIFT ${getRecordShift(key)}`
+                    : `TRIAL ${getTrialLabel(key)} / SHIFT ${getRecordShift(key)}`;
+                return new Option(`${round} - ${db[key].prod.toFixed(1)}`, key);
+            });
+            select.replaceChildren(...options);
         }
 
         function setShiftFilter(shift) {
             selectedShiftFilter = String(shift || 'all').trim().toUpperCase() === 'ALL' ? 'all' : String(shift).toUpperCase();
             syncShiftFilterSelect();
-            refreshShiftView();
-            const nextKey = getVisibleKeys().slice(-1)[0];
-            if (nextKey) {
-                selectIteration(nextKey);
-            }
-        }
-
-        function setGapComparison(key) {
-            if (!key) return;
-            gapComparisonKey = key;
             refreshShiftView();
         }
         function renderList() {
@@ -813,21 +762,12 @@
 
             renderExecutiveGapTable(baselineKey, selectedKey);
         }
-        function renderExecutiveGapTable(baselineKeyParam, selectedKeyParam) {
+        function renderExecutiveGapTable(baselineKey, selectedKey) {
             const tableBody = document.getElementById('executiveGapTableBody');
             if(!tableBody) return;
 
-            const visibleKeys = getVisibleKeys();
-            if(!visibleKeys.length) return;
-
-            const baselineKey = (baselineKeyParam && db[baselineKeyParam]) ? baselineKeyParam : visibleKeys[0];
-            const selectedKey = (selectedKeyParam && db[selectedKeyParam])
-                ? selectedKeyParam
-                : (gapComparisonKey && db[gapComparisonKey]
-                    ? gapComparisonKey
-                    : (bestTrialKey && db[bestTrialKey] ? bestTrialKey : visibleKeys[visibleKeys.length - 1]));
             const baseline = db[baselineKey];
-            const selected = db[selectedKey] || baseline;
+            const selected = db[selectedKey];
             if(!baseline || !selected) return;
 
             const rowsData = [
@@ -840,7 +780,7 @@
                 ? 'การทดลองรอบแรก'
                 : `TRIAL ${getTrialLabel(baselineKey)} / SHIFT ${getRecordShift(baselineKey)}`;
             const selectedLabel = isBaselineRecord(selectedKey)
-                ? 'ล่าสุด'
+                ? `กระบวนการเดิม / SHIFT ${getRecordShift(selectedKey)}`
                 : `TRIAL ${getTrialLabel(selectedKey)} / SHIFT ${getRecordShift(selectedKey)}`;
 
             document.getElementById('gap-header-t1').innerText = baselineLabel;
@@ -872,7 +812,8 @@
         }
         function selectIteration(key) {
             const data = db[key];
-            if(!data) return;
+            const index = viewKeys.indexOf(key);
+            if (!data || index === -1) return;
             const sameShift = keys.filter(k => getRecordShift(k) === getRecordShift(key));
             const first = db[sameShift[0]] || data;
             actualBaseline = { ...first.cycle_detail };
@@ -880,11 +821,10 @@
             tableShiftFilter = getRecordShift(key);
             renderTable();
             document.getElementById('header-actual-yield').textContent = actualOutputTarget.toLocaleString();
-            gapComparisonKey = key;
-            syncGapComparisonSelect();
+            document.getElementById('gapComparisonSelect').value = key;
             calculateExecutiveSummary(sameShift[0] || key, key);
             initSummaryCharts(sameShift[0] || key, key);
-            selectedDataIndex = viewKeys.indexOf(key);
+            selectedDataIndex = index;
 
             let titleText = isBaselineRecord(key)
                 ? 'กระบวนการเดิม'
