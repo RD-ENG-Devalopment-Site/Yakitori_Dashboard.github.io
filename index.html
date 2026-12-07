@@ -159,7 +159,8 @@
         #menu-bl a,
         #menu-gizzard a,
         #menu-bb-skin a,
-        #menu-neck-skin a {
+        #menu-neck-skin a,
+        #menu-other-information a {
             padding-top: 6px;
             padding-bottom: 6px;
             font-size: 11px;
@@ -239,13 +240,19 @@
                 </a>
             </div>
             <div>
-                <a href="YakitoriSpeedCost.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M0 0h1v15h15v1H0z"/>
-                        <path d="M2 10h2v4H2zM6 6h2v8H6zM10 3h2v11h-2zM14 8h2v6h-2z" transform="scale(.875) translate(.5 .5)"/>
-                    </svg>
-                    <span class="font-medium text-sm">Speed &amp; Cost 2026</span>
-                </a>
+                <button type="button" aria-controls="menu-other-information" aria-expanded="false" onclick="toggleMenu('menu-other-information', 'icon-other-information')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1a6 6 0 1 1 0 12A6 6 0 0 1 8 2z"/>
+                            <path d="M8 7a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 7zm0-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                        <span class="font-medium text-sm">Other information</span>
+                    </div>
+                    <svg id="icon-other-information" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="menu-other-information" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1" inert>
+                    <a href="YakitoriSpeedCost.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Speed &amp; Cost 2026</a>
+                </div>
             </div>
             <div>
                 <button onclick="toggleMenu('menu-data-recording-hub', 'icon-data-recording-hub')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group" aria-label="Data Recording Hub">
@@ -479,14 +486,16 @@
         function toggleMenu(menuId, iconId) {
             const menu = document.getElementById(menuId);
             const icon = document.getElementById(iconId);
+            const expanded = menu.classList.toggle('open');
+            icon.classList.toggle('rotate-180', expanded);
+            syncMenuDisclosure(menu, expanded);
+        }
 
-            if (menu.classList.contains('open')) {
-                menu.classList.remove('open');
-                icon.classList.remove('rotate-180');
-            } else {
-                menu.classList.add('open');
-                icon.classList.add('rotate-180');
-            }
+        function syncMenuDisclosure(menu, expanded) {
+            const trigger = menu.previousElementSibling;
+            if (trigger?.getAttribute('aria-controls') !== menu.id) return;
+            trigger.setAttribute('aria-expanded', String(expanded));
+            menu.inert = !expanded;
         }
 
         function setSidebarCollapsed(collapsed) {
@@ -496,7 +505,10 @@
             if (!button || !icon) return;
 
             if (collapsed) {
-                document.querySelectorAll('#appSidebar .sidebar-dropdown.open').forEach(menu => menu.classList.remove('open'));
+                document.querySelectorAll('#appSidebar .sidebar-dropdown.open').forEach(menu => {
+                    menu.classList.remove('open');
+                    syncMenuDisclosure(menu, false);
+                });
                 document.querySelectorAll('#appSidebar [id^="icon-"]').forEach(menuIcon => menuIcon.classList.remove('rotate-180'));
             }
 
