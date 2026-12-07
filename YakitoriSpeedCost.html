@@ -42,6 +42,77 @@ button:hover{border-color:var(--machine)}
 .machine{color:var(--machine)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:currentColor}
 .overview{margin-bottom:22px;padding:20px 22px}
+.decision{margin-bottom:22px}
+.decision .head p{max-width:76ch}
+.decision-table{
+  margin:0;
+  width:100%;
+  table-layout:fixed;
+  font-size:14px;
+}
+.decision-table th,.decision-table td{
+  text-align:left;
+  vertical-align:top;
+  overflow-wrap:anywhere;
+}
+.decision-table thead th{font-weight:600}
+.decision-table thead th:first-child{width:15%}
+.decision-table thead th:last-child{width:23%}
+.decision-table tr:last-child>*{border-bottom:0}
+.decision-table .category-name{
+  border:0;
+  background:transparent;
+  min-height:32px;
+  padding:0;
+  text-align:left;
+  color:#8bd3ff;
+}
+.decision-table .category-name:hover{color:var(--ink)}
+.decision-table .category-name small{color:var(--muted)}
+.decision-pair{display:grid;gap:4px}
+.decision-value,.decision-state{display:block}
+.decision-coverage{display:block;margin-top:6px;color:var(--muted)}
+.decision-basis{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 26px;
+  margin:16px 0 20px;
+  padding:0;
+}
+.decision-basis dt{font-weight:600;color:var(--ink)}
+.decision-basis dd{margin:3px 0 0;color:var(--muted)}
+.record-source{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+.decision-attention{color:#ffd68a}
+@media(max-width:1000px){
+  .decision-table,.decision-table tbody{display:block}
+  .decision-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    clip-path:inset(50%);
+    overflow:hidden;
+  }
+  .decision-table tbody tr{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px 16px;
+    padding:14px 18px;
+    border-top:1px solid var(--line);
+  }
+  .decision-table tbody tr>*{padding:0;border:0}
+  .decision-table tbody th,.decision-table tbody td:last-child{grid-column:1/-1}
+  .decision-table td::before{
+    content:attr(data-label);
+    display:block;
+    margin-bottom:4px;
+    font-weight:600;
+    color:var(--muted);
+  }
+}
+@media(max-width:560px){
+  .decision-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 14px}
+  .decision-basis{grid-template-columns:minmax(0,1fr)}
+}
 .overview .head{padding:0 0 20px}
 .overview .legend{margin:0}
 .overview-chart{position:relative;display:flex;margin:12px 0 0 42px;--height:210px}
@@ -216,6 +287,29 @@ nav a:last-child{max-width:100px;text-align:right}
 <label>กะผลิต<select id="shift"><option value="">ทุกกะ</option><option>A</option><option>B</option></select></label>
 <label>เรียงตาม<select id="sort"><option value="type">ประเภทสินค้า</option><option value="low">ส่วนต่างต้นทุน ต่ำไปสูง</option><option value="high">ส่วนต่างต้นทุน สูงไปต่ำ</option></select></label>
 </div>
+<section class="card decision" aria-labelledby="decisionTitle">
+  <div class="head">
+    <div>
+      <h2 id="decisionTitle">สรุปเพื่อการตัดสินใจราย SKU</h2>
+      <p>ไม้ดีหลังแพ็ค/ชม. ใช้จำนวนไม้ที่ผ่านเกณฑ์หลังแพ็คและเวลาผลิตจริงช่วงเดียวกัน</p>
+      <p>ตัวกรองกลุ่มและกะใช้กับข้อมูลฝั่งคน ฝั่งเครื่องมีหนึ่งค่าต่อ SKU</p>
+    </div>
+    <a href="#overviewTitle">ไปที่กราฟต้นทุน</a>
+  </div>
+  <table class="decision-table" role="table" aria-labelledby="decisionTitle">
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader">SKU / สินค้า</th>
+      <th scope="col" role="columnheader">ไม้ดีหลังแพ็ค/ชม.</th>
+      <th scope="col" role="columnheader">Target (ไม้ดีหลังแพ็ค/ชม.)</th>
+      <th scope="col" role="columnheader">ส่วนต่างจากเป้า (ไม้ดี/ชม.)</th>
+      <th scope="col" role="columnheader">กำลังผลิตเครื่องตามแหล่งข้อมูล (ไม้/ชม.)</th>
+      <th scope="col" role="columnheader">ต้นทุน (บาท/กก. FG)</th>
+      <th scope="col" role="columnheader">YIELD (%)</th>
+      <th scope="col" role="columnheader">สถานะ / เหตุผล</th>
+    </tr></thead>
+    <tbody id="decisionRows" role="rowgroup"></tbody>
+  </table>
+</section>
 <section class="card overview" aria-labelledby="overviewTitle">
   <div class="head">
     <div>
@@ -259,7 +353,7 @@ nav a:last-child{max-width:100px;text-align:right}
 <div id="rows"></div>
 <div class="note">กดแถวสินค้าเพื่อเปิดหรือพับตารางเปรียบเทียบและผลรายกะ เครื่องหมาย — หมายถึงยังขาดข้อมูล</div>
 </section>
-<footer>ข้อมูลจาก SP Y ทุกอย่าง.xlsx (Sheet1) ใช้ต้นทุนที่บันทึกไว้ในหน่วยบาท/กก. FG ตามที่ระบุ ค่าเฉลี่ยฝั่งคนให้น้ำหนักเท่ากันทุกกลุ่มและกะที่มีข้อมูลในแต่ละตัวชี้วัด ส่วนเครื่องใช้ค่าเดียวต่อ SKU
+<footer>ข้อมูลจาก SP Y ทุกอย่าง.xlsx (Sheet1) ใช้ต้นทุนที่บันทึกไว้ในหน่วยบาท/กก. FG ฝั่งคนเป็นค่าเฉลี่ยเลขคณิตของข้อมูลแต่ละกะที่เลือก ฝั่งเครื่องใช้ค่าเดียวต่อ SKU
 </footer>
 </main>
 <script>
@@ -280,6 +374,7 @@ const products = [
 const byId = id => document.getElementById(id);
 const format = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const number = value => Number.isFinite(value) ? format.format(value) : "—";
+const yieldText = value => Number.isFinite(value) ? number(value)+"%" : "—";
 const signed = value => Number.isFinite(value) && value > 0 ? "+" + number(value) : number(value);
 const difference = (machine, person) => Number.isFinite(person) ? machine - person : null;
 function relativePercentage(delta, person) {
@@ -296,10 +391,12 @@ function mean(values) {
   const valid = values.filter(Number.isFinite);
   return valid.length ? valid.reduce((sum,value)=>sum+value,0)/valid.length : null;
 }
+function matchesSelectedShift({group,shift}) {
+  return (!byId("group").value || group === byId("group").value) &&
+    (!byId("shift").value || shift === byId("shift").value);
+}
 function compare(product) {
-  const records = product.manual.filter(row =>
-    (!byId("group").value || row.group === byId("group").value) &&
-    (!byId("shift").value || row.shift === byId("shift").value));
+  const records = product.manual.filter(matchesSelectedShift);
   const [,speed,yieldRate,cost] = product.machine;
   const machine = {speed,yieldRate,cost};
   const person = {
@@ -308,6 +405,61 @@ function compare(product) {
     cost:mean(records.map(row=>row.metrics[2]))
   };
   return {product,records,person,machine,diff:difference(cost,person.cost)};
+}
+function packedAssessment(product) {
+  // Optional verified after-packing data only. Target and machine are good sticks per elapsed hour.
+  // Manual observations use good sticks and production hours measured in the same run.
+  const {target,machine,manual=[]} = product.packedOutput ?? {};
+  const isQuantity = value => Number.isFinite(value) && value>=0;
+  const observations = manual.filter(matchesSelectedShift).filter(row=>
+    isQuantity(row.goodSticks) && Number.isFinite(row.productionHours) && row.productionHours>0);
+  const hours = observations.reduce((sum,row)=>sum+row.productionHours,0);
+  const sticks = observations.reduce((sum,row)=>sum+row.goodSticks,0);
+  const targetRate = isQuantity(target) ? target : null;
+  function assess(rate) {
+    if (!isQuantity(rate)) return {actual:null,gap:null,status:"รอข้อมูล"};
+    if (targetRate===null) return {actual:rate,gap:null,status:"รอ Target"};
+    const gap = rate-targetRate;
+    return {actual:rate,gap,status:gap>=0 ? "ผ่าน" : "ต่ำกว่าเป้า"};
+  }
+  return {target:targetRate,person:assess(hours>0 ? sticks/hours : null),machine:assess(machine)};
+}
+
+const costReviewSku = "111356201";
+function costReview({product,person,machine}) {
+  if (product.sku===costReviewSku) return "ตรวจฐานต้นทุนและเงื่อนไขทดลอง";
+  if (![person.cost,machine.cost,person.yieldRate,machine.yieldRate].every(Number.isFinite)) {
+    return "รอข้อมูล Yield หรือต้นทุน";
+  }
+  return "รอตรวจฐานเทียบต้นทุนและ Yield";
+}
+
+function renderDecisionTable(rows) {
+  const pair = (person,machine)=>'<span class="decision-pair"><span class="person">คน '+person+
+    '</span><span class="machine">เครื่อง '+machine+'</span></span>';
+  const cell = (label,content)=>'<td role="cell" data-label="'+label+'">'+content+'</td>';
+  byId("decisionRows").innerHTML = rows.map(item=>{
+    const {product,person,machine,records} = item;
+    const packed = packedAssessment(product);
+    const actual = result => result.actual===null ? "รอข้อมูล" : number(result.actual);
+    const capacityStatus = packed.person.status===packed.machine.status
+      ? packed.person.status : pair(packed.person.status,packed.machine.status);
+    const coverage = records.length+' จาก '+product.manual.length+' กะฝั่งคนในไฟล์';
+    const limited = records.length===1 || product.manual.length===1 ? ' · ข้อมูลจำกัด' : '';
+    const status = '<span class="decision-state"><strong>กำลังผลิต</strong> '+capacityStatus+'</span>'+
+      '<span class="decision-state decision-attention"><strong>ต้นทุน</strong> '+costReview(item)+'</span>'+
+      '<small class="decision-coverage">'+coverage+limited+'</small>';
+    return '<tr role="row" data-decision-sku="'+product.sku+'">'+
+      '<th scope="row" role="rowheader"><button type="button" class="category-name" data-product="'+product.sku+'">'+
+      product.label+'<small>'+product.sku+'</small></button></th>'+
+      cell("ไม้ดีหลังแพ็ค/ชม.",pair(actual(packed.person),actual(packed.machine)))+
+      cell("Target (ไม้ดีหลังแพ็ค/ชม.)",packed.target===null ? "รอ Target" : number(packed.target))+
+      cell("ส่วนต่างจากเป้า (ไม้ดี/ชม.)",pair(signed(packed.person.gap),signed(packed.machine.gap)))+
+      cell("กำลังผลิตเครื่องตามแหล่งข้อมูล (ไม้/ชม.)",number(product.machine[0]))+
+      cell("ต้นทุน (บาท/กก. FG)",pair(number(person.cost),number(machine.cost)))+
+      cell("YIELD (%)",pair(yieldText(person.yieldRate),yieldText(machine.yieldRate)))+
+      cell("สถานะ / เหตุผล",status)+'</tr>';
+  }).join('');
 }
 function bar(value,kind,max,diverging=false) {
   const width = Number.isFinite(value) ? Math.abs(value)/max*(diverging?50:100) : 0;
@@ -356,6 +508,7 @@ function openProductDetails(event) {
 }
 byId("overviewChart").addEventListener("click",openProductDetails);
 byId("diffOverviewRows").addEventListener("click",openProductDetails);
+byId("decisionRows").addEventListener("click",openProductDetails);
 
 function renderDiffScale(id, values) {
   const valid = values.filter(Number.isFinite);
@@ -422,6 +575,7 @@ function render() {
     if (a.diff===null || b.diff===null) return Number(a.diff===null)-Number(b.diff===null);
     return order==="low" ? a.diff-b.diff : b.diff-a.diff;
   });
+  renderDecisionTable(rows);
   renderOverview(rows);
   renderDiffOverview(rows);
   const comparable = rows.filter(r=>r.diff!==null);
@@ -429,7 +583,7 @@ function render() {
   const manual = comparable.filter(r=>r.diff>0).length;
   const equal = comparable.length-cheaper-manual;
   byId("insight").textContent = comparable.length
-    ? 'เทียบต้นทุนได้ '+comparable.length+' จาก '+rows.length+' SKU ตามตัวกรอง คนมีต้นทุนต่ำกว่า '+manual+' SKU และเครื่องต่ำกว่า '+cheaper+' SKU'+(equal?' เท่ากัน '+equal+' SKU':'')
+    ? 'มีตัวเลขต้นทุนทั้งสองฝั่ง '+comparable.length+' จาก '+rows.length+' SKU ค่าที่บันทึกไว้ฝั่งคนต่ำกว่า '+manual+' SKU และฝั่งเครื่องต่ำกว่า '+cheaper+' SKU'+(equal?' เท่ากัน '+equal+' SKU':'')
     : 'กลุ่มและกะที่เลือกยังไม่มีข้อมูลคนสำหรับเทียบต้นทุน ลองเลือกกลุ่มหรือกะอื่น';
   const maxValue = Math.max(1,...rows.map(r=>gapMode?Math.abs(r.diff??0):Math.max(r.machine.cost,r.person.cost??0)));
   const step = maxValue>100 ? 25 : 5;
@@ -464,15 +618,34 @@ function detailTables(item) {
   }).join('');
   const shifts = item.records.map(row=>{
     const [speed,yieldRate,cost] = row.metrics;
-    return '<tr><th scope="row">'+row.group+' / '+row.shift+'</th><td>'+number(speed)+'</td>'+
-      '<td>'+number(yieldRate)+'%</td><td>'+number(cost)+'</td></tr>';
+    return '<tr><th scope="row">'+row.group+' / '+row.shift+
+      '<small class="record-source">Sheet1!'+row.source+'</small></th><td>'+number(speed)+'</td>'+
+      '<td>'+yieldText(yieldRate)+'</td><td>'+number(cost)+'</td></tr>';
   }).join('');
   const shiftTable = shifts
     ? '<table aria-label="ข้อมูลคนรายกลุ่มและกะ"><thead><tr><th>กลุ่ม / กะ</th><th>ไม้/MH</th><th>YIELD</th><th>บาท/กก. FG</th></tr></thead><tbody>'+shifts+'</tbody></table>'
     : '<p>ไม่มีข้อมูลคนในกลุ่มและกะที่เลือก</p>';
   return '<div class="content"><p>'+item.product.name+' · ข้อมูลคน '+item.records.length+' กะ</p>'+
+    evidenceDetails(item)+
     '<table aria-label="เปรียบเทียบคนกับเครื่อง"><thead><tr><th>ตัวชี้วัด</th><th>คน</th><th>เครื่อง</th><th>Diff</th></tr></thead>'+
     '<tbody>'+comparison+'</tbody></table><h3>ข้อมูลคนรายกลุ่มและกะ</h3>'+shiftTable+'</div>';
+}
+function evidenceDetails({product,records}) {
+  const machineLocation = "Sheet1!"+product.source;
+  const hourlyLocation = "Sheet1!"+product.source.split(":")[0];
+  const review = product.sku===costReviewSku
+    ? '<p class="decision-attention">ตรวจฐานต้นทุนและเงื่อนไขทดลอง เครื่อง 216.48 เทียบกับคน 25.49 บาท/กก. FG จาก G1 กะ A ในไฟล์ต้นทาง</p>'
+    : '';
+  return '<h3>แหล่งข้อมูลและฐานเทียบ</h3><dl class="decision-basis">'+
+    '<div><dt>แหล่งข้อมูล</dt><dd>SP Y ทุกอย่าง.xlsx · Sheet1</dd></div>'+
+    '<div><dt>ฝั่งเครื่อง</dt><dd>'+machineLocation+' · 1 ค่าต่อ SKU รอข้อมูลกะและรอบของเครื่อง</dd></div>'+
+    '<div><dt>กำลังผลิตเครื่องตามแหล่งข้อมูล</dt><dd>'+number(product.machine[0])+
+    ' ไม้/ชม. · '+hourlyLocation+' · รอยืนยันจุดนับไม้ดีหลังแพ็ค</dd></div>'+
+    '<div><dt>ฝั่งคน</dt><dd>'+records.length+' กะตามตัวกรอง จาก '+product.manual.length+
+    ' กะในไฟล์ ดูพิกัดเซลล์ในตารางรายกะด้านล่าง</dd></div>'+
+    '<div><dt>ฐานต้นทุนและ Yield</dt><dd>คนใช้ค่าเฉลี่ยเลขคณิตของกะที่มีข้อมูล เครื่องใช้ค่าจากไฟล์โดยตรง รอต้นทุนรวมและ กก. FG ของรอบเดียวกันสำหรับเฉลี่ยถ่วงน้ำหนัก</dd></div>'+
+    '<div><dt>ข้อมูลการทดลองที่ยังต้องยืนยัน</dt><dd>วันที่ จำนวนรอบ ชั่วโมงผลิตจริง ชั่วโมงคน และ กก. FG ของทั้งสองวิธี รวมถึงนิยาม Yield ที่ใช้ร่วมกัน</dd></div>'+
+    '</dl>'+review;
 }
 for (const type of [...new Set(products.map(p=>p.type))].sort()) byId("type").add(new Option(type,type));
 for (const id of ["type","group","shift","sort"]) byId(id).addEventListener("change",render);
