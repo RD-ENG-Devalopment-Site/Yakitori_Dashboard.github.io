@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เปรียบเทียบความเร็วและต้นทุน | Project APEX Flow</title>
+<link rel="stylesheet" href="yakitori-m1-theme.css?v=20260719-01">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--person:#50cd89;--machine:#47baff;--ink:#f0f1f7;--line:#323248;--muted:#b3b7ca;--surface:#1e1e2d}
+body.m1-theme{margin:0;padding:0;background:#151521;color:var(--ink);font:15px/1.5 Sarabun,Tahoma,sans-serif}
+a{color:var(--machine);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{background:#1a1a27;border-bottom:1px solid var(--line)}
+.wrap,body.m1-analysis main{width:min(1440px,94%);margin:auto}
+nav .wrap,.flex,.toolbar,.legend,.pair,.head,.tabs{display:flex;align-items:center;gap:14px}
+nav .wrap{min-height:68px;justify-content:space-between}
+.brand{color:white}
+.brand strong{font:700 18px Inter,Arial,sans-serif}
+.brand img{border-radius:7px}
+main{padding:28px 0 36px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.35}
+h2{font-size:19px}
+p,small,.muted{color:var(--muted)}
+p{margin-top:6px}
+small{font-size:13px}
+.toolbar{margin:22px 0;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:5px;color:var(--muted)}
+select,button{color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#151522;min-height:42px}
+select{min-width:130px}
+button,select{cursor:pointer}
+button:hover{border-color:var(--machine)}
+:focus-visible{outline:3px solid #73caff;outline-offset:3px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.head{justify-content:space-between;flex-wrap:wrap;padding:20px 22px}
+.tabs{gap:2px;background:#151522;border-radius:10px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--muted)}
+.tabs [aria-pressed=true]{background:#30354b;color:white}
+.legend{flex-wrap:wrap;font-size:14px;margin-top:6px;gap:8px 18px}
+.person{color:var(--person)}
+.machine{color:var(--machine)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:currentColor}
+.overview{margin-bottom:22px;padding:20px 22px}
+.overview .head{padding:0 0 20px}
+.overview .legend{margin:0}
+.overview-chart{position:relative;display:flex;margin:12px 0 0 42px;--height:210px}
+.guide{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
+.guide span{position:absolute;right:calc(100% + 10px);transform:translateY(-55%);font:12px Inter,Tahoma,sans-serif;color:var(--muted)}
+.overview-chart .category{position:relative;flex:1;min-width:0;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:stretch}
+.category:hover,.category:focus-visible{background:#ffffff09}
+.columns{height:var(--height);display:flex;align-items:end;justify-content:center;gap:12px}
+.column{position:relative;background:currentColor;width:34px;height:var(--amount);border-radius:4px 4px 0 0}
+.column span{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);font:12px Inter,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+.category-name{display:grid;gap:2px;padding:12px 2px 0;font:600 13px/1.4 Inter,Tahoma,sans-serif;color:var(--ink)}
+.category-name small{font-weight:400;font-size:12px}
+.category:hover .category-name{color:var(--machine)}
+.diff-chart-grid{
+  display:grid;
+  grid-template-columns:minmax(168px,.72fr) repeat(2,minmax(0,1fr));
+  gap:12px 24px;
+  align-items:center;
+}
+.diff-chart-header{align-items:end;padding-bottom:9px;color:var(--muted)}
+.diff-chart-row{padding:12px 0;border-top:1px solid var(--line)}
+.diff-chart-row .category-name{
+  min-height:40px;
+  border:0;
+  padding:3px 0;
+  background:transparent;
+  text-align:left;
+  color:#8bd3ff;
+}
+.diff-chart-row .category-name:hover{color:var(--ink)}
+.diff-chart-row .category-name small{color:var(--muted)}
+.diff-chart-scale{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:7px;
+  font:12px Inter,Tahoma,sans-serif;
+}
+.diff-chart-zero{position:absolute;left:50%;transform:translateX(-50%)}
+.diff-chart-value{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap}
+.diff-chart-value strong{font:600 15px Inter,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+.diff-chart-value small{color:inherit}
+.diff-chart-track{
+  position:relative;
+  height:12px;
+  margin-top:6px;
+  border-radius:3px;
+  background:#29293d;
+}
+.diff-chart-track::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-2px;
+  bottom:-2px;
+  border-left:1px solid #a1a5b7;
+}
+.diff-chart-track .diff-chart-bar{
+  position:absolute;
+  left:var(--start);
+  width:var(--length);
+  height:100%;
+  border-radius:2px;
+  background:currentColor;
+}
+.diff-chart-bar.is-clipped-positive{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+.diff-chart-bar.is-clipped-negative{clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+#diffOverflow{margin:0 0 10px;color:var(--muted)}
+@media(max-width:720px){
+  .diff-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+  .diff-chart-header>span:first-child{display:none}
+  .diff-chart-row .category-name{grid-column:1/-1;min-height:32px}
+  .diff-chart-value small{white-space:nowrap}
+}
+@media(max-width:1100px){
+  .overview{padding:16px}
+  .overview .head{padding-bottom:10px;gap:6px}
+  .overview-chart{display:grid;margin:0}
+  .guide{display:none}
+  .overview-chart .category{display:grid;grid-template-columns:minmax(92px,25%) 1fr;gap:10px;align-items:center;border-top:1px solid var(--line);border-radius:0;padding:10px 0}
+  .category-name{grid-column:1;grid-row:1;text-align:left;padding:0}
+  .columns{grid-column:2;grid-row:1;height:auto;display:grid;justify-content:stretch;gap:10px;margin-right:60px}
+  .column{width:var(--amount);height:10px;border-radius:0 3px 3px 0}
+  .column span{left:calc(100% + 7px);bottom:50%;transform:translateY(50%)}
+}
+.grid{display:grid;grid-template-columns:minmax(195px,1.4fr) minmax(260px,2.3fr) repeat(3,minmax(95px,.8fr));gap:18px;align-items:center;padding:13px 22px}
+.labels{background:#191925;color:var(--muted);font-size:14px}
+.row{border-top:1px solid #303043}
+summary.grid{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-3px}
+summary:hover,.row[open]>summary{background:#242436}
+.product{display:grid;justify-items:start;gap:3px}
+.product .name{display:flex;align-items:center;gap:12px;color:#8bd3ff;font-weight:600}
+.product .name::before{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.row[open] .name::before{transform:rotate(45deg)}
+.product small{padding-left:22px}
+.num,.cost,.delta{font-family:Inter,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+.num,.right,.delta{text-align:right}
+.pair{justify-content:space-between;gap:8px}
+.stack{display:grid;gap:6px}
+.track{flex:1;position:relative;height:13px;background:#29293d;border-radius:3px}
+.bar{position:absolute;height:100%;background:currentColor;border-radius:2px}
+.cost{width:68px;text-align:right;font-size:14px}
+.axis{display:flex;justify-content:space-between;font:12px Inter,Tahoma,sans-serif;margin:4px 76px 0 0;color:var(--muted)}
+.signed:after{content:"";position:absolute;left:50%;height:23px;top:-5px;border-left:1px solid #c4c9da}
+.delta strong{font-size:17px}
+.relative-diff{display:block;font-size:.92em;font-weight:600;font-variant-numeric:tabular-nums}
+.delta small{display:block;font-family:Sarabun,Tahoma,sans-serif}
+.mobile{display:none}
+.note{padding:16px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer{margin-top:18px;color:var(--muted);font-size:14px}
+.content{padding:16px 22px 22px;background:#191925;border-top:1px solid var(--line)}
+.content p{margin:0;overflow-wrap:anywhere}
+.content h3{font-size:17px;margin:18px 0 0}
+.content table:last-child{margin-bottom:0}
+.content h3+p{margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+
+@media(max-width:1000px){
+.grid{grid-template-columns:1fr 1fr 1fr;gap:14px;padding:17px}
+.labels{display:none}
+.product,.plot{grid-column:1/-1}
+.mobile{display:block;color:var(--muted);font:13px Sarabun,Tahoma,sans-serif;margin-bottom:4px}
+.num,.delta{text-align:left}
+.product .name{min-height:36px}
+.product{gap:0}
+.delta{align-self:start}
+}
+@media(max-width:610px){
+.wrap,body.m1-analysis main{width:94%}
+.brand strong{font-size:15px}
+nav .wrap{gap:6px}
+.brand{gap:8px}
+nav a{font-size:13px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolbar label{min-width:0}
+select{min-width:0;width:100%}
+.head,.content,.note{padding:14px}
+.tabs{width:100%}
+.tabs button{flex:1;padding:6px}
+.grid{gap:12px 6px;padding:15px 12px}
+.num,.delta strong{font-size:14px}
+.delta small,.mobile{font-size:12px}
+td,th{padding:9px 4px}
+.content table{font-size:13px}
+.content .unit{display:block;font-size:11px;color:var(--muted)}
+h1{text-wrap:balance}
+}
+@media(max-width:360px){
+.brand strong{font-size:13px}
+nav a:last-child{max-width:100px;text-align:right}
+}
+</style>
+</head>
+<body class="m1-theme m1-analysis">
+<nav><div class="wrap">
+<a class="brand flex" href="index.html"><img src="assets/rd-engineer-logo.png" width="38" height="38" alt=""><strong>Project APEX Flow</strong></a>
+<a href="index.html">กลับหน้า Main Summary</a>
+</div></nav>
+<main>
+<h1>ความเร็วและต้นทุนการเสียบไม้รายสินค้า</h1>
+<p id="insight" aria-live="polite"></p>
+<p>ไม้/MH คือจำนวนไม้ที่ผลิตได้ต่อหนึ่งชั่วโมงแรงงาน โดยเทียบคนกับเครื่องในหน่วยเดียวกัน</p>
+<div class="toolbar">
+<label>ประเภทสินค้า<select id="type"><option value="">ทุกประเภท</option></select></label>
+<label>กลุ่มพนักงาน<select id="group"><option value="">ทุกกลุ่ม</option><option>G1</option><option>G2</option><option>G3</option><option>G4</option></select></label>
+<label>กะผลิต<select id="shift"><option value="">ทุกกะ</option><option>A</option><option>B</option></select></label>
+<label>เรียงตาม<select id="sort"><option value="type">ประเภทสินค้า</option><option value="low">ส่วนต่างต้นทุน ต่ำไปสูง</option><option value="high">ส่วนต่างต้นทุน สูงไปต่ำ</option></select></label>
+</div>
+<section class="card overview" aria-labelledby="overviewTitle">
+  <div class="head">
+    <div>
+      <h2 id="overviewTitle">เปรียบเทียบต้นทุนรายสินค้า (บาท/กก. FG)</h2>
+      <small>เลือกสินค้าในกราฟเพื่อดูรายละเอียดรายกะ</small>
+    </div>
+    <div class="legend">
+      <span class="person"><i class="dot"></i>คน</span>
+      <span class="machine"><i class="dot"></i>เครื่อง</span>
+      <span>— ไม่มีข้อมูล</span>
+    </div>
+  </div>
+  <div class="overview-chart" id="overviewChart"></div>
+</section>
+<section class="card overview diff-overview" aria-labelledby="diffOverviewTitle">
+  <div class="head">
+    <div>
+      <h2 id="diffOverviewTitle">ส่วนต่างความเร็วและต้นทุนรายสินค้า (%)</h2>
+      <small>เทียบเครื่องกับคน โดยใช้ค่าฝั่งคนเป็นฐาน กดชื่อสินค้าเพื่อดูรายละเอียด</small>
+    </div>
+    <div class="legend">
+      <span><i class="dot person"></i>คนได้เปรียบ</span>
+      <span><i class="dot machine"></i>เครื่องได้เปรียบ</span>
+    </div>
+  </div>
+  <p id="diffOverflow" hidden>ปลายลูกศรหมายถึงส่วนต่างเกินช่วงกราฟ ±100%</p>
+  <div class="diff-chart-grid diff-chart-header">
+    <span>สินค้า</span>
+    <div><strong>SPEED (ไม้/MH)</strong><div id="speedDiffScale" class="diff-chart-scale" aria-hidden="true"></div></div>
+    <div><strong>ต้นทุน (บาท/กก. FG)</strong><div id="costDiffScale" class="diff-chart-scale" aria-hidden="true"></div></div>
+  </div>
+  <div id="diffOverviewRows"></div>
+</section>
+<section class="card" aria-labelledby="chartTitle">
+<div class="head">
+<div><h2 id="chartTitle">ต้นทุนคนและเครื่อง (บาท/กก. FG)</h2>
+<div class="legend"><span class="person"><i class="dot"></i>คน</span><span class="machine"><i class="dot"></i>เครื่อง</span><span>Diff = เครื่อง − คน</span><span>Diff (%) = (เครื่อง − คน) ÷ คน × 100</span></div></div>
+<div class="tabs" role="group" aria-label="รูปแบบกราฟ"><button id="both" aria-pressed="true">เทียบต้นทุน</button><button id="gap" aria-pressed="false">ส่วนต่างต้นทุน</button></div>
+</div>
+<div class="grid labels"><span>สินค้าและจำนวนกะที่มีข้อมูล</span><div><span id="measure"></span><div class="axis" id="axis"></div></div><span class="right">SPEED (ไม้/MH)</span><span class="right">Diff (ไม้/MH)</span><span class="right">Diff (บาท/กก. FG)</span></div>
+<div id="rows"></div>
+<div class="note">กดแถวสินค้าเพื่อเปิดหรือพับตารางเปรียบเทียบและผลรายกะ เครื่องหมาย — หมายถึงยังขาดข้อมูล</div>
+</section>
+<footer>ข้อมูลจาก SP Y ทุกอย่าง.xlsx (Sheet1) ใช้ต้นทุนที่บันทึกไว้ในหน่วยบาท/กก. FG ตามที่ระบุ ค่าเฉลี่ยฝั่งคนให้น้ำหนักเท่ากันทุกกลุ่มและกะที่มีข้อมูลในแต่ละตัวชี้วัด ส่วนเครื่องใช้ค่าเดียวต่อ SKU
+</footer>
+</main>
+<script>
+"use strict";
+// Machine source columns retain hourly throughput, labor productivity, yield and cost.
+const products = [
+  {"sku":"111327201","name":"YTR 35 G BOILED BB SKIN F15 (20*12)","machine":[824.47,50.41,91.68,44.52],"source":"C3:F3","manual":[{"group":"G1","shift":"A","metrics":[101.6,95.98,23.73],"source":"C19:E19"},{"group":"G1","shift":"B","metrics":[73.26,96.24,31.95],"source":"F19:H19"},{"group":"G2","shift":"A","metrics":[83.96,95.31,28.49],"source":"C34:E34"},{"group":"G2","shift":"B","metrics":[84.42,96.95,27.52],"source":"F34:H34"},{"group":"G3","shift":"A","metrics":[67.68,91.54,35.97],"source":"C49:E49"}],"label":"BB Skin 35 g · F15","type":"BB Skin"},
+  {"sku":"111353201","name":"HERB FED YTR NECK SKIN 40 G R15 (25*10)","machine":[814.01,39.62,94.51,47.51],"source":"C4:F4","manual":[{"group":"G1","shift":"A","metrics":[80.85,96.44,24.96],"source":"C20:E20"},{"group":"G1","shift":"B","metrics":[95.49,56.93,36.03],"source":"F20:H20"},{"group":"G2","shift":"A","metrics":[59.62,95.17,35.19],"source":"C35:E35"},{"group":"G2","shift":"B","metrics":[52.21,95.04,39.31],"source":"F35:H35"},{"group":"G3","shift":"A","metrics":[36.36363636363637,84.56659619450318,55.26125],"source":"C50:E50"},{"group":"G3","shift":"B","metrics":[32.58,89.82,61.74],"source":"F50:H50"}],"label":"Neck Skin 40 g · R15","type":"Neck Skin"},
+  {"sku":"111366202","name":"HERB FED YTR GIZZARD 35G R15 (25*10)","machine":[777.45,40.92,80.02,54.56],"source":"C5:F5","manual":[{"group":"G1","shift":"A","metrics":[76.60878447395301,94.67420052897332,29.977912380952375],"source":"C21:E21"},{"group":"G1","shift":"B","metrics":[55.45,91.05,43.32],"source":"F21:H21"},{"group":"G2","shift":"A","metrics":[55.88,89.67,42.44],"source":"C36:E36"},{"group":"G2","shift":"B","metrics":[80.75,93.6,30.48],"source":"F36:H36"},{"group":"G3","shift":"A","metrics":[47.1,92.07,51.81],"source":"C51:E51"}],"label":"Gizzard 35 g · R15","type":"Gizzard"},
+  {"sku":"111327403","name":"HERB FED YTR BOILED BB SKIN 25 G 12R (IF)","machine":[908.27,52.8,92.33,42.96],"source":"C6:F6","manual":[{"group":"G1","shift":"A","metrics":[112.63,96.88,29],"source":"C22:E22"},{"group":"G1","shift":"B","metrics":[89.61,96.27,36.08],"source":"F22:H22"},{"group":"G2","shift":"A","metrics":[104.95,94.96,31.38],"source":"C37:E37"},{"group":"G2","shift":"B","metrics":[108.95,96.86,30.3],"source":"F37:H37"},{"group":"G3","shift":"A","metrics":[76.85,94.41,43.53],"source":"C52:E52"},{"group":"G3","shift":"B","metrics":[69.74,96.24,46.67],"source":"F52:H52"},{"group":"G4","shift":"A","metrics":[59.26,91.6,54.26],"source":"C67:E67"}],"label":"BB Skin 25 g · 12R","type":"BB Skin"},
+  {"sku":"111356201","name":"HERB FED YTR BB+YAGEN 40 G R15 (25*10)","machine":[125,8.333333333333334,89.28571428571429,216.47999999999996],"source":"C7:F7","manual":[{"group":"G1","shift":"A","metrics":[82.82,98.88,25.49],"source":"C23:E23"}],"label":"BB + Yagen 40 g · R15","type":"BB + Yagen"},
+  {"sku":"111319220","name":"HERB YTR BL 23 G R15 (BLACK INNER BOX )(18*20)","machine":[1828.92,94.11,96.94,34.29],"source":"C8:F8","manual":[{"group":"G1","shift":"A","metrics":[145.45,96.73,24.62],"source":"C24:E24"},{"group":"G1","shift":"B","metrics":[106.16,97.68,33.33],"source":"F24:H24"},{"group":"G2","shift":"A","metrics":[109.07,95.46,32.56],"source":"C39:E39"},{"group":"G2","shift":"B","metrics":[113.15,96.65,31.73],"source":"F39:H39"},{"group":"G3","shift":"A","metrics":[79.69,96.45,44.24],"source":"C54:E54"},{"group":"G3","shift":"B","metrics":[57.67,97.75,60.96],"source":"F54:H54"},{"group":"G4","shift":"A","metrics":[67.56,94.02,51.84],"source":"C69:E69"}],"label":"BL 23 g · R15","type":"BL"},
+  {"sku":"111319217","name":"HERB YTR BL 40 G S18 (45*6)","machine":[474.62,26.37,82.01,69.83],"source":"C9:F9","manual":[{"group":"G1","shift":"A","metrics":[74.24,89.58,30.42],"source":"C25:E25"},{"group":"G1","shift":"B","metrics":[53.57,94,38.06],"source":"F25:H25"},{"group":"G2","shift":"A","metrics":[78.06,41.3,49.06],"source":"C40:E40"},{"group":"G2","shift":"B","metrics":[59.86,87.41,34.32],"source":"F40:H40"}],"label":"BL 40 g · S18","type":"BL"},
+  {"sku":"111365203","name":"HERB YTR HEART OPEN CUT 40 G S18 (45*6)","machine":[514.57,64.32,98.65,28.76],"source":"C10:F10","manual":[{"group":"G1","shift":"A","metrics":[121.36,99.71,19],"source":"C26:E26"},{"group":"G1","shift":"B","metrics":[96.42857142857143,99.50248756218905,20.839259259259258],"source":"F26:H26"},{"group":"G2","shift":"A","metrics":[110.89,99.15,19],"source":"C41:E41"},{"group":"G2","shift":"B","metrics":[77.14285714285714,99.31605264670384,26.04907407407407],"source":"F41:H41"},{"group":"G3","shift":"A","metrics":[71.73513182096873,98.3951222930829,28.0127735042735],"source":"C56:E56"},{"group":"G3","shift":"B","metrics":[63.529411764705884,99.73834077266432,31.63101851851852],"source":"F56:H56"},{"group":"G4","shift":"A","metrics":[76.35,98.91,26.89],"source":"C71:E71"}],"label":"Heart Open Cut 40 g · S18","type":"Heart Open Cut"},
+  {"sku":"111344201","name":"HERB YTR FILLET 40 G S18 (45*6)","machine":[901.9,50.73,96,36.85],"source":"C11:F11","manual":[{"group":"G1","shift":"A","metrics":[95.79,99.11,22.21],"source":"C27:E27"},{"group":"G1","shift":"B","metrics":[107.42,98.4,19.67],"source":"F27:H27"},{"group":"G3","shift":"A","metrics":[87.03,95.45,25.36],"source":"C57:E57"}],"label":"Fillet 40 g · S18","type":"Fillet"},
+  {"sku":"111358203","name":"HERB YTR TAIL 40 G S18 (45*6)","machine":[387.25,49.79,98.95,37.99],"source":"C12:F12","manual":[{"group":"G1","shift":"B","metrics":[83.39,98.75,24.35],"source":"F28:H28"}],"label":"Tail 40 g · S18","type":"Tail"}
+];
+const byId = id => document.getElementById(id);
+const format = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const number = value => Number.isFinite(value) ? format.format(value) : "—";
+const signed = value => Number.isFinite(value) && value > 0 ? "+" + number(value) : number(value);
+const difference = (machine, person) => Number.isFinite(person) ? machine - person : null;
+function relativePercentage(delta, person) {
+  if (!Number.isFinite(delta) || !Number.isFinite(person) || person === 0) return null;
+  const percentage = delta / person * 100;
+  return Number.isFinite(percentage) ? percentage : null;
+}
+function relativeDiff(delta, person) {
+  const percentage = relativePercentage(delta,person);
+  return percentage === null ? "" : '<span class="relative-diff">('+signed(percentage)+'%)</span>';
+}
+let gapMode = false;
+function mean(values) {
+  const valid = values.filter(Number.isFinite);
+  return valid.length ? valid.reduce((sum,value)=>sum+value,0)/valid.length : null;
+}
+function compare(product) {
+  const records = product.manual.filter(row =>
+    (!byId("group").value || row.group === byId("group").value) &&
+    (!byId("shift").value || row.shift === byId("shift").value));
+  const [,speed,yieldRate,cost] = product.machine;
+  const machine = {speed,yieldRate,cost};
+  const person = {
+    speed:mean(records.map(row=>row.metrics[0])),
+    yieldRate:mean(records.map(row=>row.metrics[1])),
+    cost:mean(records.map(row=>row.metrics[2]))
+  };
+  return {product,records,person,machine,diff:difference(cost,person.cost)};
+}
+function bar(value,kind,max,diverging=false) {
+  const width = Number.isFinite(value) ? Math.abs(value)/max*(diverging?50:100) : 0;
+  const left = diverging ? (value < 0 ? 50-width : 50) : 0;
+  return '<div class="pair '+kind+'"><div class="track '+(diverging?'signed':'')+'" aria-hidden="true"><div class="bar" style="left:'+left+'%;width:'+width+'%"></div></div><span class="cost">'+(diverging?signed(value):number(value))+'</span></div>';
+}
+function speed(item) {
+  const person = number(item.person.speed);
+  const machine = number(item.machine.speed);
+  const delta = difference(item.machine.speed,item.person.speed);
+  const color = delta === null || delta === 0 ? "muted" : delta > 0 ? "machine" : "person";
+  const label = delta === null ? "ข้อมูลไม่ครบ" : delta === 0 ? "เท่ากัน" : delta > 0 ? "เครื่องสูงกว่า" : "คนสูงกว่า";
+  return '<div class="num stack"><span class="mobile">ไม้/MH</span>'+
+    '<span class="person" aria-label="คน '+person+' ไม้/MH">'+person+'</span>'+
+    '<span class="machine" aria-label="เครื่อง '+machine+' ไม้/MH">'+machine+'</span></div>'+
+    '<div class="delta '+color+'"><span class="mobile">Diff ไม้/MH</span><strong>'+signed(delta)+'</strong>'+relativeDiff(delta,item.person.speed)+'<small>'+label+'</small></div>';
+}
+function renderOverview(rows) {
+  const highest = Math.max(1,...rows.map(row=>Math.max(row.machine.cost,row.person.cost??0)));
+  const step = [5,10,20,25,50,100].find(value=>value*5>=highest) ?? Math.ceil(highest/5);
+  const maximum = step*5;
+  const guides = Array.from({length:6},(_,index)=>
+    '<div class="guide" aria-hidden="true" style="top:calc(var(--height) * '+(5-index)+' / 5)">'+
+    '<span>'+index*step+'</span></div>'
+  );
+  function column(cost,method) {
+    const amount = (cost??0)/maximum*100;
+    return '<span class="column '+method+'" style="--amount:'+amount+'%"><span>'+number(cost)+'</span></span>';
+  }
+  const categories = rows.map(({product,person,machine})=>{
+    const variant = product.label.slice(product.type.length).trim();
+    const label = product.label+' รหัส '+product.sku+' คน '+number(person.cost)+' เครื่อง '+number(machine.cost)+' บาทต่อกิโลกรัม FG เปิดรายละเอียด';
+    return '<button type="button" class="category" data-product="'+product.sku+'" aria-label="'+label+'">'+
+      '<span class="columns">'+column(person.cost,'person')+column(machine.cost,'machine')+'</span>'+
+      '<span class="category-name">'+product.type+'<small>'+variant+'</small></span></button>';
+  });
+  byId("overviewChart").innerHTML = guides.join('')+categories.join('');
+}
+function openProductDetails(event) {
+  const category = event.target.closest("button[data-product]");
+  if (!category) return;
+  const row = byId("rows").querySelector('details[data-sku="'+category.dataset.product+'"]');
+  row.open = true;
+  row.querySelector("summary").focus({preventScroll:true});
+  row.scrollIntoView({block:"start"});
+}
+byId("overviewChart").addEventListener("click",openProductDetails);
+byId("diffOverviewRows").addEventListener("click",openProductDetails);
+
+function renderDiffScale(id, values) {
+  const valid = values.filter(Number.isFinite);
+  if (!valid.length) {
+    byId(id).textContent = "";
+    return null;
+  }
+  const highest = Math.max(...valid.map(Math.abs));
+  const limit = Math.max(10,Math.min(100,Math.ceil(highest/10)*10));
+  byId(id).innerHTML = '<span>−'+limit+'%</span><span class="diff-chart-zero">0%</span><span>+'+limit+'%</span>';
+  return limit;
+}
+
+function renderDiffBar(value, limit, metric) {
+  const accessibleMetric = metric === "speed" ? "SPEED" : "ต้นทุน";
+  const prefix = '<div role="group" aria-label="ส่วนต่าง'+accessibleMetric+'"';
+  if (!Number.isFinite(value)) {
+    return prefix+'><div class="diff-chart-value muted"><strong>—</strong>'+
+      '<small>คำนวณไม่ได้</small></div><div class="diff-chart-track" aria-hidden="true"></div></div>';
+  }
+  const wording = metric === "speed"
+    ? ["เครื่องช้ากว่า","เครื่องเร็วกว่า"]
+    : ["เครื่องถูกกว่า","เครื่องแพงกว่า"];
+  const direction = value === 0 ? "เท่ากัน" : wording[value < 0 ? 0 : 1];
+  const machineLeads = metric === "speed" ? value > 0 : value < 0;
+  const color = value === 0 ? "muted" : machineLeads ? "machine" : "person";
+  const percentage = signed(value)+'%';
+  const magnitude = Math.abs(value);
+  const length = Math.min(magnitude,limit)/limit*50;
+  const start = value < 0 ? 50-length : 50;
+  const clipped = magnitude > limit ? (value < 0 ? " is-clipped-negative" : " is-clipped-positive") : "";
+  return prefix+' class="'+color+'">'+
+    '<div class="diff-chart-value"><strong>'+percentage+'</strong><small>'+direction+'</small></div>'+
+    '<div class="diff-chart-track" aria-hidden="true"><span class="diff-chart-bar'+clipped+'" style="--start:'+
+    start+'%;--length:'+length+'%"></span></div></div>';
+}
+
+function renderDiffOverview(rows) {
+  const values = rows.map(({product,machine,person,diff})=>({
+    product,
+    speed:relativePercentage(difference(machine.speed,person.speed),person.speed),
+    cost:relativePercentage(diff,person.cost),
+  }));
+  const speedLimit = renderDiffScale("speedDiffScale",values.map(row=>row.speed));
+  const costLimit = renderDiffScale("costDiffScale",values.map(row=>row.cost));
+  byId("diffOverflow").hidden = !values.some(({speed,cost})=>Math.abs(speed)>100 || Math.abs(cost)>100);
+  byId("diffOverviewRows").innerHTML = values.map(({product,speed,cost})=>
+    '<div class="diff-chart-grid diff-chart-row">'+
+    '<button type="button" class="category-name" data-product="'+product.sku+'">'+
+    product.label+'<small>'+product.sku+'</small></button>'+
+    renderDiffBar(speed,speedLimit,"speed")+renderDiffBar(cost,costLimit,"cost")+'</div>'
+  ).join('');
+}
+const expandedProducts = new Set();
+function render() {
+  for (const row of byId("rows").querySelectorAll("details[data-sku]")) {
+    if (row.open) expandedProducts.add(row.dataset.sku);
+    else expandedProducts.delete(row.dataset.sku);
+  }
+  const rows = products.filter(p=>!byId("type").value || p.type===byId("type").value).map(compare);
+  const order = byId("sort").value;
+  rows.sort((a,b)=>{
+    if (order==="type") return a.product.label.localeCompare(b.product.label);
+    if (a.diff===null || b.diff===null) return Number(a.diff===null)-Number(b.diff===null);
+    return order==="low" ? a.diff-b.diff : b.diff-a.diff;
+  });
+  renderOverview(rows);
+  renderDiffOverview(rows);
+  const comparable = rows.filter(r=>r.diff!==null);
+  const cheaper = comparable.filter(r=>r.diff<0).length;
+  const manual = comparable.filter(r=>r.diff>0).length;
+  const equal = comparable.length-cheaper-manual;
+  byId("insight").textContent = comparable.length
+    ? 'เทียบต้นทุนได้ '+comparable.length+' จาก '+rows.length+' SKU ตามตัวกรอง คนมีต้นทุนต่ำกว่า '+manual+' SKU และเครื่องต่ำกว่า '+cheaper+' SKU'+(equal?' เท่ากัน '+equal+' SKU':'')
+    : 'กลุ่มและกะที่เลือกยังไม่มีข้อมูลคนสำหรับเทียบต้นทุน ลองเลือกกลุ่มหรือกะอื่น';
+  const maxValue = Math.max(1,...rows.map(r=>gapMode?Math.abs(r.diff??0):Math.max(r.machine.cost,r.person.cost??0)));
+  const step = maxValue>100 ? 25 : 5;
+  const max = Math.ceil(maxValue/step)*step;
+  byId("measure").textContent = gapMode ? "ซ้าย เครื่องถูกกว่า  /  ขวา คนถูกกว่า" : "ต้นทุน (บาท/กก. FG)";
+  const ticks = gapMode ? [-max,0,max] : [0,max/2,max];
+  byId("axis").innerHTML = ticks.map(t=>'<span>'+t+'</span>').join('');
+  byId("both").setAttribute("aria-pressed",String(!gapMode));
+  byId("gap").setAttribute("aria-pressed",String(gapMode));
+  byId("rows").innerHTML = rows.map(item=>{
+    const {product,person,diff,records}=item;
+    const winner = diff===null?'ข้อมูลไม่ครบ':diff<0?'เครื่องถูกกว่า':diff>0?'คนถูกกว่า':'เท่ากัน';
+    const color = diff===null || diff===0?'muted':diff<0?'machine':'person';
+    const plot = gapMode ? bar(diff,color,max,true) : bar(person.cost,"person",max)+bar(item.machine.cost,"machine",max);
+    const open = expandedProducts.has(product.sku) ? " open" : "";
+    return '<details class="row" data-sku="'+product.sku+'"'+open+'><summary class="grid">'+
+      '<div class="product"><span class="name">'+product.label+'</span><small>'+product.sku+' · '+records.length+' กะ</small></div>'+
+      '<div class="plot stack" role="img" aria-label="ต้นทุนคน '+number(person.cost)+' เครื่อง '+number(item.machine.cost)+' ส่วนต่าง '+signed(diff)+' บาทต่อกิโลกรัม FG"><span class="mobile">'+(gapMode?'ส่วนต่างจากศูนย์':'ต้นทุนคนและเครื่อง')+' (บาท/กก. FG)</span>'+plot+'</div>'+
+      speed(item)+
+      '<div class="delta '+color+'"><span class="mobile">Diff บาท/กก.</span><strong>'+signed(diff)+'</strong>'+relativeDiff(diff,person.cost)+'<small>'+winner+'</small></div></summary>'+detailTables(item)+'</details>';
+  }).join('');
+}
+function detailTables(item) {
+  const metrics = [["speed","SPEED (ไม้/MH)"],["yieldRate","YIELD (%)"],["cost","ต้นทุน (บาท/กก. FG)"]];
+  const comparison = metrics.map(([key,label])=>{
+    const delta = difference(item.machine[key],item.person[key]);
+    const extra = key==="yieldRate" && delta!==null
+      ? ' <span class="unit">จุดเปอร์เซ็นต์</span>'
+      : relativeDiff(delta,item.person[key]);
+    return '<tr><th scope="row">'+label+'</th><td class="person">'+number(item.person[key])+'</td>'+
+      '<td class="machine">'+number(item.machine[key])+'</td><td>'+signed(delta)+extra+'</td></tr>';
+  }).join('');
+  const shifts = item.records.map(row=>{
+    const [speed,yieldRate,cost] = row.metrics;
+    return '<tr><th scope="row">'+row.group+' / '+row.shift+'</th><td>'+number(speed)+'</td>'+
+      '<td>'+number(yieldRate)+'%</td><td>'+number(cost)+'</td></tr>';
+  }).join('');
+  const shiftTable = shifts
+    ? '<table aria-label="ข้อมูลคนรายกลุ่มและกะ"><thead><tr><th>กลุ่ม / กะ</th><th>ไม้/MH</th><th>YIELD</th><th>บาท/กก. FG</th></tr></thead><tbody>'+shifts+'</tbody></table>'
+    : '<p>ไม่มีข้อมูลคนในกลุ่มและกะที่เลือก</p>';
+  return '<div class="content"><p>'+item.product.name+' · ข้อมูลคน '+item.records.length+' กะ</p>'+
+    '<table aria-label="เปรียบเทียบคนกับเครื่อง"><thead><tr><th>ตัวชี้วัด</th><th>คน</th><th>เครื่อง</th><th>Diff</th></tr></thead>'+
+    '<tbody>'+comparison+'</tbody></table><h3>ข้อมูลคนรายกลุ่มและกะ</h3>'+shiftTable+'</div>';
+}
+for (const type of [...new Set(products.map(p=>p.type))].sort()) byId("type").add(new Option(type,type));
+for (const id of ["type","group","shift","sort"]) byId(id).addEventListener("change",render);
+byId("both").onclick=()=>{gapMode=false;render();};
+byId("gap").onclick=()=>{gapMode=true;render();};
+render();
+</script>
+</body>
+</html>
