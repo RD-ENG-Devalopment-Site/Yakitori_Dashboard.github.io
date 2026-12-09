@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สรุปการใช้เครื่องเสียบไม้ | APEX Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="yakitori-m1-theme.css?v=20260719-01">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 400 15px/1.55 Sarabun, sans-serif; color-scheme: dark; }
+    a { color: #65c6ff; text-underline-offset: .2em; }
+    a:focus-visible, input:focus-visible, .table-scroll:focus-visible { outline: 2px solid #65c6ff; outline-offset: 3px; }
+    .portal-header { min-height: 70px; padding: 12px clamp(16px, 3vw, 32px); border-bottom: 1px solid var(--m1-border); background: #1a1d27; }
+    .portal-header, .title-row, .section-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1.2 Inter, sans-serif; color: white; text-decoration: none; }
+    .brand img { width: 38px; height: 38px; border-radius: 6px; }
+    main { max-width: 1280px; margin: auto; padding: 28px clamp(16px, 3vw, 32px) 48px; }
+    h1, h2 { color: var(--m1-text); margin: 0; }
+    h1 { font-size: clamp(25px, 3vw, 32px); }
+    h2 { font-size: 19px; }
+    p { margin: 5px 0 0; }
+    .button { padding: 8px 13px; border: 1px solid var(--m1-border); border-radius: 8px; background: var(--m1-input); color: white; text-decoration: none; }
+    .button:hover { border-color: var(--m1-blue); }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 14px; }
+    .metric, .panel { border: 1px solid var(--m1-border); background: var(--m1-surface); border-radius: var(--m1-radius); }
+    .metric { padding: 13px 16px; border-top-width: 2px; border-top-color: var(--accent, var(--m1-blue)); }
+    dl, dd { margin: 0; }
+    dd, td { font-variant-numeric: tabular-nums; }
+    .metric dd { font: 700 29px/1.35 Inter, sans-serif; color: white; }
+    .section-top { padding: 13px 16px; flex-wrap: wrap; }
+    label { display: flex; align-items: center; gap: 8px; }
+    input { min-width: 0; width: min(220px, 52vw); padding: 6px 9px; font: inherit; border: 1px solid var(--m1-border); border-radius: 6px; background: var(--m1-input); color: white; }
+    input::placeholder { color: var(--m1-muted); }
+    .table-scroll { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 635px; }
+    th, td { padding: 9px 16px; text-align: right; border-top: 1px solid var(--m1-border-soft); }
+    th:first-child { text-align: left; }
+    thead { background: var(--m1-bg-deep); color: white; }
+    tbody tr:hover { background: var(--m1-border-soft); }
+    tbody th { font: 600 13px/1.4 Inter, sans-serif; }
+    .empty { margin: 0; padding: 14px 16px; }
+    @media (max-width: 720px) {
+      .title-row { align-items: flex-start; flex-direction: column; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .map-panel { margin-bottom:18px; overflow:hidden; }
+    .trial-queue { margin-bottom:18px; overflow:hidden; }
+    .trial-queue summary { padding:12px 16px; color:white; border-top:1px solid var(--m1-border); cursor:pointer; }
+    .trial-queue th,.trial-queue td { text-align:left; }
+    .trial-queue table { min-width:840px; }
+    .map-viewport { position:relative; overflow:auto; max-height:550px; border-top:1px solid var(--m1-border); background:var(--m1-bg-deep); }
+    .map-stage { position:relative; display:flex; width:max-content; min-width:100%; min-height:250px; padding:26px 22px; }
+    .map-stage svg { position:absolute; inset:0; pointer-events:none; }
+    .map-stage path { stroke:#8588cd; fill:none; stroke-width:1.6; }
+    .map-branch,.map-children { display:flex; gap:42px; align-items:center; position:relative; }
+    .map-children { flex-direction:column; gap:9px; align-items:flex-start; }
+    .map-children[hidden], .map-results[hidden] { display:none; }
+    .map-node,.map-result { cursor:pointer; font:inherit; color:var(--m1-text); border:1px solid #52546e; background:#303443; border-radius:8px; padding:10px 13px; display:flex; align-items:center; gap:12px; text-align:left; }
+    .map-node:hover,.map-result:hover,.map-node[aria-expanded=true] { background:#3d4058; border-color:#9295e6; }
+    .map-node.root { background:#484964; font-weight:700; }
+    [data-machine-status] { --status-border:#626780; }
+    [data-machine-status="ใช้ได้"] { --status-border:#50cd89; }
+    [data-machine-status="ยังใช้ไม่ได้"] { --status-border:#fa617d; }
+    .map-node[data-machine-status], .map-result[data-machine-status], .status-detail {
+      border:2px solid var(--status-border);
+    }
+    .map-node[aria-haspopup="dialog"] { display:block; max-width:min(340px,75vw); font-weight:700; }
+    .map-node .full-name { display:block; margin-top:4px; color:#d7d9e6; font-size:14px; font-weight:400; overflow-wrap:anywhere; }
+    .status-detail { border-radius:8px; padding:10px 14px; }
+    .map-node small { color:#c7c9dc; }
+    .map-node[aria-expanded]::after { content:'›'; font:20px Inter,sans-serif; color:#c3c6fd; }
+    .map-node[aria-expanded=true]::after { transform:rotate(90deg); }
+    .map-node:focus-visible,.map-result:focus-visible,dialog button:focus-visible { outline:2px solid #65c6ff; outline-offset:2px; }
+    .map-results { max-height:280px; overflow:auto; padding:12px 16px; border-top:1px solid var(--m1-border); }
+    .map-result { width:100%; margin:4px 0; }
+    dialog { width:min(760px,92vw); max-height:85vh; overflow:auto; background:var(--m1-surface); color:var(--m1-text); border:1px solid var(--m1-border); border-radius:12px; padding:22px; }
+    dialog::backdrop { background:rgba(8,8,19,.8); }
+    dialog header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    dialog p { overflow-wrap:anywhere; }
+    dialog section { margin-top:16px; }
+    dialog h3 { font-size:15px; margin:0; color:#aab5ff; }
+    dialog section p { white-space:pre-line; }
+    dialog .button { font:inherit; cursor:pointer; }
+    @media (max-width:600px) { .map-stage { padding:14px 10px; } .map-branch { gap:22px; } .map-node { padding:8px; gap:6px; font-size:13px; } }
+
+    .status-percent { color:var(--m1-muted); font:500 13px/1.4 Inter,sans-serif; white-space:nowrap; }
+    #categories td { white-space:nowrap; }
+    .category-chart { margin-bottom:18px; }
+    .chart-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:0; padding:0 16px 14px; list-style:none; }
+    .chart-key li::before, .chart-caption span::before { content:''; display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:2px; background:var(--status-border); }
+    #chart-rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--m1-border); }
+    .chart-column { min-width:0; padding:0 16px 8px; }
+    .chart-column + .chart-column { border-left:1px solid var(--m1-border); }
+    .chart-column h3 { display:flex; align-items:baseline; justify-content:space-between; margin:0; padding:11px 0 8px; color:var(--m1-text); font-size:16px; }
+    .chart-column h3 small { color:var(--m1-muted); font-weight:400; font-size:13px; }
+    .chart-row { display:grid; grid-template-columns:minmax(85px,24%) minmax(0,1fr); align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--m1-border-soft); }
+    .chart-row h4 { margin:0; color:var(--m1-text); font:600 12px/1.35 Inter,sans-serif; }
+    .chart-track { display:flex; gap:0; height:20px; border-radius:4px; overflow:hidden; }
+    .chart-segment { min-width:0; cursor:pointer; border:0; padding:0; background:var(--status-border); }
+    .chart-segment + .chart-segment { box-shadow:inset 1px 0 var(--m1-bg); }
+    .chart-segment:hover { filter:brightness(1.12); }
+    .chart-segment:focus-visible { outline:2px solid white; outline-offset:-3px; }
+    .chart-caption { display:flex; flex-wrap:wrap; gap:1px 12px; margin-top:2px; font-size:12px; font-variant-numeric:tabular-nums; }
+    #chart-list { list-style:none; padding:0; margin:14px 0 0; }
+    #chart-list p { margin:0 0 12px; }
+    @media(max-width:720px) {
+      #chart-rows { grid-template-columns:minmax(0,1fr); }
+      .chart-column + .chart-column { border-left:0; border-top:1px solid var(--m1-border); }
+      .chart-track { height:24px; }
+    }
+    .experiment-timeline { margin-bottom:18px; overflow:hidden; }
+    .experiment-timeline table { table-layout:fixed; min-width:720px; }
+    .experiment-timeline th,.experiment-timeline td { padding:5px 2px; text-align:center; }
+    .experiment-timeline thead tr:first-child th:first-child { width:44%; text-align:left; padding-left:12px; }
+    .experiment-timeline tbody th { padding:5px 12px; text-align:left; font:500 14px/1.4 Sarabun,sans-serif; color:var(--m1-text); }
+    .experiment-timeline small { display:block; color:var(--m1-muted); font-size:12px; }
+    .experiment-timeline .phase th { background:var(--m1-input); font-weight:700; }
+    .experiment-timeline td { position:relative; border-left:1px solid var(--m1-border-soft); }
+    .experiment-timeline td:nth-child(4n+2) { border-left-color:var(--m1-border); }
+    .experiment-timeline td.planned::after { content:''; display:block; position:absolute; inset:0; height:18px; margin-block:auto; background:#76a6da; }
+    .experiment-timeline .product-window td.planned::after { background:#68bda8; }
+    @media(max-width:720px) {
+      .experiment-timeline tbody tr:not(.phase) th,.experiment-timeline thead [rowspan] { position:sticky; left:0; z-index:1; background:var(--m1-surface); }
+      .experiment-timeline thead tr:first-child th:first-child { width:175px; }
+    }
+    .breakdown { margin-bottom:14px; font-variant-numeric:tabular-nums; }
+    .breakdown label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; max-width:100%; }
+    .breakdown button:disabled { cursor:default; text-decoration:none; }
+    .breakdown select { font:inherit; color:white; background:var(--m1-input); border:1px solid var(--m1-border); border-radius:6px; padding:6px 10px; max-width:100%; }
+    .breakdown-grid { display:grid; grid-template-columns: 2fr 3fr; border-top:1px solid var(--m1-border); }
+    .breakdown-grid > div { min-width:0; padding:12px 16px; }
+    .breakdown-grid > div + div { border-left:1px solid var(--m1-border); }
+    .breakdown h3 { margin:0; color:white; font-size:16px; }
+    .breakdown .wood-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .breakdown table { min-width:0; font-size:14px; }
+    .breakdown th,.breakdown td { padding:6px 5px; font-family:inherit; }
+    .breakdown button { cursor:pointer; border:0; padding:2px 0; background:transparent; color:#65c6ff; font:inherit; text-align:left; }
+    .breakdown button:hover { text-decoration:underline; }
+    .breakdown :focus-visible { outline:2px solid #65c6ff; outline-offset:2px; }
+    .breakdown .rate-line { display:grid; grid-template-columns:minmax(108px,1.4fr) 1fr 104px; gap:10px; align-items:center; width:100%; margin-top:6px; font-size:14px; color:white; }
+    .rate-line span:last-child { text-align:right; }
+    .rate-rail { background:#34364b; height:8px; border-radius:5px; overflow:hidden; }
+    .rate-rail i { display:block; height:100%; background:var(--status-border); }
+    .breakdown small { display:block; font-size:13px; color:var(--m1-muted); margin-top:6px; }
+    @media(max-width:850px) {
+      .breakdown-grid { grid-template-columns:1fr; }
+      .breakdown-grid > div + div { border-left:0; border-top:1px solid var(--m1-border); }
+      .breakdown-grid > div { padding:12px; }
+      .breakdown th,.breakdown td { padding:6px 2px; font-size:13px; }
+      .breakdown .rate-line { grid-template-columns:1fr minmax(12px,18%) auto; gap:5px; }
+    }
+  </style>
+</head>
+<body class="m1-theme m1-portal">
+  <header class="portal-header">
+    <a href="index.html" class="brand" aria-label="กลับหน้า Main Summary">
+      <img src="assets/rd-engineer-logo.png" alt="">
+      Project APEX Flow
+    </a>
+    <a href="index.html">Main Summary</a>
+  </header>
+  <main>
+    <div class="title-row">
+      <div>
+        <h1>สรุปการใช้เครื่องเสียบไม้</h1>
+        <p>ข้อมูลจาก Google Sheets ณ 8 ธ.ค. 2569 · 13 หมวดสินค้าเสียบไม้</p>
+      </div>
+      <a class="button" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit?gid=0#gid=0" target="_blank" rel="noopener">เปิดสรุปล่าสุดใน Google Sheets</a>
+    </div>
+    <dl class="metrics" aria-label="สถานะสินค้า">
+      <div class="metric"><dt>สินค้าที่ลงทะเบียน</dt><dd>54 <small class="status-percent">100.0%</small></dd></div>
+      <div class="metric" style="--accent: var(--m1-green)"><dt>ใช้ได้</dt><dd>39 <small class="status-percent">72.2%</small></dd></div>
+      <div class="metric" style="--accent: var(--m1-pink)"><dt>ยังใช้ไม่ได้</dt><dd>10 <small class="status-percent">18.5%</small></dd></div>
+      <div class="metric" style="--accent: var(--m1-yellow)"><dt>รอทดลอง / รอระบุผล</dt><dd>5 <small class="status-percent">9.3%</small></dd></div>
+    </dl>
+    <section class="panel breakdown" aria-labelledby="breakdown-title">
+      <div class="section-top">
+        <div><h2 id="breakdown-title">การใช้เครื่องตามหมวดสินค้าและประเภทไม้</h2>
+          <p>เลือกหมวดเพื่อดูสัดส่วนไม้และผลการใช้เครื่อง กดชื่อไม้หรือสถานะเพื่อดูรายรหัส</p></div>
+        <label>หมวดสินค้า <select id="category-scope"></select></label>
+      </div>
+      <div class="breakdown-grid">
+        <div><h3 id="scope-result" aria-live="polite"></h3><div id="scope-rates"></div></div>
+        <div>
+          <div class="wood-head"><h3>ประเภทไม้ในหมวดที่เลือก</h3>
+            <select id="wood-level" aria-label="การแยกประเภทไม้"><option value="family">รวมทุกขนาด</option><option value="code">แยกรหัสและขนาดไม้</option></select>
+          </div>
+          <table aria-label="สัดส่วนและผลการใช้เครื่องแยกตามไม้">
+            <thead><tr><th scope="col">ชนิดไม้</th><th scope="col">รหัส (% ในหมวด)</th><th scope="col">ใช้ได้ (% ของไม้ชนิดนี้)</th></tr></thead>
+            <tbody id="wood-rows"></tbody>
+          </table>
+          <small>นับตามรหัสสินค้า อัตราใช้ได้รวมเฉพาะสถานะ “ใช้ได้” รายการที่รอทดลองยังอยู่ในยอดทั้งหมด</small>
+        </div>
+      </div>
+    </section>
+    <section class="panel experiment-timeline" id="flag-timeline" aria-labelledby="flag-title">
+      <div class="section-top"><div><h2 id="flag-title">แผนทดลองไม้ธงและกลุ่มสินค้า</h2><p>ธ.ค. 2569 – ก.พ. 2570 · แถบสีแสดงสัปดาห์ตามแผน</p></div>
+        <a class="button" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=72610584">เปิดแผนใน Google Sheets</a>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="flag-title">
+        <table>
+          <thead><tr><th rowspan="2" scope="col">กิจกรรม / กลุ่มสินค้า</th><th colspan="4" scope="colgroup">ธ.ค. 2569</th><th colspan="4" scope="colgroup">ม.ค. 2570</th><th colspan="4" scope="colgroup">ก.พ. 2570</th></tr>
+          <tr><th scope="col">W1</th><th scope="col">W2</th><th scope="col">W3</th><th scope="col">W4</th><th scope="col">W1</th><th scope="col">W2</th><th scope="col">W3</th><th scope="col">W4</th><th scope="col">W1</th><th scope="col">W2</th><th scope="col">W3</th><th scope="col">W4</th></tr></thead>
+          <tbody><tr class="phase"><th colspan="13" scope="rowgroup">ขั้นตอนพัฒนาและทดลองไม้ธง TG/TW</th></tr>
+            <tr><th scope="row">ศึกษาข้อจำกัดของวัตถุดิบแต่ละสินค้าและเก็บข้อมูลประสิทธิภาพของพนักงาน<small>ธ.ค. 2569 W1 – ธ.ค. 2569 W2</small></th><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">ปรับปรุงบล็อกและเครื่องเสียบไม้<small>ธ.ค. 2569 W2 – ธ.ค. 2569 W4</small></th><td></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">สร้างบล็อกต้นแบบ (Prototype) และตัวกดเนื้อ ทดลองให้เหมาะกับสเปกสินค้า<small>ธ.ค. 2569 W2 – ม.ค. 2570 W1</small></th><td></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">ปรับปรุงเครื่องเสียบไม้ควบคู่กับการพัฒนาสินค้า<small>ธ.ค. 2569 W3 – ม.ค. 2570 W3</small></th><td></td><td></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">ทดลองสินค้าโดยใช้บล็อกจริงกับเครื่องเสียบไม้<small>ม.ค. 2570 W1 – ม.ค. 2570 W3</small></th><td></td><td></td><td></td><td></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">สรุปผลและเก็บข้อมูลการปรับปรุงกระบวนการ<small>ม.ค. 2570 W3 – ม.ค. 2570 W4</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td></tr></tbody>
+          <tbody class="product-window"><tr class="phase"><th colspan="13" scope="rowgroup">ช่วงทดลองตามกลุ่มสินค้า</th></tr>
+            <tr><th scope="row">สินค้าไม้ธงทุกชนิด (TG/TW)<small>ธ.ค. 2569 W1 – ม.ค. 2570 W4</small></th><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">NECK MEAT<small>ม.ค. 2570 W1 – ม.ค. 2570 W4</small></th><td></td><td></td><td></td><td></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td class="planned"></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel trial-queue" aria-labelledby="queue-title">
+      <div class="section-top">
+        <div><h2 id="queue-title">คิวทดลองรอบถัดไป</h2><p>กำลังทดลอง 10 รหัส · รอนัดทดลอง 5 รหัส · เลือกรหัสเพื่อกรอกวันนัด ผู้รับผิดชอบ และเกณฑ์ผ่านในชีต</p></div>
+        <a class="button" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136" target="_blank" rel="noopener">เปิดคิวล่าสุดใน Google Sheets</a>
+      </div>
+      <details>
+        <summary>NECK MEAT รอนัดทดลอง · 5 รหัส</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="NECK MEAT รอนัดทดลอง">
+          <table>
+            <thead><tr><th>รหัสสินค้า</th><th>หมวดสินค้า</th><th>ชนิดไม้</th><th>สิ่งที่จะทดลอง</th><th>ผู้รับผิดชอบ</th><th>วันนัดทดลอง</th><th>สถานะคิว</th></tr></thead>
+            <tbody>
+              
+              
+              
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A5:J5" target="_blank" rel="noopener">1113-54-101</a></th><td>NECK MEAT</td><td>F18</td><td>ทดลองเสียบNECK MEAT ด้วยไม้ F18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>รอนัดทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A6:J6" target="_blank" rel="noopener">1113-54-203</a></th><td>NECK MEAT</td><td>R15</td><td>ทดลองเสียบNECK MEAT ด้วยไม้ R15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>รอนัดทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A7:J7" target="_blank" rel="noopener">1113-54-204</a></th><td>NECK MEAT</td><td>S18</td><td>ทดลองเสียบNECK MEAT ด้วยไม้ S18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>รอนัดทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A8:J8" target="_blank" rel="noopener">1113-54-205</a></th><td>NECK MEAT</td><td>R15</td><td>ทดลองเสียบNECK MEAT ด้วยไม้ R15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>รอนัดทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A9:J9" target="_blank" rel="noopener">1113-54-301</a></th><td>NECK MEAT</td><td>R15</td><td>ทดลองเสียบNECK MEAT ด้วยไม้ R15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>รอนัดทดลอง</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>ไม้ธง TG/TW กำลังทดลอง · 10 รหัส</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="ไม้ธง TG/TW กำลังทดลอง">
+          <table>
+            <thead><tr><th>รหัสสินค้า</th><th>หมวดสินค้า</th><th>ชนิดไม้</th><th>สิ่งที่จะทดลอง</th><th>ผู้รับผิดชอบ</th><th>วันนัดทดลอง</th><th>สถานะคิว</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A10:J10" target="_blank" rel="noopener">1113-27-202</a></th><td>BB SKIN</td><td>TG15</td><td>ทดลองเสียบBB SKIN ด้วยไม้ธง TG15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A11:J11" target="_blank" rel="noopener">1113-27-204</a></th><td>BB SKIN</td><td>TG18</td><td>ทดลองเสียบBB SKIN ด้วยไม้ธง TG18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A12:J12" target="_blank" rel="noopener">1113-19-214</a></th><td>BL-B</td><td>TG18</td><td>ทดลองเสียบBL-B ด้วยไม้ธง TG18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A13:J13" target="_blank" rel="noopener">1113-19-218</a></th><td>BL-B</td><td>TW18</td><td>ทดลองเสียบBL-B ด้วยไม้ธง TW18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A14:J14" target="_blank" rel="noopener">1113-66-203</a></th><td>GIZZARD</td><td>TG18</td><td>ทดลองเสียบGIZZARD ด้วยไม้ธง TG18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A15:J15" target="_blank" rel="noopener">1113-66-206</a></th><td>GIZZARD</td><td>TW18</td><td>ทดลองเสียบGIZZARD ด้วยไม้ธง TW18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A16:J16" target="_blank" rel="noopener">1113-66-402</a></th><td>GIZZARD</td><td>TG15</td><td>ทดลองเสียบGIZZARD ด้วยไม้ธง TG15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A17:J17" target="_blank" rel="noopener">1113-56-202</a></th><td>YAGEN</td><td>TG15</td><td>ทดลองเสียบYAGEN ด้วยไม้ธง TG15 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A18:J18" target="_blank" rel="noopener">1113-56-205</a></th><td>YAGEN</td><td>TG18</td><td>ทดลองเสียบYAGEN ด้วยไม้ธง TG18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+              <tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=87418136&amp;range=A19:J19" target="_blank" rel="noopener">1113-56-208</a></th><td>YAGEN</td><td>TW18</td><td>ทดลองเสียบYAGEN ด้วยไม้ธง TW18 และตรวจชิ้นงานตามสเปก</td><td>รอระบุ</td><td>ยังไม่ระบุ</td><td>กำลังทดลอง</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="panel" style="margin-bottom:18px" aria-label="ติดตามเหตุผล"><div class="section-top"><h2>รายการติดตามก่อนใช้เครื่อง</h2></div><details><summary style="cursor:pointer;padding:12px 16px;color:white">ไม้ธง TG/TW กำลังทดลอง · 10 รหัส</summary><p style="padding:0 16px 10px">ต้องทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</p><div class="table-scroll"><table><thead><tr><th>หมวด</th><th>ชนิดไม้</th><th>รหัสสินค้า</th><th>เหตุผล / แผน</th></tr></thead><tbody><tr><th scope="row">BB SKIN</th><td>TG15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J7">1113-27-202</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">BB SKIN</th><td>TG18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J8">1113-27-204</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">BL-B</th><td>TG18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J17">1113-19-214</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">BL-B</th><td>TW18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J20">1113-19-218</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">GIZZARD</th><td>TG18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J27">1113-66-203</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">GIZZARD</th><td>TW18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J30">1113-66-206</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">GIZZARD</th><td>TG15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J31">1113-66-402</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">YAGEN</th><td>TG15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J54">1113-56-202</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">YAGEN</th><td>TG18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J56">1113-56-205</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">YAGEN</th><td>TW18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J58">1113-56-208</a></td><td>ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr></tbody></table></div></details><details><summary style="cursor:pointer;padding:12px 16px;color:white">NECK MEAT รอนัดทดลอง · 5 รหัส</summary><p style="padding:0 16px 10px">เลือกหมายเลขสินค้าเพื่อระบุเหตุผลหรือข้อสังเกตจริงในช่อง J ของทะเบียน</p><div class="table-scroll"><table><thead><tr><th>หมวด</th><th>ชนิดไม้</th><th>รหัสสินค้า</th><th>เหตุผล / แผน</th></tr></thead><tbody><tr><th scope="row">NECK MEAT</th><td>F18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J34">1113-54-101</a></td><td>อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">NECK MEAT</th><td>R15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J35">1113-54-203</a></td><td>อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">NECK MEAT</th><td>S18</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J36">1113-54-204</a></td><td>อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">NECK MEAT</th><td>R15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J37">1113-54-205</a></td><td>อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr><tr><th scope="row">NECK MEAT</th><td>R15</td><td><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=J38">1113-54-301</a></td><td>อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต</td></tr></tbody></table></div></details></section>
+    <section class="panel map-panel" aria-labelledby="map-title">
+      <div class="section-top">
+        <div><h2 id="map-title">แผนผังสินค้า</h2><p>กดประเภทงานเพื่อขยายหมวด แล้วเลือกรหัสเพื่อดูสถานะการใช้เครื่องและผลทดลอง</p></div>
+        <label>ค้นหาสินค้า <input type="search" id="map-search" placeholder="รหัส ชื่อ หรือหมวดสินค้า"></label>
+      </div>
+      <div class="map-results" id="map-results" hidden></div>
+      <div class="map-viewport" tabindex="0" aria-label="แผนผังสินค้า เลื่อนเพื่อดูทุกกิ่ง">
+        <div class="map-stage"><svg aria-hidden="true" width="100%" height="100%"></svg></div>
+      </div>
+    </section>
+    <dialog id="spec-detail" aria-labelledby="detail-name">
+      <header><div><small id="detail-path"></small><h2 id="detail-name"></h2></div><form method="dialog"><button class="button">ปิด</button></form></header>
+      <section class="status-detail" id="detail-status"><h3>สถานะการใช้เครื่อง</h3><p></p></section>
+    </dialog>
+
+    <section class="panel category-chart" aria-labelledby="chart-title">
+      <div class="section-top"><div>
+        <h2 id="chart-title">สัดส่วนการใช้เครื่องรายหมวด</h2>
+        <p>รหัสในสถานะ / รหัสทั้งหมดในหมวด (%) · กดส่วนสีเพื่อดูรายชื่อและเหตุผล</p>
+      </div></div>
+      <ul class="chart-key" id="chart-key" aria-label="สีของสถานะ"></ul>
+      <div id="chart-rows"></div>
+    </section>
+    <dialog id="chart-selection" aria-labelledby="chart-selection-title">
+      <header><h2 id="chart-selection-title"></h2><form method="dialog"><button class="button">ปิด</button></form></header>
+      <ul id="chart-list"></ul>
+    </dialog>
+    <section class="panel" aria-labelledby="category-title">
+      <div class="section-top">
+        <div>
+          <h2 id="category-title">สถานะตามหมวดสินค้า</h2>
+          <p>จำนวนรหัสและเปอร์เซ็นต์ของแต่ละสถานะ คิดจากรหัสทั้งหมดในหมวดนั้น · กดชื่อหมวดเพื่อดูทะเบียนสินค้า</p>
+        </div>
+        <label for="category-search">ค้นหาหมวด <input id="category-search" type="search" placeholder="เช่น BB SKIN"></label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="category-title">
+        <table>
+          <thead><tr><th scope="col">หมวดสินค้า</th><th scope="col">ทั้งหมด</th><th scope="col">ใช้ได้</th><th scope="col">ยังใช้ไม่ได้</th><th scope="col">รอทดลอง / รอระบุผล</th></tr></thead>
+          <tbody id="categories">
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A5:K11" target="_blank" rel="noopener">BB SKIN</a></th><td>7</td><td>5 <small class="status-percent">(71.4%)</small></td><td>2 <small class="status-percent">(28.6%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A12:K23" target="_blank" rel="noopener">BL-B</a></th><td>12</td><td>10 <small class="status-percent">(83.3%)</small></td><td>2 <small class="status-percent">(16.7%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A24:K24" target="_blank" rel="noopener">FILLET</a></th><td>1</td><td>1 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A25:K31" target="_blank" rel="noopener">GIZZARD</a></th><td>7</td><td>4 <small class="status-percent">(57.1%)</small></td><td>3 <small class="status-percent">(42.9%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A32:K33" target="_blank" rel="noopener">HEART</a></th><td>2</td><td>2 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+
+
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A34:K38" target="_blank" rel="noopener">NECK MEAT</a></th><td>5</td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>5 <small class="status-percent">(100.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A39:K41" target="_blank" rel="noopener">NECK SKIN</a></th><td>3</td><td>3 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A42:K43" target="_blank" rel="noopener">NEGIMA</a></th><td>2</td><td>2 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A44:K45" target="_blank" rel="noopener">OYSTER MEAT</a></th><td>2</td><td>2 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A46:K46" target="_blank" rel="noopener">SBBK</a></th><td>1</td><td>1 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A47:K47" target="_blank" rel="noopener">SHOULDER MEAT</a></th><td>1</td><td>1 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A48:K51" target="_blank" rel="noopener">TAIL</a></th><td>4</td><td>4 <small class="status-percent">(100.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+
+<tr><th scope="row"><a href="https://docs.google.com/spreadsheets/d/1g5yabM82tcvYGbkrT6on0Az8xr4jhZO0uHM_0sr-oQA/edit#gid=885974715&amp;range=A52:K58" target="_blank" rel="noopener">YAGEN</a></th><td>7</td><td>4 <small class="status-percent">(57.1%)</small></td><td>3 <small class="status-percent">(42.9%)</small></td><td>0 <small class="status-percent">(0.0%)</small></td></tr>
+</tbody>
+        </table>
+      </div>
+      <p class="empty" id="no-results" role="status" hidden>ไม่พบหมวดที่ค้นหา</p>
+    </section>
+  </main>
+  <script>
+    const search = document.querySelector('#category-search');
+    const rows = Array.from(document.querySelector('#categories').rows);
+    const empty = document.querySelector('#no-results');
+    search.addEventListener('input', () => {
+      const keyword = search.value.trim().toLowerCase();
+      for (const row of rows) {
+        row.hidden = !row.cells[0].textContent.toLowerCase().includes(keyword);
+      }
+      empty.hidden = rows.some(row => !row.hidden);
+    });
+  </script>
+
+  <script id="spec-map-data" type="application/json">[
+{"code":"1113-27-101","cat":"BB SKIN","name":"NAE HERB FED CHICKEN BOIL BB SKIN YAKITORI (TORIKAWA) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":5,"stick":"F18"},
+{"code":"1113-27-201","cat":"BB SKIN","name":"YTR 35 G BOILED BB SKIN F15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":6,"stick":"F15"},
+{"code":"1113-27-202","cat":"BB SKIN","name":"HERB FED YTR BOILED BB SKIN 30 G TG15 (50 stickต่อbulk)","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":7,"stick":"TG15"},
+{"code":"1113-27-204","cat":"BB SKIN","name":"HERB YTR BOILED BB SKIN 35 G TG18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":8,"stick":"TG18"},
+{"code":"1113-27-304","cat":"BB SKIN","name":"HERB YTR BOILED BB SKIN 25 G R15 IVQF-4 ไม้ถุง x20","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":9,"stick":"R15"},
+{"code":"1113-27-402","cat":"BB SKIN","name":"HERB FED YTR BOILED BB SKIN 30 G 12R (IF)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":10,"stick":"R12"},
+{"code":"1113-27-403","cat":"BB SKIN","name":"HERB FED YTR BOILED BB SKIN 25 G 12R (IF)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":11,"stick":"R12"},
+{"code":"1113-19-103","cat":"BL-B","name":"NAE HERB FED CHICKEN BL YAKITORI (KIWAMI MOMO) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":12,"stick":"F18"},
+{"code":"1113-19-104","cat":"BL-B","name":"NAE HERB FED  CHICKEN BL AND NEGI YAKITORI 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":13,"stick":"F18"},
+{"code":"1113-19-204","cat":"BL-B","name":"YAKITORI BL 23G SOUIKU HERB, ROUND 15 CM, 18 STICKS","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":14,"stick":"R15"},
+{"code":"1113-19-208","cat":"BL-B","name":"YAKITORI BL 23G SOUIKU HERB, ROUND 15 CM, 15 STICKS","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":15,"stick":"R15"},
+{"code":"1113-19-210","cat":"BL-B","name":"HERB YTR BL 23 G R15 (BLACK INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":16,"stick":"R15"},
+{"code":"1113-19-214","cat":"BL-B","name":"HERB YTR BL 45 G TG18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":17,"stick":"TG18"},
+{"code":"1113-19-215","cat":"BL-B","name":"HERB YTR BL 30 G R15 (100 STICKS x 3 INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":18,"stick":"R15"},
+{"code":"1113-19-217","cat":"BL-B","name":"HERB YTR BL 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":19,"stick":"S18"},
+{"code":"1113-19-218","cat":"BL-B","name":"HERB YTR BL 45 G TW18 ( 30 ไม้bulk) x 6","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":20,"stick":"TW18"},
+{"code":"1113-19-221","cat":"BL-B","name":"HERB YTR BL 23 G R15 (JUCT INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":21,"stick":"R15"},
+{"code":"1113-19-407","cat":"BL-B","name":"HERB FED YTR BL 23 G R15 (BLACK INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":22,"stick":"R15"},
+{"code":"1113-19-409","cat":"BL-B","name":"HERB FED YTR BL 30 G R15 (INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":23,"stick":"R15"},
+{"code":"1113-44-201","cat":"FILLET","name":"HERB YTR FILLET 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":24,"stick":"S18"},
+{"code":"1113-66-101","cat":"GIZZARD","name":"NAE HERB FED CHICKEN GIZZARD YAKITORI (SUNAGIMO) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":25,"stick":"F18"},
+{"code":"1113-66-202","cat":"GIZZARD","name":"HERB FED YTR GIZZARD 35G R15 (25 ไม้ต่อbulk x 10 )","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":26,"stick":"R15"},
+{"code":"1113-66-203","cat":"GIZZARD","name":"HERB YTR GIZZARD 35 G TG18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":27,"stick":"TG18"},
+{"code":"1113-66-204","cat":"GIZZARD","name":"HERB YTR GIZZARD 30 G R15 (100 STICKS  x 3 INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":28,"stick":"R15"},
+{"code":"1113-66-205","cat":"GIZZARD","name":"HERB YTR GIZZARD 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":29,"stick":"S18"},
+{"code":"1113-66-206","cat":"GIZZARD","name":"HERB YTR GIZZARD 35 G TW18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":30,"stick":"TW18"},
+{"code":"1113-66-402","cat":"GIZZARD","name":"YTR GIZZARD 30 G TG15 (50 ไม้ต่อbulk x6)","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":31,"stick":"TG15"},
+{"code":"1113-65-101","cat":"HEART","name":"NAE HERB FED CHICKEN HEART YAKITORI (HATSU) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":32,"stick":"F18"},
+{"code":"1113-65-203","cat":"HEART","name":"HERB YTR HEART OPEN CUT 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":33,"stick":"S18"},
+{"code":"1113-54-101","cat":"NECK MEAT","name":"NAE HERB FED CHICKEN NECK MEAT YAKITORI (KUBI NIKU) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"รอทดลอง","conditions":"อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":34,"stick":"F18"},
+{"code":"1113-54-203","cat":"NECK MEAT","name":"HERB FED YTR NECK MEAT 30 G R15 (50 ไม้ต่อbulk x6)","date":"","tested":"","passed":"","status":"รอทดลอง","conditions":"อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":35,"stick":"R15"},
+{"code":"1113-54-204","cat":"NECK MEAT","name":"HERB YTR NECK MEAT 40 G S18","date":"","tested":"","passed":"","status":"รอทดลอง","conditions":"อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":36,"stick":"S18"},
+{"code":"1113-54-205","cat":"NECK MEAT","name":"HERB FED YTR NECK MEAT 30 G R15 (50 ไม้ต่อbulk x6)","date":"","tested":"","passed":"","status":"รอทดลอง","conditions":"อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":37,"stick":"R15"},
+{"code":"1113-54-301","cat":"NECK MEAT","name":"HERB YTR NECK MEAT 25 G R15 IVQF","date":"","tested":"","passed":"","status":"รอทดลอง","conditions":"อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":38,"stick":"R15"},
+{"code":"1113-53-201","cat":"NECK SKIN","name":"HERB FED YTR NECK SKIN 40 G R15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":39,"stick":"R15"},
+{"code":"1113-53-202","cat":"NECK SKIN","name":"HERB YTR NECK SKIN 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":40,"stick":"S18"},
+{"code":"1113-53-203","cat":"NECK SKIN","name":"HERB YTR NECK SKIN 30 G R15 (100 STICKS x 3 INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":41,"stick":"R15"},
+{"code":"1113-19-216","cat":"NEGIMA","name":"HERB YTR BL+NEGIMA 30 G R15 (100 STICKS x 3 INNER BOX)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":42,"stick":"R15"},
+{"code":"1113-19-303","cat":"NEGIMA","name":"HERB  YTR BL NEGIMA 25 G R15 IVQF-4 ไม้ถุง x20","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":43,"stick":"R15"},
+{"code":"1113-19-102","cat":"OYSTER MEAT","name":"NAE HEAB FED CHICKEN OYSTER MEAT YAKITORI (SORIRESU) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":44,"stick":"F18"},
+{"code":"1113-19-209","cat":"OYSTER MEAT","name":"HERB FED YTR OYSTER MEAT 30 G R15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":45,"stick":"R15"},
+{"code":"111329101","cat":"SBBK","name":"NAE HERB FED CHICKEN SBBK YAKITORI (MUNE) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":46,"stick":"F18"},
+{"code":"111329102","cat":"SHOULDER MEAT","name":"NAE HERB FED CHICKEN SHOULDER MEAT YAKITORI (KATANIKU ) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":47,"stick":"F18"},
+{"code":"1113-58-101","cat":"TAIL","name":"NAE HERB FED CHICKEN TAIL YAKITORI (BONJIRI) 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":48,"stick":"F18"},
+{"code":"1113-58-202","cat":"TAIL","name":"YTR  30 G TAIL F15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":49,"stick":"F15"},
+{"code":"1113-58-203","cat":"TAIL","name":"HERB YTR TAIL 40 G S18","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":50,"stick":"S18"},
+{"code":"1113-58-303","cat":"TAIL","name":"HERB  YTR TAIL 25 G R15 IVQF-4 ไม้ถุง x20","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":51,"stick":"R15"},
+{"code":"1113-56-101","cat":"YAGEN","name":"NAE HERB FED CHICKEN SOFTBONE AND BONJIRI YAKITORI 40 G (10 STICK-PACK)","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":52,"stick":"F18"},
+{"code":"1113-56-201","cat":"YAGEN","name":"HERB FED YTR BB + YAGEN 40 G R15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":53,"stick":"R15"},
+{"code":"1113-56-202","cat":"YAGEN","name":"YTR SOFTBONE WITH BL MEAT 30 G TG15","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":54,"stick":"TG15"},
+{"code":"1113-56-204","cat":"YAGEN","name":"HERB FED YTR BB + YAGEN 40 G R15","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":55,"stick":"R15"},
+{"code":"1113-56-205","cat":"YAGEN","name":"HERB YTR BL+SOFT BONE 40 G TG18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":56,"stick":"TG18"},
+{"code":"1113-56-206","cat":"YAGEN","name":"HERB YTR BB+YAGEN 45 G S18 rev.02","date":"","tested":"","passed":"","status":"ใช้ได้","conditions":"","type":"สินค้าเสียบไม้","row":57,"stick":"S18"},
+{"code":"1113-56-208","cat":"YAGEN","name":"HERB YTR BL+SOFT BONE 40 G TW18","date":"","tested":"","passed":"","status":"ยังใช้ไม่ได้","conditions":"ไม้ธง — อยู่ในแผนทดลองและทดสอบกับเครื่องก่อนนำไปผลิต","type":"สินค้าเสียบไม้","row":58,"stick":"TW18"}
+]</script>
+  <script>
+  (() => {
+    const products = JSON.parse(document.querySelector('#spec-map-data').textContent);
+    const stage = document.querySelector('.map-stage');
+    const svg = stage.querySelector('svg');
+    const edges = [];
+    const dialog = document.querySelector('#spec-detail');
+    function element(tag, className, label) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (label) el.textContent = label;
+      return el;
+    }
+    function openProduct(product) {
+      document.querySelector('#detail-path').textContent = [product.type, product.cat, product.stick].filter(Boolean).join(' / ');
+      document.querySelector('#detail-name').textContent = 'สินค้า ' + product.code + ' ' + product.name;
+      const status = document.querySelector('#detail-status');
+      const trial = [
+        product.date && 'วันที่ ' + product.date,
+        product.tested && 'ทดลอง ' + product.tested + ' ไม้',
+        product.passed && 'ผ่าน ' + product.passed + ' ไม้',
+        product.conditions
+      ].filter(Boolean);
+      status.dataset.machineStatus = product.status;
+      status.querySelector('p').textContent = [product.status || 'รอระบุผล', ...trial].join(' · ');
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    const chartStates = ['ใช้ได้','ยังใช้ไม่ได้','รอทดลอง / รอระบุผล'];
+    const chartKey = document.querySelector('#chart-key');
+    const chartRows = document.querySelector('#chart-rows');
+    const selection = document.querySelector('#chart-selection');
+    for (const state of chartStates) {
+      const item = element('li','',state);
+      item.dataset.machineStatus = state;
+      chartKey.append(item);
+    }
+    function showChartProducts(title, items) {
+      document.querySelector('#chart-selection-title').textContent = title;
+      const list = document.querySelector('#chart-list');
+      list.replaceChildren();
+      for (const product of items) {
+        const item = element('li');
+        const button = element('button','map-result',product.code + ' · ' + product.name + ' · ' + (product.stick || 'ไม่ระบุไม้') + ' · ' + (product.status || 'รอระบุผล'));
+        button.dataset.machineStatus = product.status;
+        button.addEventListener('click', () => openProduct(product));
+        item.append(button);
+        if (product.conditions) item.append(element('p','', product.conditions));
+        list.append(item);
+      }
+      selection.showModal();
+      selection.scrollTop = 0;
+    }
+    const categories = new Map();
+    for (const product of products) {
+      if (!categories.has(product.cat)) categories.set(product.cat, []);
+      categories.get(product.cat).push(product);
+    }
+    const scope = document.querySelector('#category-scope');
+    const woodLevel = document.querySelector('#wood-level');
+    const woodNames = { F:'ไม้แบน', R:'ไม้กลม', S:'ไม้เหลี่ยม', TG:'ไม้ธง', TW:'ไม้ธง' };
+    const percentOf = (n,total) => (total ? 100*n/total : 0).toFixed(1) + '%';
+    const readyCount = items => items.filter(p => p.status === chartStates[0]).length;
+    const stateOf = p => chartStates.includes(p.status) ? p.status : chartStates[2];
+    function woodLabel(p) {
+      const match = /^(TG|TW|F|R|S)(\d+)$/.exec(p.stick || '');
+      if (!match) return 'ไม่ระบุชนิดไม้';
+      const name = woodNames[match[1]];
+      return woodLevel.value === 'code' ? name+' '+p.stick+' ('+match[2]+' ซม.)' : name;
+    }
+    function detailButton(label,title,items) {
+      const button = element('button','',label);
+      button.type = 'button';
+      button.disabled = !items.length;
+      button.setAttribute('aria-haspopup','dialog');
+      button.addEventListener('click', () => showChartProducts(title,items));
+      return button;
+    }
+    scope.add(new Option('ทุกหมวด ('+categories.size+' หมวด)',''));
+    for (const [name,items] of categories) {
+      scope.add(new Option(name+' · ใช้ได้ '+percentOf(readyCount(items),items.length),name));
+    }
+    function renderBreakdown() {
+      const name = scope.value || 'ทุกหมวด';
+      const items = categories.get(scope.value) || products;
+      const total = items.length;
+      const ready = readyCount(items);
+      document.querySelector('#scope-result').textContent =
+        name+' · ใช้ได้ '+ready+'/'+total+' รหัส ('+percentOf(ready,total)+')';
+      const rates = document.querySelector('#scope-rates');
+      rates.replaceChildren();
+      for (const state of chartStates) {
+        const group = items.filter(p => stateOf(p) === state);
+        const pct = percentOf(group.length,total);
+        const line = detailButton('',name+' · '+state,group);
+        line.className = 'rate-line';
+        line.dataset.machineStatus = state;
+        const rail = element('span','rate-rail');
+        const fill = element('i');
+        fill.style.width = pct;
+        rail.append(fill);
+        line.append(element('span','',state),rail,element('span','',group.length+' ('+pct+')'));
+        rates.append(line);
+      }
+      const groups = new Map();
+      for (const p of items) {
+        const key = woodLabel(p);
+        if (!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(p);
+      }
+      const body = document.querySelector('#wood-rows');
+      body.replaceChildren();
+      for (const [wood,group] of [...groups].sort((a,b)=>b[1].length-a[1].length || a[0].localeCompare(b[0],'th'))) {
+        const n = group.length, passed = readyCount(group);
+        const row = element('tr');
+        const heading = element('th');
+        heading.scope = 'row';
+        heading.append(detailButton(wood,name+' · '+wood+' · '+n+' รหัส',group));
+        row.append(heading,element('td','',n+' ('+percentOf(n,total)+')'),
+          element('td','',passed+'/'+n+' ('+percentOf(passed,n)+')'));
+        body.append(row);
+      }
+    }
+    scope.addEventListener('change',renderBreakdown);
+    woodLevel.addEventListener('change',renderBreakdown);
+    renderBreakdown();
+    function chartColumn(titleText) {
+      const column = element('section','chart-column');
+      const title = element('h3','',titleText);
+      title.append(element('small'));
+      column.append(title);
+      chartRows.append(column);
+      return column;
+    }
+    const followUpColumn = chartColumn('หมวดที่ยังต้องติดตาม');
+    const readyColumn = chartColumn('หมวดที่ใช้ได้ทุกรหัส');
+    for (const [category, items] of categories) {
+      const row = element('div','chart-row');
+      const plot = element('div');
+      const track = element('div','chart-track');
+      const caption = element('div','chart-caption');
+      for (const state of chartStates) {
+        const group = items.filter(p => stateOf(p) === state);
+        if (!group.length) continue;
+        const percent = (100 * group.length / items.length).toFixed(1);
+        const count = group.length + '/' + items.length + ' รหัส (' + percent + '%)';
+        const title = category + ' · ' + state + ' · ' + count;
+        const segment = element('button','chart-segment');
+        segment.dataset.machineStatus = state;
+        segment.style.flex = group.length + ' 1 0px';
+        segment.title = title;
+        segment.setAttribute('aria-label',title);
+        segment.setAttribute('aria-haspopup','dialog');
+        segment.addEventListener('click', () => showChartProducts(title,group));
+        track.append(segment);
+        const label = element('span','',group.length + '/' + items.length + ' (' + Number(percent) + '%)');
+        label.title = title;
+        label.setAttribute('aria-label',title);
+        label.dataset.machineStatus = state;
+        caption.append(label);
+      }
+      plot.append(track,caption);
+      row.append(element('h4','',category),plot);
+      const column = items.every(p => p.status === 'ใช้ได้') ? readyColumn : followUpColumn;
+      column.append(row);
+    }
+    for (const column of [followUpColumn,readyColumn]) {
+      column.querySelector('small').textContent = column.querySelectorAll('.chart-row').length + ' หมวด';
+    }
+    function draw() {
+      const bounds = stage.getBoundingClientRect();
+      const paths = [];
+      for (const [from, to] of edges) {
+        if (!to.getClientRects().length) continue;
+        const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+        const x1 = a.right - bounds.left, x2 = b.left - bounds.left;
+        const y1 = a.top + a.height / 2 - bounds.top, y2 = b.top + b.height / 2 - bounds.top;
+        const mid = (x1 + x2) / 2;
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d', `M${x1} ${y1} C${mid} ${y1},${mid} ${y2},${x2} ${y2}`);
+        paths.push(path);
+      }
+      svg.replaceChildren(...paths);
+    }
+    const levels = ['type','cat','code'];
+    function branch(label, items, depth, parentButton) {
+      const wrap = element('div','map-branch');
+      const button = element('button','map-node' + (depth === 0 ? ' root' : ''), label);
+      wrap.append(button);
+      if (parentButton) edges.push([parentButton, button]);
+      if (depth === levels.length) {
+        button.dataset.machineStatus = items[0].status;
+        button.title = items[0].name + ' · ' + items[0].status;
+        button.setAttribute('aria-haspopup','dialog');
+        button.append(element('span','full-name',items[0].name));
+        button.addEventListener('click', () => openProduct(items[0]));
+        return wrap;
+      }
+      button.append(element('small','',items.length + ' รหัส'));
+      const children = element('div','map-children');
+      children.hidden = depth !== 0;
+      button.setAttribute('aria-expanded', String(!children.hidden));
+      const groups = new Map();
+      for (const item of items) {
+        const key = item[levels[depth]];
+        if (!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(item);
+      }
+      for (const [key, group] of groups) children.append(branch(key,group,depth+1,button));
+      button.addEventListener('click', () => {
+        children.hidden = !children.hidden;
+        button.setAttribute('aria-expanded', String(!children.hidden));
+        draw();
+        if (!children.hidden) children.querySelector('button').scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+      wrap.append(children);
+      return wrap;
+    }
+    stage.append(branch('ทะเบียนสินค้า', products, 0));
+    new ResizeObserver(draw).observe(stage);
+    document.fonts.ready.then(draw);
+    const search = document.querySelector('#map-search');
+    const results = document.querySelector('#map-results');
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      results.replaceChildren();
+      results.hidden = !term;
+      if (!term) return;
+      for (const p of products) {
+        if (![p.code,p.name,p.cat].join(' ').toLowerCase().includes(term)) continue;
+        const option = element('button','map-result',p.code + ' · ' + p.name);
+        option.dataset.machineStatus = p.status;
+        option.addEventListener('click', () => openProduct(p));
+        results.append(option);
+      }
+      if (!results.childElementCount) results.textContent = 'ไม่พบสินค้าที่ค้นหา';
+    });
+  })();
+  </script>
+
+</body>
+</html>
+
