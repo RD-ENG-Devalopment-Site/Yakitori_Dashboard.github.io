@@ -1,5 +1,5 @@
 (function (global) {
-    const BUILD_VERSION = "20261002-layout-readonly-01";
+    const BUILD_VERSION = "20261210-ui-01";
     const CONFIG = {
         appsScriptUrl: "https://script.google.com/macros/s/AKfycbzCP20irjQdA65MEQXeB4KW8kkvmYRMJYbL8Zm1IdklPpKvvmTIIFcx0Zs_pm3Nwyel/exec",
         buildVersion: BUILD_VERSION
@@ -27,7 +27,7 @@
         root.querySelectorAll('a[href], script[src], link[href], iframe[src], source[src]').forEach((node) => {
             const attr = node.tagName === 'A' || node.tagName === 'LINK' ? 'href' : 'src';
             const current = node.getAttribute(attr);
-            if (!current) return;
+            if (!current || current.startsWith('#') || node.id === 'appPageFrame') return;
             const stamped = appendVersion(current);
             if (stamped && stamped !== current) node.setAttribute(attr, stamped);
         });

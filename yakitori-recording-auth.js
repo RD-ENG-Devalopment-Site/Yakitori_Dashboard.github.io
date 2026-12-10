@@ -71,7 +71,9 @@
   function consumeReturnUrl() {
     const url = sessionStorage.getItem(RETURN_KEY);
     sessionStorage.removeItem(RETURN_KEY);
-    return url || '';
+    // Only return to a local recording form, including its filters and fragment.
+    if (!url || !/^(BlockTrackerRecord|DataRecordingApproval|MachineBreakdownLog|MachineConfiguration)\.html(?:[?#]|$)/.test(url)) return '';
+    return url;
   }
 
   function mountSessionControls() {

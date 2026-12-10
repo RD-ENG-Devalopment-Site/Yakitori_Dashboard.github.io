@@ -271,6 +271,7 @@ h1{text-wrap:balance}
 nav a:last-child{max-width:100px;text-align:right}
 }
 </style>
+<link rel="stylesheet" href="apex-ui.css?v=20261210-ui-01">
 </head>
 <body class="m1-theme m1-analysis">
 <nav><div class="wrap">
@@ -286,6 +287,7 @@ nav a:last-child{max-width:100px;text-align:right}
 <label>กลุ่มพนักงาน<select id="group"><option value="">ทุกกลุ่ม</option><option>G1</option><option>G2</option><option>G3</option><option>G4</option></select></label>
 <label>กะผลิต<select id="shift"><option value="">ทุกกะ</option><option>A</option><option>B</option></select></label>
 <label>เรียงตาม<select id="sort"><option value="type">ประเภทสินค้า</option><option value="low">ส่วนต่างต้นทุน ต่ำไปสูง</option><option value="high">ส่วนต่างต้นทุน สูงไปต่ำ</option></select></label>
+<button type="button" id="resetCostFilters" class="apex-action">ล้างตัวกรอง</button>
 </div>
 <section class="card decision" aria-labelledby="decisionTitle">
   <div class="head">
@@ -648,6 +650,10 @@ function evidenceDetails({product,records}) {
     '</dl>'+review;
 }
 for (const type of [...new Set(products.map(p=>p.type))].sort()) byId("type").add(new Option(type,type));
+byId("resetCostFilters").onclick = () => {
+  for (const id of ["type","group","shift","sort"]) byId(id).selectedIndex = 0;
+  render();
+};
 for (const id of ["type","group","shift","sort"]) byId(id).addEventListener("change",render);
 byId("both").onclick=()=>{gapMode=false;render();};
 byId("gap").onclick=()=>{gapMode=true;render();};

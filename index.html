@@ -168,6 +168,7 @@
         }
     </style>
     <link rel="stylesheet" href="yakitori-m1-theme.css?v=20260719-01">
+<link rel="stylesheet" href="apex-ui.css?v=20261210-ui-01">
 </head>
 <body class="m1-theme m1-portal flex h-screen w-full">
 
@@ -186,7 +187,9 @@
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+        <div id="menuTools" class="px-4 pt-4"><input id="menuSearch" type="search" placeholder="ค้นหาเมนู" aria-label="ค้นหาเมนู" aria-controls="menuResults"></div>
+        <nav id="menuResults" aria-label="ผลการค้นหา" hidden></nav>
+        <div id="menuList" class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
             <p class="text-[11px] text-[#6b7280] font-bold uppercase tracking-wider mb-4 px-2">Experimental Data</p>
             <div>
                 <a href="index.html" data-app-home class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
@@ -348,7 +351,8 @@
         </footer>
     </aside>
 
-    <button id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="Close navigation" title="Close navigation">
+    <button id="menuShade" tabindex="-1" aria-label="ปิดเมนู"></button>
+    <button aria-controls="appSidebar" id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="Close navigation" title="Close navigation">
         <svg id="sidebarToggleIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
@@ -357,12 +361,8 @@
     <main id="appMainShell" class="flex-1 flex flex-col h-full overflow-hidden relative">
         
         <header class="h-[70px] bg-[#1a1d27] border-b border-[#323248] flex items-center justify-between px-8 flex-shrink-0">
-            <div class="flex items-center gap-2">
-                <span class="text-[#a1a5b7] text-sm">Welcome to</span>
-                <span class="text-white font-bold text-sm">Experimental Data</span>
-            </div>
-            
-            <div class="flex items-center gap-4">
+            <nav id="apexCrumbs" aria-label="ตำแหน่งปัจจุบัน"><a id="homeCrumb" href="index.html" hidden>Main Summary</a><span id="currentPage" aria-live="polite">Main Summary</span></nav>
+            <div class="apex-clock flex items-center gap-4 ml-auto">
                 <div class="text-right">
                     <div id="headerDateTime" class="text-sm text-[#e4e6ef] font-semibold whitespace-nowrap">--</div>
                 </div>
@@ -373,6 +373,7 @@
                     </svg>
                 </div>
             </div>
+        <div id="apexTools"><button type="button" class="apex-action" aria-controls="apexOptions" aria-expanded="false" id="toolsToggle">เครื่องมือ</button><section id="apexOptions" hidden></section></div>
         </header>
 
         <div id="appHomeView" class="flex-1 overflow-y-auto p-4 md:p-8">
@@ -482,9 +483,11 @@
         </div>
     </main>
 
-    <script src="yakitori-runtime.js?v=20260617-04"></script>
+    <script src="apex-shell.js?v=20261210-ui-01"></script>
+    <script src="yakitori-runtime.js?v=20261210-ui-01"></script>
     <script>
         function toggleMenu(menuId, iconId) {
+            if (document.body.classList.contains('sidebar-collapsed')) setSidebarCollapsed(false);
             const menu = document.getElementById(menuId);
             const icon = document.getElementById(iconId);
             const expanded = menu.classList.toggle('open');
@@ -494,7 +497,8 @@
 
         function syncMenuDisclosure(menu, expanded) {
             const trigger = menu.previousElementSibling;
-            if (trigger?.getAttribute('aria-controls') !== menu.id) return;
+            if (!trigger) return;
+            trigger.setAttribute('aria-controls',menu.id);
             trigger.setAttribute('aria-expanded', String(expanded));
             menu.inert = !expanded;
         }
@@ -514,27 +518,40 @@
             }
 
             button.setAttribute('aria-label', collapsed ? 'Open navigation' : 'Close navigation');
+            button.setAttribute('aria-expanded', String(!collapsed));
+            byId('appSidebar').inert = compact.matches && collapsed;
+            byId('appMainShell').inert = compact.matches && !collapsed;
+            if (collapsed && byId('menuSearch').value) {
+                byId('menuSearch').value = '';
+                byId('menuSearch').dispatchEvent(new Event('input'));
+            }
             button.title = collapsed ? 'Open navigation' : 'Close navigation';
             icon.innerHTML = collapsed
-                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>'
+                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>'
                 : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>';
 
             try {
-                localStorage.setItem('apex-sidebar-collapsed', collapsed ? 'true' : 'false');
+                if (!compact.matches) localStorage.setItem('apex-sidebar-collapsed', collapsed ? 'true' : 'false');
             } catch (error) {
                 // Browser privacy settings may disable local storage; the toggle still works for this session.
             }
         }
 
         function toggleSidebar() {
-            setSidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
+            const opening = document.body.classList.contains('sidebar-collapsed');
+            setSidebarCollapsed(!opening);
+            if (opening) {
+                const group = byId('menuList').querySelector('[aria-current="page"]')?.closest('.sidebar-dropdown');
+                if (group && !group.classList.contains('open')) group.previousElementSibling.click();
+                if (compact.matches) byId('menuSearch').focus();
+            }
         }
 
         function initializeSidebarToggle() {
             try {
-                setSidebarCollapsed(localStorage.getItem('apex-sidebar-collapsed') === 'true');
+                setSidebarCollapsed(compact.matches || localStorage.getItem('apex-sidebar-collapsed') === 'true');
             } catch (error) {
-                setSidebarCollapsed(false);
+                setSidebarCollapsed(compact.matches);
             }
         }
 
@@ -545,147 +562,6 @@
                     || item.getAttribute('aria-label');
                 if (label) item.title = label;
             });
-        }
-
-        const appRouterState = {
-            currentPath: '',
-            frameDocument: null
-        };
-
-        function isAppPageLink(url) {
-            if (!url || !['http:', 'https:', 'file:'].includes(url.protocol)) return false;
-            if (url.protocol !== 'file:' && url.origin !== window.location.origin) return false;
-            return /\.html?$/i.test(url.pathname);
-        }
-
-        function getAppRoutePath(url) {
-            const base = new URL('.', window.location.href);
-            const routeUrl = url instanceof URL ? url : new URL(url, base);
-            const routePath = decodeURIComponent(routeUrl.pathname).replace(decodeURIComponent(base.pathname), '');
-            return `${routePath}${routeUrl.search}${routeUrl.hash}`;
-        }
-
-        function setActiveAppRoute(routePath) {
-            document.querySelectorAll('#appSidebar a[href]').forEach(link => {
-                link.classList.remove('app-route-active');
-                if (!routePath) return;
-                try {
-                    const linkPath = getAppRoutePath(new URL(link.getAttribute('href'), window.location.href)).split('#')[0];
-                    const activePath = routePath.split('#')[0];
-                    if (linkPath === activePath) link.classList.add('app-route-active');
-                } catch (error) {
-                    // Ignore placeholder links.
-                }
-            });
-        }
-
-        function updateAppHistory(routePath, replaceState = false) {
-            try {
-                const nextUrl = new URL(window.location.href);
-                if (routePath) nextUrl.searchParams.set('view', routePath);
-                else nextUrl.searchParams.delete('view');
-                const method = replaceState ? 'replaceState' : 'pushState';
-                history[method]({ appView: routePath }, '', nextUrl);
-            } catch (error) {
-                console.warn('App route history unavailable', error);
-            }
-        }
-
-        function showAppHome(options = {}) {
-            const homeView = document.getElementById('appHomeView');
-            const pageView = document.getElementById('appPageView');
-            const frame = document.getElementById('appPageFrame');
-            if (!homeView || !pageView || !frame) return;
-
-            homeView.classList.remove('hidden');
-            pageView.classList.add('hidden');
-            frame.removeAttribute('src');
-            appRouterState.currentPath = '';
-            setActiveAppRoute('');
-            if (!options.skipHistory) updateAppHistory('', options.replaceState);
-            if (dashboardReady && (!lastDashboardRefreshAt || Date.now() - lastDashboardRefreshAt.getTime() > 30000)) {
-                renderDashboardData();
-            }
-        }
-
-        function openAppPage(href, options = {}) {
-            const routeUrl = new URL(href, window.location.href);
-            const routePath = getAppRoutePath(routeUrl);
-            const rootRoute = routePath.split(/[?#]/)[0].replace(/^\.\//, '').toLowerCase();
-            if (rootRoute === 'index.html' || rootRoute === 'main.html') {
-                showAppHome(options);
-                return;
-            }
-            if (!isAppPageLink(routeUrl)) {
-                window.location.href = routeUrl.href;
-                return;
-            }
-
-            const homeView = document.getElementById('appHomeView');
-            const pageView = document.getElementById('appPageView');
-            const frame = document.getElementById('appPageFrame');
-            if (!homeView || !pageView || !frame) return;
-
-            homeView.classList.add('hidden');
-            pageView.classList.remove('hidden');
-            appRouterState.currentPath = routePath;
-            setActiveAppRoute(routePath);
-            frame.src = routeUrl.href;
-            if (!options.skipHistory) updateAppHistory(routePath, options.replaceState);
-        }
-
-        function bindFrameNavigation() {
-            const frame = document.getElementById('appPageFrame');
-            if (!frame) return;
-
-            frame.addEventListener('load', () => {
-                try {
-                    const frameDocument = frame.contentDocument;
-                    if (!frameDocument || appRouterState.frameDocument === frameDocument) return;
-                    appRouterState.frameDocument = frameDocument;
-
-                    frameDocument.querySelectorAll('a[target="_blank"]').forEach(link => {
-                        link.setAttribute('target', '_self');
-                    });
-
-                    frameDocument.addEventListener('click', event => {
-                        const link = event.target.closest('a[href]');
-                        if (!link || link.hasAttribute('download')) return;
-                        const rawHref = link.getAttribute('href');
-                        if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:')) return;
-                        const targetUrl = new URL(rawHref, frame.contentWindow.location.href);
-                        if (!isAppPageLink(targetUrl)) return;
-                        event.preventDefault();
-                        openAppPage(targetUrl.href);
-                    });
-                } catch (error) {
-                    console.warn('Embedded page navigation could not be normalized', error);
-                }
-            });
-        }
-
-        function initializeAppRouter() {
-            bindFrameNavigation();
-            document.addEventListener('click', event => {
-                const link = event.target.closest('a[href]');
-                if (!link || link.hasAttribute('download')) return;
-                const rawHref = link.getAttribute('href');
-                if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:')) return;
-                const targetUrl = new URL(rawHref, window.location.href);
-                if (!isAppPageLink(targetUrl)) return;
-                event.preventDefault();
-                openAppPage(targetUrl.href);
-            });
-
-            window.addEventListener('popstate', () => {
-                const routePath = new URL(window.location.href).searchParams.get('view');
-                if (routePath) openAppPage(routePath, { skipHistory: true });
-                else showAppHome({ skipHistory: true });
-            });
-
-            const initialRoute = new URL(window.location.href).searchParams.get('view');
-            if (initialRoute) openAppPage(initialRoute, { skipHistory: true });
-            else showAppHome({ skipHistory: true });
         }
 
         const lineConfigs = [
@@ -733,6 +609,8 @@
         let dateRange = { from: '', to: '' };
 
         window.onload = function() {
+            document.querySelectorAll('.sidebar-dropdown').forEach(menu => syncMenuDisclosure(menu,menu.classList.contains('open')));
+            initializeTools();
             initializeSidebarLabels();
             initializeSidebarToggle();
             initializeAppRouter();
@@ -800,9 +678,15 @@
                         <label class="text-[#a1a5b7]">ตั้งแต่วันที่<input id="dateFrom" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#151521] text-white px-3 py-2"></label>
                         <label class="text-[#a1a5b7]">ถึงวันที่<input id="dateTo" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#151521] text-white px-3 py-2"></label>
                         <button id="clearDateRange" type="button" class="rounded-lg border border-[#323248] px-3 py-2 text-white">ทุกวันที่</button>
+                        <button type="button" id="resetFilters" class="apex-action">ล้างวันที่และกะ</button>
+                        <span id="refreshTime" class="text-[#a1a5b7]"></span>
                         <span id="dateRangeNote" class="w-full text-[#a1a5b7]" aria-live="polite">ทุกวันที่ · แสดงวันที่ของข้อมูลแต่ละกะ</span>
                     </div>
                 `);
+                byId('resetFilters').onclick = () => {
+                    setActiveShiftFilter('all');
+                    byId('clearDateRange').click();
+                };
                 const applyDates = () => {
                     const from = document.getElementById('dateFrom').value;
                     const to = document.getElementById('dateTo').value;
@@ -2129,7 +2013,11 @@
             });
             try {
                 await Promise.all(lineConfigs.map(config => loadDashboardLine(config, feed => receiveFeed(config, feed))));
-                if (generation === dashboardLoadGeneration) lastDashboardRefreshAt = new Date();
+                if (generation === dashboardLoadGeneration) {
+                    lastDashboardRefreshAt = new Date();
+                    const stamp = document.getElementById('refreshTime');
+                    if (stamp) stamp.textContent = 'ตรวจแหล่งข้อมูลผลิตล่าสุด ' + lastDashboardRefreshAt.toLocaleString('th-TH');
+                }
                 await breakdownPromise;
             } catch (error) {
                 console.error('Failed to refresh dashboard', error);

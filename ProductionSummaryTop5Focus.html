@@ -10,7 +10,7 @@
     <title>Production Summary & Focus 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="yakitori-runtime.js?v=20260617-04"></script>
+    <script src="yakitori-runtime.js?v=20261210-ui-01"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap');
         body {
@@ -83,6 +83,7 @@
         }
     </style>
     <link rel="stylesheet" href="yakitori-m1-theme.css?v=20260719-01">
+<link rel="stylesheet" href="apex-ui.css?v=20261210-ui-01">
 </head>
 <body class="m1-theme m1-analysis min-h-screen flex flex-col p-4 md:p-8">
 
@@ -800,6 +801,12 @@
             rerenderFilteredSections();
         }
 
+        function resetSummaryFilters() {
+            filterState.capability = 'all';
+            filterState.type = 'ALL';
+            rerenderFilteredSections();
+        }
+
         function renderFilterControls() {
             const container = document.getElementById('filterControls');
             const capabilityOptions = [
@@ -831,6 +838,7 @@
                         ${typeOptionsHtml}
                     </select>
                 </label>
+                <button type="button" class="apex-action" onclick="resetSummaryFilters()">ล้างตัวกรอง</button>
             `;
         }
 

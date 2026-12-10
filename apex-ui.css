@@ -1,0 +1,84 @@
+:root {
+  --apex-bg:#151521; --apex-panel:#1e1e2d; --apex-line:#323248;
+  --apex-primary:#009ef7; --apex-success:#50cd89; --apex-warning:#ffc700; --apex-danger:#f1416c;
+  --apex-font:Inter,Sarabun,"Noto Sans Thai",Tahoma,sans-serif;
+  --apex-radius:12px;
+  /* Keep legacy M1 components and new portal controls on the same palette. */
+  --m1-bg:var(--apex-bg); --m1-surface:var(--apex-panel); --m1-border:var(--apex-line);
+  --m1-blue:var(--apex-primary); --m1-green:var(--apex-success);
+  --m1-yellow:var(--apex-warning); --m1-pink:var(--apex-danger); --m1-radius:var(--apex-radius);
+}
+@media screen {
+  html body, html body.m1-theme, body.m1-theme :is(h1,h2,h3,h4,h5,h6,.font-en),
+  body :is(button,input,select,textarea,table,.font-en) {
+    font-family:var(--apex-font);
+    font-variant-numeric:tabular-nums;
+  }
+  html body {background-color:var(--apex-bg)}
+  body :is(.card,.kpi-card,.panel,.summary-card,.surface-card,.bg-card) {
+    border-radius:var(--apex-radius); border-color:var(--apex-line);
+  }
+  body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea) {
+    max-width:100%; border-radius:7px;
+  }
+  body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+    outline:2px solid #58c3ff; outline-offset:2px;
+  }
+  body :is(button,a)[aria-disabled=true],button:disabled {cursor:not-allowed}
+  body table :is(td,th) {font-variant-numeric:tabular-nums}
+  body table th {font-weight:600}
+  body :is(.card,.panel,.surface-card,.bg-card) {background-color:var(--apex-panel)}
+  body :is(.apex-action,#menuSearch) {line-height:1.5}
+  body :is(.apex-action,button[type=submit]) {min-height:36px}
+  #appMainShell > header {background:var(--apex-panel);border-color:var(--apex-line)}
+  body.m1-portal:has(#appMainShell) {height:100dvh}
+  #appMainShell {min-width:0}
+  #appMainShell > header {gap:12px;padding-inline:22px;height:60px}
+  #apexCrumbs {display:flex;align-items:center;gap:10px;min-width:0;font-size:14px;color:white}
+  #homeCrumb {color:#84cfff;white-space:nowrap}
+  #homeCrumb::after {content:' /';color:#8389a1;margin-left:8px}
+  #currentPage {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  #appSidebar .app-route-active {background:#193552;color:#fff;border-left:3px solid var(--apex-primary)}
+  #menuSearch {width:100%;background:var(--apex-bg);border:1px solid #494961;color:white;padding:9px 12px}
+  #menuResults {overflow:auto;padding:14px;flex:1;color:#c8cadd}
+  #menuResults a {display:block;padding:10px;border-radius:7px}
+  #menuResults a:hover {background:#303046;color:white}
+  #menuShade,.sidebar-collapsed #menuTools,.sidebar-collapsed #menuResults {display:none}
+  .apex-action {color:#edf3ff;background:var(--apex-panel);border:1px solid #494961;padding:7px 12px;border-radius:8px;font-size:13px}
+  .apex-action:hover {border-color:var(--apex-primary)}
+  #apexTools {position:relative;flex:none}
+  #apexOptions {position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:min(340px,90vw);max-height:70dvh;overflow:auto;background:var(--apex-panel);border:1px solid #494961;border-radius:12px;color:#e4e6ef;padding:16px;font-size:14px;box-shadow:0 10px 28px #0006}
+  #apexOptions button {display:block;width:100%;margin-top:8px;text-align:left}
+  #apexOptions p {margin:6px 0 12px;line-height:1.6}
+}
+@media screen and (max-width:900px) {
+  #appSidebar {position:fixed;inset:0 auto 0 0;width:min(300px,90vw);z-index:35;background:#1a1a27}
+  #appSidebar > * {min-width:0!important}
+  body.sidebar-collapsed #appSidebar {width:0;visibility:hidden}
+  body:not(.sidebar-collapsed) #menuShade {display:block;position:fixed;inset:0;background:#070912a8;z-index:32}
+  body #sidebarToggle,body.sidebar-collapsed #sidebarToggle {top:8px;bottom:auto;left:10px;width:42px;height:42px}
+  body:not(.sidebar-collapsed) #sidebarToggle {left:min(245px,calc(90vw - 50px))}
+  #appSidebar > div:first-child {padding-left:14px;padding-right:48px}
+  #appMainShell > header {padding:0 10px 0 62px;gap:8px;height:58px}
+  #appMainShell > header > .apex-clock {display:none}
+  #apexCrumbs {flex:1;display:block}
+  #homeCrumb:not([hidden]) {display:block;font-size:11px}
+  #homeCrumb::after {content:''}
+  #currentPage {display:block}
+  #appSidebar :is(a,button) {min-height:40px}
+  #dateFilterBar input {min-height:40px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #appSidebar,#sidebarToggle,.sidebar-dropdown {transition:none!important}
+}
+@media print {#apexTools,#menuShade,#menuTools {display:none!important}}
+
+/* Keep the primary save action readable during initial stylesheet loading. */
+body.recording-workspace #saveReport {transition-property:transform,box-shadow}
+
+.apex-warning {padding:12px 16px;background:#362d19;border:1px solid var(--apex-warning);border-radius:10px;color:#ffe39b}
+@media screen {
+  body.m1-theme:not(.m1-viewer) h1,body:not(.m1-theme) h1 {font-size:clamp(24px,2vw,28px);line-height:1.35}
+  #menuList[hidden],#menuResults[hidden],#homeCrumb[hidden] {display:none}
+  #appSidebar button:focus-visible {outline-offset:-2px}
+}

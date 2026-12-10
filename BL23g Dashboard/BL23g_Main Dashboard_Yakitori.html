@@ -90,6 +90,7 @@
         .glow-text-blue { text-shadow: 0 0 15px rgba(0, 158, 247, 0.4); }
     </style>
     <link rel="stylesheet" href="../yakitori-m1-theme.css?v=20260719-01">
+<link rel="stylesheet" href="../apex-ui.css?v=20261210-ui-01">
 </head>
 <body class="m1-theme m1-dashboard min-h-screen flex flex-col p-4 md:p-8">
 
@@ -413,10 +414,10 @@
                 <span class="text-xs font-normal text-[#50cd89] bg-[rgba(80,205,137,0.1)] border border-[#50cd89] px-3 py-1 rounded-full ml-4">Executive Summary</span>
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8">
                 <div class="bg-card-gradient rounded-xl p-5 border-t-4 border-[#009ef7] shadow-lg">
                     <p class="text-[11px] font-bold text-[#a1a5b7] mb-4 uppercase tracking-wider">Productivity (ไม้/คน/ชม.)</p>
-                    <div class="flex justify-between items-end">
+                    <div class="flex flex-wrap gap-2 justify-between items-end">
                         <div>
                             <p class="text-[10px] text-[#7e8299] mb-1" id="lbl-summary-prod">กระบวนการเดิม ➔ ดีที่สุด</p>
                             <div class="flex items-baseline gap-2">
@@ -434,7 +435,7 @@
 
                 <div class="bg-card-gradient rounded-xl p-5 border-t-4 border-[#50cd89] shadow-lg">
                     <p class="text-[11px] font-bold text-[#a1a5b7] mb-4 uppercase tracking-wider">Efficiency Leap (%)</p>
-                    <div class="flex justify-between items-end">
+                    <div class="flex flex-wrap gap-2 justify-between items-end">
                         <div>
                             <p class="text-[10px] text-[#7e8299] mb-1" id="lbl-summary-eff">กระบวนการเดิม ➔ ดีที่สุด</p>
                             <div class="flex items-baseline gap-2">
@@ -452,7 +453,7 @@
 
                 <div class="bg-card-gradient rounded-xl p-5 border-t-4 border-[#8b5cf6] shadow-lg">
                     <p class="text-[11px] font-bold text-[#a1a5b7] mb-4 uppercase tracking-wider">Cycle Time (วินาที/ไม้)</p>
-                    <div class="flex justify-between items-end">
+                    <div class="flex flex-wrap gap-2 justify-between items-end">
                         <div>
                             <p class="text-[10px] text-[#7e8299] mb-1" id="lbl-summary-arrange">กระบวนการเดิม ➔ ดีที่สุด</p>
                             <div class="flex items-baseline gap-2">
@@ -470,7 +471,7 @@
 
                 <div class="bg-card-gradient rounded-xl p-5 border-t-4 border-[#f1416c] shadow-lg">
                     <p class="text-[11px] font-bold text-[#a1a5b7] mb-4 uppercase tracking-wider">Total Output (ไม้/ชม.)</p>
-                    <div class="flex justify-between items-end">
+                    <div class="flex flex-wrap gap-2 justify-between items-end">
                         <div>
                             <p class="text-[10px] text-[#7e8299] mb-1" id="lbl-summary-total">กระบวนการเดิม ➔ ดีที่สุด</p>
                             <div class="flex items-baseline gap-2">
@@ -545,7 +546,7 @@
 
     </main>
 
-    <script src="../yakitori-runtime.js?v=20260617-04"></script>
+    <script src="../yakitori-runtime.js?v=20261210-ui-01"></script>
     <script>
         // ==========================================
         // 1. ตัวแปรสำหรับจัดการข้อมูล (Global Variables)
@@ -609,7 +610,12 @@
                     '_records', '_summary', '_summaryByShift', '_summaryByShiftA', '_summaryByShiftB',
                     'latestProd', 'latestTrial', 'latestShift', 'bestProd', 'bestTrial', 'bestShift'
                 ].forEach(key => delete db[key]);
-                if (Object.keys(db).length === 0) {
+                // Ignore transport metadata even when a new API field has no underscore prefix.
+                for (const [key,row] of Object.entries(db)) {
+                    if (!row || typeof row !== 'object' || Array.isArray(row) ||
+                        !['prod','eff','total','cycle_detail','layout','trial','man'].some(field => field in row)) delete db[key];
+                }
+                if (!Object.keys(db).some(isSelectableTrialKey)) {
                     throw new Error("ไม่มีข้อมูลส่งกลับมาจาก Google Sheets");
                 }
                 
@@ -623,6 +629,11 @@
                 initializeDashboardFromSheets();
             } catch (error) {
                 console.warn("ไม่สามารถดึงข้อมูลจาก Google Sheets ได้สำเร็จ ระบบเปิดใช้งาน Fallback Mock Data สำรอง:", error);
+                const warning = document.createElement('p');
+                warning.className = 'apex-warning';
+                warning.setAttribute('role','alert');
+                warning.textContent = 'ไม่พบข้อมูลจริงหรือโหลดไม่สำเร็จ กำลังแสดงข้อมูลตัวอย่าง ห้ามใช้สรุปผลการผลิต';
+                document.body.prepend(warning);
                 
                 db = {
                     "เดิม": { "prod": 29.0, "eff": 22.31, "man": 18, "total": 530, "layout": { "prep": 6, "block": 6, "inspec": 3, "pack": 2, "op": 1 }, "cycle_detail": { "prep": 15.00, "arrange": 55.65, "machine": 3.5, "inspec": 45.00, "pack": 20 } },
@@ -1551,8 +1562,8 @@
                 ctx.fillText(text, textX, textY);
 
                 const currentKey = viewKeys[selectedDataIndex];
-                const effValue = db[currentKey] ? db[currentKey].eff : 0;
-                const effText = `Eff: ${effValue.toFixed(2)}%`;
+                const effValue = db[currentKey]?.eff;
+                const effText = `Eff: ${Number.isFinite(effValue) ? effValue.toFixed(2)+'%' : '—'}`;
                 ctx.font = 'bold 11px Inter, Sarabun';
                 const effWidth = ctx.measureText(effText).width; const effY = y + 20;
 
@@ -1596,8 +1607,8 @@
                                     if (context.parsed.y !== null) label += context.parsed.y;
                                     if (context.datasetIndex === 0) {
                                         const dataKey = viewKeys[context.dataIndex];
-                                        const eff = db[dataKey] ? db[dataKey].eff : 0;
-                                        return [label, `Efficiency: ${eff.toFixed(2)}%`];
+                                        const eff = db[dataKey]?.eff;
+                                        return [label, `Efficiency: ${Number.isFinite(eff) ? eff.toFixed(2)+'%' : '—'}`];
                                     }
                                     return label;
                                 }
