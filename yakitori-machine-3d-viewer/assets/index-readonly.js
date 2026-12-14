@@ -4304,16 +4304,20 @@ function Ux({
   selectedMachineId: r,
   showGrid: i,
   showAxes: a,
+  showLabels: sl = !0,
   onSelectMachine: o,
   onCommand: s,
   onToggleGrid: c,
   onToggleAxes: l,
+  onToggleLabels: tl,
 }) {
+  let [legendOpen, setLegendOpen] = v.useState(!1);
   return (0, $.jsxs)(`div`, {
     className: `viewer-overlay`,
     children: [
       (0, $.jsxs)(`div`, {
         className: `selected-chip`,
+        "aria-hidden": `true`,
         children: [
           (0, $.jsx)(`span`, { className: `chip-label`, children: `Selected` }),
           (0, $.jsx)(`strong`, { children: n ? kx(n) : `No machine selected` }),
@@ -4351,6 +4355,7 @@ function Ux({
               ),
             ],
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             title: `Isometric view`,
@@ -4375,6 +4380,7 @@ function Ux({
             onClick: () => s(`viewSide`),
             children: `Side`,
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             title: `Reset view`,
@@ -4399,6 +4405,7 @@ function Ux({
             onClick: () => s(`zoomOut`),
             children: `-`,
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             className: i ? `is-active` : ``,
@@ -4413,6 +4420,15 @@ function Ux({
             onClick: l,
             children: `Axes`,
           }),
+          tl
+            ? (0, $.jsx)(`button`, {
+                type: `button`,
+                className: sl ? `is-active` : ``,
+                title: `Toggle labels`,
+                onClick: tl,
+                children: `Labels`,
+              })
+            : null,
         ],
       }),
       (0, $.jsxs)(`div`, {
@@ -4427,6 +4443,7 @@ function Ux({
         ? (0, $.jsxs)(`div`, {
             className: `viewer-info-panel`,
             "aria-label": `Selected machine details`,
+            "aria-hidden": `true`,
             children: [
               (0, $.jsx)(`span`, {
                 className: `viewer-info-label`,
@@ -4482,49 +4499,38 @@ function Ux({
           })
         : null,
       (0, $.jsxs)(`div`, {
-        className: `conveyor-legend`,
+        className: `conveyor-legend${legendOpen ? ` is-open` : ` is-collapsed`}`,
         "aria-label": `Conveyor labels`,
         children: [
-          (0, $.jsxs)(`div`, {
-            className: `legend-heading`,
-            children: [`Machines `, e.length],
+          (0, $.jsxs)(`button`, {
+            type: `button`,
+            className: `conveyor-legend-toggle`,
+            "aria-expanded": legendOpen,
+            onClick: () => setLegendOpen((v) => !v),
+            children: [
+              (0, $.jsx)(`span`, { className: `conveyor-legend-dot` }),
+              (0, $.jsx)(`strong`, { children: `สายพาน (${wx.length})` }),
+              (0, $.jsx)(`em`, { children: legendOpen ? `▴` : `▾` }),
+            ],
           }),
-          (0, $.jsx)(`div`, {
-            className: `machine-overview`,
-            children: e.map((e) =>
-              (0, $.jsxs)(
-                `button`,
-                {
-                  type: `button`,
-                  onClick: () => o(e.machine_id),
-                  children: [
-                    (0, $.jsx)(`span`, {
-                      className: `machine-overview-dot is-${zx(e)}`,
-                    }),
-                    (0, $.jsx)(`strong`, { children: Ax(e) }),
-                    (0, $.jsx)(`span`, { children: kx(e) }),
-                  ],
-                },
-                e.machine_id,
-              ),
-            ),
-          }),
-          (0, $.jsxs)(`div`, {
-            className: `legend-heading`,
-            children: [`Conveyors `, wx.length],
-          }),
-          wx.map((e) =>
-            (0, $.jsxs)(
-              `div`,
-              {
-                children: [
-                  (0, $.jsx)(`span`, {}),
-                  (0, $.jsx)(`strong`, { children: e }),
-                ],
-              },
-              e,
-            ),
-          ),
+          legendOpen
+            ? (0, $.jsx)(`div`, {
+                className: `conveyor-legend-list`,
+                children: wx.map((e) =>
+                  (0, $.jsxs)(
+                    `div`,
+                    {
+                      className: `conveyor-legend-item`,
+                      children: [
+                        (0, $.jsx)(`span`, {}),
+                        (0, $.jsx)(`strong`, { children: e }),
+                      ],
+                    },
+                    e,
+                  ),
+                ),
+              })
+            : null,
         ],
       }),
     ],
@@ -4540,6 +4546,7 @@ function Gx({
   onHoverMachine: a,
   showGrid: o,
   showAxes: s,
+  showLabels: sl = !0,
   viewerCommand: c,
 }) {
   k_(state => {
@@ -4826,29 +4833,31 @@ function Gx({
             e.machineId,
           ),
         ),
-        _.map((e) =>
-          (0, $.jsx)(
-            hy,
-            {
-              position: e.position,
-              zIndexRange: [3, 0],
-              center: !0,
-              distanceFactor: 10,
-              children: (0, $.jsx)(`div`, {
-                className: `conveyor-label`,
-                "data-model-node": e.nodeName,
-                children: e.label,
-              }),
-            },
-            e.nodeName,
-          ),
-        ),
+        sl
+          ? _.map((e) =>
+              (0, $.jsx)(
+                hy,
+                {
+                  position: e.position,
+                  zIndexRange: [3, 0],
+                  center: !0,
+                  distanceFactor: 10,
+                  children: (0, $.jsx)(`div`, {
+                    className: `conveyor-label`,
+                    "data-model-node": e.nodeName,
+                    children: e.label,
+                  }),
+                },
+                e.nodeName,
+              ),
+            )
+          : null,
         O && A ? (0, $.jsx)(Kx, { machine: O, hitbox: A }) : null,
         k && r !== n ? (0, $.jsx)(qx, { target: k, tone: `hover` }) : null,
         D ? (0, $.jsx)(qx, { target: D, tone: `selected` }) : null,
         o
           ? (0, $.jsx)(`gridHelper`, {
-              args: [Math.max(w.maxSize * 2.4, 36), 40, `#55f0b8`, `#36506c`],
+              args: [Math.max(w.maxSize * 2.4, 36), 44, `#2b4466`, `#192638`],
               position: [w.center.x, w.boundingBox.min.y - 0.06, w.center.z],
             })
           : null,
@@ -4899,9 +4908,9 @@ function Kx({ machine: e, hitbox: t }) {
                   ],
                 }),
                 (0, $.jsx)(`meshBasicMaterial`, {
-                  color: `#ffd24d`,
+                  color: `#55f0a7`,
                   transparent: !0,
-                  opacity: 0.96,
+                  opacity: 0.72,
                   side: 2,
                   depthTest: !1,
                 }),
@@ -4914,14 +4923,14 @@ function Kx({ machine: e, hitbox: t }) {
                 (0, $.jsx)(`ringGeometry`, {
                   args: [
                     Math.max(t.size.x * 0.48, 0.72),
-                    Math.max(t.size.x * 0.56, 0.86),
+                    Math.max(t.size.x * 0.54, 0.82),
                     48,
                   ],
                 }),
                 (0, $.jsx)(`meshBasicMaterial`, {
-                  color: `#ff7b39`,
+                  color: `#38bdf8`,
                   transparent: !0,
-                  opacity: 0.8,
+                  opacity: 0.42,
                   side: 2,
                   depthTest: !1,
                 }),
@@ -5072,7 +5081,7 @@ const element = (tag, props, ...children) => v.createElement(tag, props, ...chil
 function Hx() {
   const machines = Vx(state => state.machines), selectedId = Vx(state => state.selectedMachineId);
   const setMachines = Vx(state => state.setMachines), selectMachine = Vx(state => state.selectMachine);
-  const [showGrid, setGrid] = v.useState(true), [showAxes, setAxes] = v.useState(false);
+  const [showGrid, setGrid] = v.useState(true), [showAxes, setAxes] = v.useState(false), [showLabels, setLabels] = v.useState(true);
   const [hovered, setHovered] = v.useState(null), [command, setCommand] = v.useState(null);
   const [feed, setFeed] = v.useState({ loading: true, stale: false, readAt: '', error: '' });
   const staticRef = v.useRef(null), busy = v.useRef(false), alive = v.useRef(true);
@@ -5114,38 +5123,65 @@ function Hx() {
   }, [refresh, setMachines, selectMachine]);
   const selected = machines.find(machine => machine.machine_id === selectedId) || null;
   const controls = element(Ux, { machines: Nx(machines), conveyorLabels: Cx, selectedMachine: selected, selectedMachineId: selectedId,
-    showGrid, showAxes, onSelectMachine: selectMachine, onCommand: type => setCommand({ type, id: Date.now() }),
-    onToggleGrid: () => setGrid(value => !value), onToggleAxes: () => setAxes(value => !value) });
+    showGrid, showAxes, showLabels, onSelectMachine: selectMachine, onCommand: type => setCommand({ type, id: Date.now() }),
+    onToggleGrid: () => setGrid(value => !value), onToggleAxes: () => setAxes(value => !value), onToggleLabels: () => setLabels(value => !value) });
   return element('main', { className: 'app-shell' },
-    element('section', { className: 'viewer-panel' },
-      element('header', { className: 'topbar' }, element('h1', null, 'Yakitori Machine 3D Viewer'),
-        element('div', { className: 'layout-feed' },
+    element('header', { className: 'topbar' },
+      element('div', { className: 'topbar-title' },
+        element('h1', null, 'Yakitori Machine 3D Viewer')),
+      element('div', { className: 'layout-feed' },
+        element('div', { className: 'layout-feed-meta' },
           element('p', { id: 'layoutFeedStatus', role: 'status', 'aria-live': 'polite', 'data-stale': String(feed.stale), 'data-loading': String(feed.loading) },
             feed.error ? `${feed.stale ? 'ข้อมูลเก่า · ' : 'ยังอ่านข้อมูลไม่ได้ · '}${feed.error} · กดโหลดล่าสุดเพื่อลองอีกครั้ง` :
               feed.loading ? 'กำลังอ่าน Layout…' : feed.empty ? 'ไม่พบข้อมูล Layout ใน Sheet' : feed.stale ? 'ข้อมูลเก่า · กำลังตรวจข้อมูลล่าสุด' : 'Layout จาก Google Sheet'),
-          element('p', { id: 'layoutReadAt' }, `อ่านล่าสุด: ${feed.readAt ? new Date(feed.readAt).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }) : 'ยังไม่ยืนยัน'} · Asia/Bangkok`),
-          element('button', { id: 'refreshLayout', type: 'button', className: 'secondary-button', disabled: feed.loading, onClick: refresh }, 'โหลดล่าสุด'))),
+          element('p', { id: 'layoutReadAt' }, `อ่านล่าสุด: ${feed.readAt ? new Date(feed.readAt).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }) : 'ยังไม่ยืนยัน'} · Asia/Bangkok`)),
+        element('button', { id: 'refreshLayout', type: 'button', className: 'secondary-button', disabled: feed.loading, onClick: refresh }, 'โหลดล่าสุด'))),
+    element('section', { className: 'viewer-panel' },
+      element('div', { id: 'breakdown-strip-host', className: 'breakdown-strip-host' }),
       element('div', { className: 'viewer-stage', 'data-selected-machine': selectedId }, controls,
         machines.length ? element($v, { camera: { position: [8, 5, 10], fov: 42 }, shadows: true, dpr: [1, 1.5], gl: { antialias: true, toneMappingExposure: .82 } },
-          element('color', { attach: 'background', args: ['#171c2a'] }), element('fog', { attach: 'fog', args: ['#171c2a', 26, 46] }),
-          element('hemisphereLight', { args: ['#e9f7ff', '#20283a', 1.15] }), element('ambientLight', { intensity: .58 }),
-          element('directionalLight', { position: [8, 12, 6], intensity: 1.35 }), element('directionalLight', { position: [-6, 7, -3], intensity: .55, color: '#8bdcff' }),
+          element('color', { attach: 'background', args: ['#0e131d'] }), element('fog', { attach: 'fog', args: ['#0e131d', 28, 52] }),
+          element('hemisphereLight', { args: ['#eef6ff', '#1b2436', 1.25] }), element('ambientLight', { intensity: .52 }),
+          element('directionalLight', { position: [9, 14, 7], intensity: 1.45 }), element('directionalLight', { position: [-7, 8, -4], intensity: .6, color: '#7dd3fc' }),
           element(v.Suspense, { fallback: element(hy, { center: true }, 'กำลังโหลดโมเดล 3D…') },
-            element(Gx, { machines, conveyorLabels: Cx, selectedMachineId: selectedId, hoveredMachineId: hovered, onSelectMachine: selectMachine, onHoverMachine: setHovered, showGrid, showAxes, viewerCommand: command }))) : element('div', { className: 'stage-message' }, 'กำลังโหลด mapping โมเดล…'))),
+            element(Gx, { machines, conveyorLabels: Cx, selectedMachineId: selectedId, hoveredMachineId: hovered, onSelectMachine: selectMachine, onHoverMachine: setHovered, showGrid, showAxes, showLabels, viewerCommand: command }))) : element('div', { className: 'stage-message' }, 'กำลังโหลด mapping โมเดล…'))),
     element('aside', { className: 'sidebar' }, element(Wx, { machine: selected })));
 }
 function Wx({ machine }) {
   if (!machine) return element('section', { className: 'card' }, element('h2', null, 'ข้อมูลเครื่องจักร'));
-  const fields = [['machine_name', 'ชื่อเครื่องจักร', machine.machine_name], ['conveyor_name', 'ชื่อสายพานประจำเครื่อง', machine.conveyor_name],
-    ['product_name', 'สินค้า', machine.product_name], ['installed_at', 'ติดตั้งล่าสุด (Asia/Bangkok)', machine.installed_at],
-    ['machine_status', 'สถานะ Layout', Rx[zx(machine)]], ['last_breakdown_at', 'สรุป Breakdown ล่าสุดจาก Layout', machine.last_breakdown_at],
-    ['breakdown_detail', 'รายละเอียดสรุปเดิม', machine.remark], ['updated_at', 'อัปเดตจาก Sheet', machine.updated_at]];
+  const statusKey = zx(machine);
+  const specFields = [
+    ['machine_name', 'ชื่อเครื่องจักร', machine.machine_name, true],
+    ['conveyor_name', 'สายพานประจำเครื่อง', machine.conveyor_name, true],
+    ['product_name', 'สินค้าปัจจุบัน', machine.product_name, false],
+    ['machine_status', 'สถานะ Layout', Rx[statusKey], false],
+    ['installed_at', 'ติดตั้งล่าสุด (Asia/Bangkok)', machine.installed_at, false],
+    ['updated_at', 'อัปเดตจาก Sheet', machine.updated_at, false],
+  ];
+  const historyFields = [
+    ['last_breakdown_at', 'Breakdown ล่าสุด (Layout)', machine.last_breakdown_at, true],
+    ['breakdown_detail', 'รายละเอียดสรุปเดิม', machine.remark, true],
+  ];
   return element('section', { className: 'card machine-summary', 'data-machine-id': machine.machine_id, 'data-model-node': machine.model_node_name },
-    element('h2', null, machine.machine_name), element('p', { className: 'machine-id' }, `${Ax(machine)} · ${machine.machine_id}`),
+    element('div', { className: 'machine-summary-head' },
+      element('div', { className: 'machine-summary-badges' },
+        element('p', { className: 'machine-id' }, `${Ax(machine)} · ${machine.machine_id}`),
+        element('span', { className: `status-pill is-${statusKey}` }, Rx[statusKey])),
+      element('h2', null, machine.machine_name)),
     !machine.layoutAvailable && element('p', { className: 'layout-missing', role: 'status' }, 'ไม่พบข้อมูลเครื่องนี้ใน Sheet · ไม่มีสถานะ Layout ที่ยืนยันแล้ว'),
-    element('dl', { className: 'layout-details' }, ...fields.flatMap(([key, label, value]) => [element('dt', { key: key + '-label' }, label), element('dd', { key, 'data-layout-field': key }, value || '—')])),
-    element('p', { className: 'layout-note' }, 'สรุป Breakdown ใน Layout เป็นข้อมูลเดิม เหตุขัดข้องจริงดูได้ในแผง Machine Breakdown และ Breakdown Records'),
-    element('a', { className: 'primary-button configuration-link', href: `../MachineConfiguration.html?machine=${encodeURIComponent(machine.machine_id)}` }, 'แก้ไขใน Machine Configuration'));
+    element('div', { className: 'inspector-body' },
+      element('dl', { className: 'layout-details' }, ...specFields.map(([key, label, value, full]) =>
+        element('div', { key, className: full ? 'layout-detail-item is-full' : 'layout-detail-item' },
+          element('dt', null, label),
+          element('dd', { 'data-layout-field': key }, value || '—')))),
+      element('div', { className: 'inspector-divider' }),
+      element('dl', { className: 'layout-details layout-details--history' }, ...historyFields.map(([key, label, value, full]) =>
+        element('div', { key, className: full ? 'layout-detail-item is-full' : 'layout-detail-item' },
+          element('dt', null, label),
+          element('dd', { 'data-layout-field': key }, value || '—')))),
+      element('p', { className: 'layout-note' }, 'สรุป Breakdown ใน Layout เป็นข้อมูลเดิม เหตุขัดข้องจริงดูได้ในแถบสถานะด้านบนและ Breakdown Records')),
+    element('div', { className: 'inspector-footer' },
+      element('a', { className: 'primary-button configuration-link', href: `../MachineConfiguration.html?machine=${encodeURIComponent(machine.machine_id)}` }, 'แก้ไขใน Machine Configuration →')));
 }
 
 (0,y.createRoot)(document.getElementById("root")).render(element(Hx, null));

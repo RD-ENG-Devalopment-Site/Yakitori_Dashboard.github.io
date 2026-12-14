@@ -139,16 +139,20 @@ function Ux({
   selectedMachineId: r,
   showGrid: i,
   showAxes: a,
+  showLabels: sl = !0,
   onSelectMachine: o,
   onCommand: s,
   onToggleGrid: c,
   onToggleAxes: l,
+  onToggleLabels: tl,
 }) {
+  let [legendOpen, setLegendOpen] = v.useState(!1);
   return (0, $.jsxs)(`div`, {
     className: `viewer-overlay`,
     children: [
       (0, $.jsxs)(`div`, {
         className: `selected-chip`,
+        "aria-hidden": `true`,
         children: [
           (0, $.jsx)(`span`, { className: `chip-label`, children: `Selected` }),
           (0, $.jsx)(`strong`, { children: n ? kx(n) : `No machine selected` }),
@@ -186,6 +190,7 @@ function Ux({
               ),
             ],
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             title: `Isometric view`,
@@ -210,6 +215,7 @@ function Ux({
             onClick: () => s(`viewSide`),
             children: `Side`,
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             title: `Reset view`,
@@ -234,6 +240,7 @@ function Ux({
             onClick: () => s(`zoomOut`),
             children: `-`,
           }),
+          (0, $.jsx)(`span`, { className: `toolbar-divider`, "aria-hidden": `true` }),
           (0, $.jsx)(`button`, {
             type: `button`,
             className: i ? `is-active` : ``,
@@ -248,6 +255,15 @@ function Ux({
             onClick: l,
             children: `Axes`,
           }),
+          tl
+            ? (0, $.jsx)(`button`, {
+                type: `button`,
+                className: sl ? `is-active` : ``,
+                title: `Toggle labels`,
+                onClick: tl,
+                children: `Labels`,
+              })
+            : null,
         ],
       }),
       (0, $.jsxs)(`div`, {
@@ -262,6 +278,7 @@ function Ux({
         ? (0, $.jsxs)(`div`, {
             className: `viewer-info-panel`,
             "aria-label": `Selected machine details`,
+            "aria-hidden": `true`,
             children: [
               (0, $.jsx)(`span`, {
                 className: `viewer-info-label`,
@@ -317,49 +334,38 @@ function Ux({
           })
         : null,
       (0, $.jsxs)(`div`, {
-        className: `conveyor-legend`,
+        className: `conveyor-legend${legendOpen ? ` is-open` : ` is-collapsed`}`,
         "aria-label": `Conveyor labels`,
         children: [
-          (0, $.jsxs)(`div`, {
-            className: `legend-heading`,
-            children: [`Machines `, e.length],
+          (0, $.jsxs)(`button`, {
+            type: `button`,
+            className: `conveyor-legend-toggle`,
+            "aria-expanded": legendOpen,
+            onClick: () => setLegendOpen((v) => !v),
+            children: [
+              (0, $.jsx)(`span`, { className: `conveyor-legend-dot` }),
+              (0, $.jsx)(`strong`, { children: `สายพาน (${wx.length})` }),
+              (0, $.jsx)(`em`, { children: legendOpen ? `▴` : `▾` }),
+            ],
           }),
-          (0, $.jsx)(`div`, {
-            className: `machine-overview`,
-            children: e.map((e) =>
-              (0, $.jsxs)(
-                `button`,
-                {
-                  type: `button`,
-                  onClick: () => o(e.machine_id),
-                  children: [
-                    (0, $.jsx)(`span`, {
-                      className: `machine-overview-dot is-${zx(e)}`,
-                    }),
-                    (0, $.jsx)(`strong`, { children: Ax(e) }),
-                    (0, $.jsx)(`span`, { children: kx(e) }),
-                  ],
-                },
-                e.machine_id,
-              ),
-            ),
-          }),
-          (0, $.jsxs)(`div`, {
-            className: `legend-heading`,
-            children: [`Conveyors `, wx.length],
-          }),
-          wx.map((e) =>
-            (0, $.jsxs)(
-              `div`,
-              {
-                children: [
-                  (0, $.jsx)(`span`, {}),
-                  (0, $.jsx)(`strong`, { children: e }),
-                ],
-              },
-              e,
-            ),
-          ),
+          legendOpen
+            ? (0, $.jsx)(`div`, {
+                className: `conveyor-legend-list`,
+                children: wx.map((e) =>
+                  (0, $.jsxs)(
+                    `div`,
+                    {
+                      className: `conveyor-legend-item`,
+                      children: [
+                        (0, $.jsx)(`span`, {}),
+                        (0, $.jsx)(`strong`, { children: e }),
+                      ],
+                    },
+                    e,
+                  ),
+                ),
+              })
+            : null,
         ],
       }),
     ],
@@ -375,6 +381,7 @@ function Gx({
   onHoverMachine: a,
   showGrid: o,
   showAxes: s,
+  showLabels: sl = !0,
   viewerCommand: c,
 }) {
   k_(state => {
@@ -661,29 +668,31 @@ function Gx({
             e.machineId,
           ),
         ),
-        _.map((e) =>
-          (0, $.jsx)(
-            hy,
-            {
-              position: e.position,
-              zIndexRange: [3, 0],
-              center: !0,
-              distanceFactor: 10,
-              children: (0, $.jsx)(`div`, {
-                className: `conveyor-label`,
-                "data-model-node": e.nodeName,
-                children: e.label,
-              }),
-            },
-            e.nodeName,
-          ),
-        ),
+        sl
+          ? _.map((e) =>
+              (0, $.jsx)(
+                hy,
+                {
+                  position: e.position,
+                  zIndexRange: [3, 0],
+                  center: !0,
+                  distanceFactor: 10,
+                  children: (0, $.jsx)(`div`, {
+                    className: `conveyor-label`,
+                    "data-model-node": e.nodeName,
+                    children: e.label,
+                  }),
+                },
+                e.nodeName,
+              ),
+            )
+          : null,
         O && A ? (0, $.jsx)(Kx, { machine: O, hitbox: A }) : null,
         k && r !== n ? (0, $.jsx)(qx, { target: k, tone: `hover` }) : null,
         D ? (0, $.jsx)(qx, { target: D, tone: `selected` }) : null,
         o
           ? (0, $.jsx)(`gridHelper`, {
-              args: [Math.max(w.maxSize * 2.4, 36), 40, `#55f0b8`, `#36506c`],
+              args: [Math.max(w.maxSize * 2.4, 36), 44, `#2b4466`, `#192638`],
               position: [w.center.x, w.boundingBox.min.y - 0.06, w.center.z],
             })
           : null,
@@ -734,9 +743,9 @@ function Kx({ machine: e, hitbox: t }) {
                   ],
                 }),
                 (0, $.jsx)(`meshBasicMaterial`, {
-                  color: `#ffd24d`,
+                  color: `#55f0a7`,
                   transparent: !0,
-                  opacity: 0.96,
+                  opacity: 0.72,
                   side: 2,
                   depthTest: !1,
                 }),
@@ -749,14 +758,14 @@ function Kx({ machine: e, hitbox: t }) {
                 (0, $.jsx)(`ringGeometry`, {
                   args: [
                     Math.max(t.size.x * 0.48, 0.72),
-                    Math.max(t.size.x * 0.56, 0.86),
+                    Math.max(t.size.x * 0.54, 0.82),
                     48,
                   ],
                 }),
                 (0, $.jsx)(`meshBasicMaterial`, {
-                  color: `#ff7b39`,
+                  color: `#38bdf8`,
                   transparent: !0,
-                  opacity: 0.8,
+                  opacity: 0.42,
                   side: 2,
                   depthTest: !1,
                 }),

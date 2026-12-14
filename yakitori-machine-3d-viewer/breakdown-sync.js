@@ -75,6 +75,9 @@
         return result;
     }
 
+    const MACHINE_IDS = { M1: 'YK-101', M2: 'YK-102', M3: 'YK-103', M4: 'YK-104' };
+    let stageObserver = null;
+
     function injectStyles() {
         if (document.getElementById('breakdown-sync-style')) return;
         const style = document.createElement('style');
@@ -83,24 +86,69 @@
             .machine-marker.bd-open { background:#cf334f !important; border-color:#ff91a4 !important; box-shadow:0 0 0 3px rgba(241,65,108,.24),0 0 18px rgba(241,65,108,.82) !important; }
             .machine-marker.bd-monitoring { background:#b58000 !important; border-color:#ffe07a !important; box-shadow:0 0 0 3px rgba(255,199,0,.22),0 0 18px rgba(255,199,0,.7) !important; }
             .machine-marker.bd-closed { background:#177a59 !important; border-color:#7bf0be !important; }
-            .breakdown-status-panel { position:absolute; left:18px; bottom:18px; z-index:7; width:min(330px,calc(100% - 36px)); padding:12px; border:1px solid rgba(150,177,210,.24); border-radius:12px; background:rgba(15,22,36,.9); backdrop-filter:blur(12px); color:#e9f3ff; font:12px/1.35 Inter,system-ui,sans-serif; }
-            .breakdown-status-panel__head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; color:#9fc3ff; }
-            .breakdown-status-panel__head button { border:0; background:transparent; color:#a8c9ff; font:inherit; cursor:pointer; }
-            .breakdown-status-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-            .breakdown-status-card { appearance:none; width:100%; padding:9px; border:1px solid #2c425c; border-radius:8px; background:#172337; color:inherit; text-align:left; cursor:pointer; }
-            .breakdown-status-card:hover { border-color:#7baeff; }
-            .breakdown-status-card strong { display:block; font-size:13px; }
-            .breakdown-status-card span { display:block; margin-top:3px; color:#aec0d5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .breakdown-status-card em { display:inline-block; margin-top:5px; padding:2px 5px; border-radius:999px; background:#2b3c52; color:#bcd0e7; font-style:normal; font-size:10px; }
-            .breakdown-status-card.status-open em { background:rgba(241,65,108,.2); color:#ff9eb2; }
-            .breakdown-status-card.status-monitoring em { background:rgba(255,199,0,.18); color:#ffe17d; }
-            .breakdown-status-card.status-closed em { background:rgba(80,205,137,.18); color:#8bf2bb; }
+            .breakdown-status-panel { width:100%; padding:10px 18px 12px; border:0; border-bottom:1px solid rgba(148,163,184,.12); border-radius:0; background:rgba(13,18,28,.94); color:#e2e8f0; font:12px/1.35 Inter,Segoe UI,Noto Sans Thai,system-ui,sans-serif; }
+            .breakdown-status-panel__head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+            .breakdown-status-panel__title { display:flex; align-items:center; gap:10px; min-width:0; }
+            .breakdown-status-panel__title strong { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#94a3b8; }
+            .breakdown-status-panel__meta { color:#64748b; font-size:11px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .breakdown-status-panel__head button { border:0; border-radius:6px; padding:3px 8px; background:transparent; color:#94a3b8; font-size:11px; font-weight:500; cursor:pointer; transition:color .15s,background .15s; }
+            .breakdown-status-panel__head button:hover { color:#f8fafc; background:rgba(255,255,255,.06); }
+            .breakdown-status-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+            .breakdown-status-card { appearance:none; position:relative; width:100%; padding:8px 12px; border:1px solid rgba(148,163,184,.14); border-radius:8px; background:rgba(255,255,255,.025); color:inherit; text-align:left; cursor:pointer; display:grid; gap:3px; transition:border-color .16s,background .16s,transform .16s; }
+            .breakdown-status-card:hover { border-color:rgba(148,163,184,.34); background:rgba(255,255,255,.05); }
+            .breakdown-status-card.is-selected { border-color:rgba(85,240,167,.58); background:rgba(85,240,167,.07); }
+            .breakdown-status-card__top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+            .breakdown-status-card__id { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; letter-spacing:-.01em; color:#f8fafc; font-variant-numeric:tabular-nums; }
+            .breakdown-status-dot { width:7px; height:7px; border-radius:999px; background:#64748b; flex:none; }
+            .breakdown-status-dot.is-running { background:#55f0a7; }
+            .breakdown-status-dot.is-idle { background:#38bdf8; }
+            .breakdown-status-dot.is-maintenance { background:#fbbf24; }
+            .breakdown-status-dot.is-fault { background:#f87171; }
+            .breakdown-status-card__detail { display:block; color:#cbd5e1; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+            .breakdown-status-card em { display:inline-flex; align-items:center; width:fit-content; max-width:100%; padding:2px 7px; border-radius:999px; background:rgba(85,240,167,.1); color:#86efac; font-style:normal; font-size:10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .breakdown-status-card.status-stale em { background:rgba(251,191,36,.14); color:#fde68a; }
+            .breakdown-status-card.status-open { border-color:rgba(244,63,94,.42); background:rgba(244,63,94,.08); }
+            .breakdown-status-card.status-open.is-selected { border-color:rgba(244,63,94,.75); background:rgba(244,63,94,.13); }
+            .breakdown-status-card.status-open em { background:rgba(244,63,94,.2); color:#fda4af; }
+            .breakdown-status-card.status-monitoring { border-color:rgba(251,191,36,.36); }
+            .breakdown-status-card.status-monitoring em { background:rgba(251,191,36,.18); color:#fde68a; }
+            .breakdown-status-card.status-closed em { background:rgba(85,240,167,.12); color:#86efac; }
+            @media (max-width: 900px) { .breakdown-status-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .breakdown-status-panel { padding:10px 12px; } }
         `;
         document.head.appendChild(style);
     }
 
     function statusLabel(status) {
-        return { open: 'Breakdown เปิดอยู่', monitoring: 'ทดลองเดิน/เฝ้าติดตาม', closed: 'ประวัติปิดงานแล้ว' }[status] || 'สถานะไม่ทราบ';
+        return { open: 'Breakdown เปิดอยู่', monitoring: 'ทดลองเดิน/เฝ้าติดตาม', closed: 'ปิดงานแล้ว' }[status] || 'สถานะไม่ทราบ';
+    }
+
+    function syncSelectionAndDots() {
+        const stage = document.querySelector('.viewer-stage');
+        const selectedId = stage?.dataset.selectedMachine || '';
+        const markers = new Map();
+        document.querySelectorAll('.machine-marker').forEach(marker => {
+            const code = String(marker.textContent || '').trim().toUpperCase();
+            if (MACHINES.includes(code)) markers.set(code, marker);
+        });
+        document.querySelectorAll('.breakdown-status-card').forEach(card => {
+            const machine = card.dataset.breakdownMachine;
+            card.classList.toggle('is-selected', MACHINE_IDS[machine] === selectedId);
+            const dot = card.querySelector('.breakdown-status-dot');
+            const marker = markers.get(machine);
+            if (dot && marker) {
+                dot.className = 'breakdown-status-dot';
+                for (const st of ['running', 'idle', 'maintenance', 'fault']) {
+                    if (marker.classList.contains('is-status-' + st)) dot.classList.add('is-' + st);
+                }
+            }
+        });
+    }
+
+    function observeStage() {
+        const stage = document.querySelector('.viewer-stage');
+        if (!stage || stageObserver) return;
+        stageObserver = new MutationObserver(syncSelectionAndDots);
+        stageObserver.observe(stage, { attributes: true, attributeFilter: ['data-selected-machine', 'class'], subtree: true, childList: true });
     }
 
     function decorateMarkers(latest) {
@@ -115,48 +163,74 @@
                 return;
             }
             const status = normalizeStatus(record);
-            // Keep the core layout/installation dot untouched; incident state has a separate panel.
             marker.dataset.breakdownStatus = status;
             marker.title = `${machine}: ${statusLabel(status)} — ${record.symptom || record.rootCause || record.eventType || 'Breakdown'}`;
         });
+        syncSelectionAndDots();
     }
 
     function selectMachine(machine) {
         const buttons = Array.from(document.querySelectorAll('.machine-marker'));
         const marker = buttons.find(button => String(button.textContent || '').trim().toUpperCase() === machine);
-        marker?.click();
+        if (marker) {
+            marker.click();
+            return;
+        }
+        const select = document.querySelector('.machine-select');
+        const id = MACHINE_IDS[machine];
+        if (select && id) {
+            const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set;
+            if (setter) setter.call(select, id);
+            else select.value = id;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
     }
 
     function renderPanel(latest, source, stale, asOf) {
-        const stage = document.querySelector('.viewer-stage');
-        if (!stage) return;
+        const host = document.getElementById('breakdown-strip-host') || document.querySelector('.viewer-stage');
+        if (!host) return;
         let panel = document.getElementById('breakdown-status-panel');
         if (!panel) {
             panel = document.createElement('section');
             panel.id = 'breakdown-status-panel';
             panel.className = 'breakdown-status-panel';
-            stage.appendChild(panel);
+            host.appendChild(panel);
+        } else if (panel.parentElement !== host) {
+            host.appendChild(panel);
         }
 
         panel.replaceChildren();
         const node = (tag, text, className) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; return el; };
         const head = node('div', '', 'breakdown-status-panel__head');
-        head.appendChild(node('strong', 'สถานะ Machine Breakdown'));
+        const titleWrap = node('div', '', 'breakdown-status-panel__title');
+        titleWrap.appendChild(node('strong', 'เครื่องจักร & สถานะ Breakdown'));
+        const metaText = source + (asOf ? ' · ' + new Date(asOf).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) : '');
+        titleWrap.appendChild(node('span', metaText, 'breakdown-status-panel__meta'));
+        head.appendChild(titleWrap);
         const retry = node('button', 'รีเฟรช'); retry.type = 'button'; retry.id = 'breakdown-refresh'; retry.addEventListener('click', refresh); head.appendChild(retry);
         panel.appendChild(head);
+
         const grid = node('div', '', 'breakdown-status-grid');
         MACHINES.forEach(machine => {
             const record = latest[machine];
-            const status = record ? normalizeStatus(record) : 'none';
+            const status = record ? normalizeStatus(record) : (stale ? 'stale' : 'none');
             const button = node('button', '', 'breakdown-status-card status-' + status); button.type = 'button'; button.dataset.breakdownMachine = machine;
-            button.appendChild(node('strong', machine));
-            button.appendChild(node('span', record ? record.symptom || record.rootCause || record.eventType || 'Breakdown' : stale ? 'ข้อมูลไม่พร้อมใช้งาน' : 'ไม่มีเหตุที่เปิดอยู่'));
-            button.appendChild(node('em', record ? statusLabel(status) + ' · ' + formatEventTime(record) : stale ? 'Unavailable' : 'ไม่มีเหตุที่เปิดอยู่'));
-            button.addEventListener('click', () => selectMachine(machine)); grid.appendChild(button);
+            const top = node('div', '', 'breakdown-status-card__top');
+            const idWrap = node('span', '', 'breakdown-status-card__id');
+            idWrap.appendChild(node('span', '', 'breakdown-status-dot'));
+            idWrap.appendChild(document.createTextNode(machine));
+            top.appendChild(idWrap);
+            top.appendChild(node('em', record ? statusLabel(status) : (stale ? 'ข้อมูลเก่า' : 'ปกติ')));
+            button.appendChild(top);
+            if (record) {
+                button.appendChild(node('span', (record.symptom || record.rootCause || record.eventType || 'Breakdown') + ' · ' + formatEventTime(record), 'breakdown-status-card__detail'));
+            }
+            button.addEventListener('click', () => selectMachine(machine));
+            grid.appendChild(button);
         });
         panel.appendChild(grid);
-        const info = node('div', 'แหล่งข้อมูล: ' + source + (asOf ? ' · ' + new Date(asOf).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }) : '') + ' · สถานะติดตั้งแสดงที่จุดสีของเครื่อง');
-        info.style.marginTop = '8px'; panel.appendChild(info);
+        observeStage();
+        syncSelectionAndDots();
     }
 
     async function refresh() {
