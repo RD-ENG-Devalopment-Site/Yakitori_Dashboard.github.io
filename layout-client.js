@@ -54,12 +54,13 @@
   async function readRecords(machineId) {
     if (!capabilities.readable) throw error('SECURE_HEALTH_REQUIRED');
     if (machineId !== undefined && !domain.machineIds.includes(machineId)) throw error('INVALID_MACHINE_ID');
-    const ids = machineId ? [machineId] : capabilities.machines.filter(id => domain.machineIds.includes(id));
+    if (machineId && !capabilities.machines.includes(machineId)) throw error('MACHINE_PERMISSION_REQUIRED');
+    const ids = machineId ? [machineId] : [...new Set(capabilities.machines.filter(id => domain.machineIds.includes(id)))];
     if (!ids.length) throw error('MACHINE_PERMISSION_REQUIRED');
     const feeds = await Promise.all(ids.map(id => request('read_layout_editor', null, { machine_id: id })));
-    if (feeds.some(data => data.status !== 'success' || !Array.isArray(data.records))) throw error('INVALID_LAYOUT_FEED');
+    if (feeds.some((data, i) => data?.status !== 'success' || !Array.isArray(data.records)
+      || data.records.some(record => record?.machine_id !== ids[i]))) throw error('INVALID_LAYOUT_FEED');
     const data = { status: 'success', records: feeds.flatMap(feed => feed.records) };
-    if (data.status !== 'success' || !Array.isArray(data.records)) throw error('INVALID_LAYOUT_FEED');
     const seen = new Set();
     data.records.forEach(record => {
       if (!domain.machineIds.includes(record.machine_id) || seen.has(record.machine_id) || !Number.isSafeInteger(record.revision) || record.revision < 1) throw error('INVALID_LAYOUT_REVISION');
@@ -125,3 +126,4 @@
   }
   root.LayoutClient = { mode, isSecure: secure, health, getCapabilities, readRecords, createOperation, hash, submit, status, pending, saveDraft, loadDraft, clearDraft };
 })(typeof window !== 'undefined' ? window : globalThis);
+

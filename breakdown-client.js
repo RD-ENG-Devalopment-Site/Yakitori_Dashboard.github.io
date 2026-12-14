@@ -28,14 +28,15 @@
                 headers: body ? { 'Content-Type': 'application/json', 'X-CSRF-Token': sameOrigin.csrf || '' } : {},
                 signal: controller.signal,
                 ...(body ? { body: JSON.stringify(body) } : {})
-            }); } finally { clearTimeout(timeout); }
+            });
             if (response.status === 401 || response.status === 403) capabilities.writesEnabled = false;
             if (!response.ok) {
                 const failure = await response.json().catch(() => null);
                 if (['submit', 'status'].includes(action) && failure?.state === 'rejected') return failure;
                 throw error('TRANSPORT_ERROR', 'HTTP ' + response.status);
             }
-            return response.json();
+            return await response.json();
+            } finally { clearTimeout(timeout); }
         },
         async health() { const data = await sameOrigin.request('health'); sameOrigin.csrf = data.session?.csrfToken || ''; return data; },
         submit: operation => sameOrigin.request('submit', operation),
@@ -45,20 +46,24 @@
     };
     const adapter = () => root.BREAKDOWN_TRANSPORT || (capabilities.readable ? sameOrigin : null);
     async function health() {
+        capabilities = { writesEnabled: false, readable: false, protocol: null };
+        sameOrigin.csrf = '';
+        account = 'read-only';
+        operations.clear();
         let transport = root.BREAKDOWN_TRANSPORT || sameOrigin;
         let data;
         try { data = await transport.health(); }
         catch (_) { transport = null; data = await publicRead('read_health'); }
-        account = typeof data.session?.subject === 'string' ? data.session.subject : 'read-only';
+        const identified = data.session?.authenticated === true && typeof data.session.subject === 'string' && !!data.session.subject.trim();
+        account = identified && transport ? data.session.subject : 'read-only';
         capabilities = {
             protocol: data.writeProtocolVersion,
-            readable: !!(transport && data.session?.authenticated === true && data.readableTransport === true && (transport !== sameOrigin || sameOrigin.csrf)),
+            readable: !!(transport && identified && data.readableTransport === true && (transport !== sameOrigin || sameOrigin.csrf)),
             writesEnabled: false,
             roles: Array.isArray(data.session?.roles) ? data.session.roles.slice() : [],
             stations: Array.isArray(data.session?.stations) ? data.session.stations.slice() : []
         };
         capabilities.writesEnabled = data.writeProtocolVersion === 2 && data.breakdownWritesEnabled === true && capabilities.readable;
-        operations.clear();
         const pending = loadDraft('pending-operations');
         if (capabilities.readable && Array.isArray(pending)) pending.forEach(operation => operations.set(operation.requestId, { operation, account }));
         return getCapabilities();
@@ -104,7 +109,8 @@
             && (operation.expectedRevision === undefined || receipt.revision === operation.expectedRevision + 1)
             && (!record || (record.eventId === receipt.recordId && Number(record.revision) === receipt.revision));
         if (receipt.state === 'saved' && valid) return { ...response, ...receipt, record: record ? domain.normalize(record) : null, ok: true, confirmed: true };
-        return { ...response, requestId: operation.requestId, state: ['rejected', 'pending'].includes(receipt.state) ? receipt.state : 'unknown', ok: false, confirmed: false };
+        const matches = receipt.requestId === undefined || receipt.requestId === operation.requestId;
+        return { ...response, requestId: operation.requestId, state: matches && ['rejected', 'pending'].includes(receipt.state) ? receipt.state : 'unknown', ok: false, confirmed: false };
     }
     async function submit(operation) {
         if (!capabilities.writesEnabled || !adapter()?.submit) return { ok: false, confirmed: false, state: 'rejected', code: 'WRITES_DISABLED', requestId: operation.requestId };
@@ -124,7 +130,8 @@
         if (!saved || saved.account !== account || !adapter()?.status || !capabilities.readable) throw error('STATUS_UNAVAILABLE');
         const response = await adapter().status(requestId);
         // Rejection of a status-query envelope does not prove the original write was rejected.
-        const result = response.status === 'error' || (response.state === 'rejected' && response.requestId !== requestId)
+        const receipt = response.receipt || response;
+        const result = response.status === 'error' || (receipt.state === 'rejected' && receipt.requestId !== requestId)
             ? { ...response, requestId, state: 'unknown', ok: false, confirmed: false }
             : await confirm(saved.operation, response);
         if (result.confirmed || result.state === 'rejected') { operations.delete(requestId); persistOperations(); }
