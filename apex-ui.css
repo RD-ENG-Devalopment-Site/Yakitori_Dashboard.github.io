@@ -70,7 +70,10 @@
 }
 @media (prefers-reduced-motion:reduce) {
   #appSidebar,#sidebarToggle,.sidebar-dropdown {transition:none!important}
+  #manualRefreshIcon.is-spinning {animation:none!important}
 }
+@keyframes apexSpin {to {transform:rotate(360deg)}}
+#manualRefreshIcon.is-spinning {animation:apexSpin 0.9s linear infinite}
 @media print {#apexTools,#menuShade,#menuTools {display:none!important}}
 
 /* Keep the primary save action readable during initial stylesheet loading. */

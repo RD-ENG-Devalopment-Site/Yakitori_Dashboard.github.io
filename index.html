@@ -7,10 +7,11 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>APEX Flow - Process Improvement Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap');
-        
         body {
             font-family: 'Sarabun', sans-serif;
             background-color: #151521;
@@ -187,21 +188,21 @@
             </div>
         </div>
 
-        <div id="menuTools" class="px-4 pt-4"><input id="menuSearch" type="search" placeholder="ค้นหาเมนู" aria-label="ค้นหาเมนู" aria-controls="menuResults"></div>
+        <div id="menuTools" class="px-4 pt-3"><input id="menuSearch" type="search" placeholder="ค้นหาเมนู..." aria-label="ค้นหาเมนู" aria-controls="menuResults"></div>
         <nav id="menuResults" aria-label="ผลการค้นหา" hidden></nav>
-        <div id="menuList" class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
-            <p class="text-[11px] text-[#6b7280] font-bold uppercase tracking-wider mb-4 px-2">Experimental Data</p>
+        <div id="menuList" class="flex-1 overflow-y-auto py-3 px-4 space-y-1">
+            <p class="text-[11px] text-[#9499ad] font-bold uppercase tracking-wider mt-1 mb-2 px-2">Overview &amp; Tools</p>
             <div>
-                <a href="index.html" data-app-home class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="index.html" data-app-home class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 1 0 2.354 7.854L3 7.207V14.5a.5.5 0 0 0 .5.5h3.75a.5.5 0 0 0 .5-.5v-4h.5v4a.5.5 0 0 0 .5.5h3.75a.5.5 0 0 0 .5-.5V7.207l.646.647a.5.5 0 0 0 .708-.708zM12 14h-2.75v-4a.5.5 0 0 0-.5-.5h-1.5a.5.5 0 0 0-.5.5v4H4V6.207l4-4 4 4z"/>
                     </svg>
                     <span class="font-medium text-sm">Main Summary</span>
                 </a>
             </div>
             <div>
-                <a href="ProductionSummaryTop5Focus.html?v=20261102-01" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="ProductionSummaryTop5Focus.html?v=20261102-01" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M0 0h1v15h15v1H0z"/>
                         <path d="M2 10h2v4H2zM6 6h2v8H6zM10 3h2v11h-2zM14 8h2v6h-2z" transform="scale(.875) translate(.5 .5)"/>
                     </svg>
@@ -209,8 +210,8 @@
                 </a>
             </div>
             <div>
-                <a href="BL23g_All new Idel Prodution time.html" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="BL23g_All new Idel Prodution time.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M8 1a7 7 0 1 0 7 7A7 7 0 0 0 8 1zm0 1.2A5.8 5.8 0 1 1 2.2 8 5.81 5.81 0 0 1 8 2.2z"/>
                         <path d="M7.4 4.2h1.2v4.1l2.8 1.7-.6 1-3.4-2.1z"/>
                     </svg>
@@ -218,33 +219,33 @@
                 </a>
             </div>
             <div>
-                <a href="CycleTime_Throughput_Comment.html" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="CycleTime_Throughput_Comment.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h5A1.5 1.5 0 0 1 9 2.5v3A1.5 1.5 0 0 1 7.5 7h-5A1.5 1.5 0 0 1 1 5.5zm6.5-.5h-5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h5A1.5 1.5 0 0 1 9 10.5v3A1.5 1.5 0 0 1 7.5 15h-5A1.5 1.5 0 0 1 1 13.5zm6.5-.5h-5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM10 6h5v1h-5zm0 2h5v1h-5zm0 2h5v1h-5z"/>
                     </svg>
                     <span class="font-medium text-sm">Summary Block Cycle Time</span>
                 </a>
             </div>
             <div>
-                <a href="BlockTracker.html?v=20260617-04" aria-label="Block Tracker" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="BlockTracker.html?v=20260617-04" aria-label="Block Tracker" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M2 1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 1v12h12V2H2zm2 2h3v3H4V4zm0 5h3v3H4V9zm5-5h3v3H9V4zm0 5h3v3H9V9z"/>
                     </svg>
                     <span class="font-medium text-sm">Block Tracker</span>
                 </a>
             </div>
             <div>
-                <a href="yakitori-machine-3d-viewer/index.html" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                <a href="yakitori-machine-3d-viewer/index.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M8.186.113a.5.5 0 0 0-.372 0l-6.5 2.5A.5.5 0 0 0 1 3.08v9.84a.5.5 0 0 0 .314.467l6.5 2.5a.5.5 0 0 0 .372 0l6.5-2.5a.5.5 0 0 0 .314-.466V3.08a.5.5 0 0 0-.314-.466zM8 1.118 13.24 3.13 8 5.145 2.76 3.13zM2 3.845l5.5 2.115v8.727L2 12.573zm6.5 10.842V5.96L14 3.845v8.728z"/>
                     </svg>
                     <span class="font-medium text-sm">Yakitori Machine 3D Viewer</span>
                 </a>
             </div>
             <div>
-                <button type="button" aria-controls="menu-other-information" aria-expanded="false" onclick="toggleMenu('menu-other-information', 'icon-other-information')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                <button type="button" aria-controls="menu-other-information" aria-expanded="false" onclick="toggleMenu('menu-other-information', 'icon-other-information')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
                     <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1a6 6 0 1 1 0 12A6 6 0 0 1 8 2z"/>
                             <path d="M8 7a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 7zm0-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
                         </svg>
@@ -253,101 +254,96 @@
                     <svg id="icon-other-information" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div id="menu-other-information" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1" inert>
-                    <a href="YakitoriSpeedCost.html" class="block px-3 py-2 rounded-md text-[13px] text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Speed &amp; Cost 2026</a>
-                    <a href="YakitoriSpecSummary.html" class="block px-3 py-2 rounded-md text-[13px] text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">สรุปการใช้เครื่องเสียบไม้</a>
-                    <a href="ProposedLayout.html" class="block px-3 py-2 rounded-md text-[13px] text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Proposed Layout</a>
+                    <a href="YakitoriSpeedCost.html" class="block px-3 py-1.5 rounded-md text-[13px] text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Speed &amp; Cost 2026</a>
+                    <a href="YakitoriSpecSummary.html" class="block px-3 py-1.5 rounded-md text-[13px] text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">สรุปการใช้เครื่องเสียบไม้</a>
+                    <a href="ProposedLayout.html" class="block px-3 py-1.5 rounded-md text-[13px] text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Proposed Layout</a>
                 </div>
             </div>
             <div>
-                <button onclick="toggleMenu('menu-data-recording-hub', 'icon-data-recording-hub')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group" aria-label="Data Recording Hub">
-                    <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
-                            <path d="M8 1.5c-3.038 0-5.5.895-5.5 2s2.462 2 5.5 2 5.5-.895 5.5-2-2.462-2-5.5-2zm-5.5 4v2c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2v-2c-1.18.924-3.428 1.5-5.5 1.5s-4.32-.576-5.5-1.5zm0 4v2c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2v-2c-1.18.924-3.428 1.5-5.5 1.5s-4.32-.576-5.5-1.5z"/>
-                        </svg>
-                        <span class="font-medium text-sm">Data Recording Hub</span>
-                    </div>
-                    <svg id="icon-data-recording-hub" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div id="menu-data-recording-hub" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1">
-                    <a href="DataRecordingHub.html" class="block px-3 py-2 rounded-md text-[13px] text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">Data Recording Hub</a>
-                </div>
+                <a href="DataRecordingHub.html" aria-label="Data Recording Hub" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 1.5c-3.038 0-5.5.895-5.5 2s2.462 2 5.5 2 5.5-.895 5.5-2-2.462-2-5.5-2zm-5.5 4v2c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2v-2c-1.18.924-3.428 1.5-5.5 1.5s-4.32-.576-5.5-1.5zm0 4v2c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2v-2c-1.18.924-3.428 1.5-5.5 1.5s-4.32-.576-5.5-1.5z"/>
+                    </svg>
+                    <span class="font-medium text-sm">Data Recording Hub</span>
+                </a>
             </div>
+            <p class="text-[11px] text-[#9499ad] font-bold uppercase tracking-wider pt-3 mb-2 px-2 border-t border-[#2b2b40]">Product Dashboards</p>
             <div>
-                <button onclick="toggleMenu('menu-bl', 'icon-bl')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                <button type="button" onclick="toggleMenu('menu-bl', 'icon-bl')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
                     <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#8b5cf6]" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#8b5cf6] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/>
                         </svg>
                         <span class="font-medium text-sm">BL DASHBOARD</span>
                     </div>
-                    <svg id="icon-bl" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg id="icon-bl" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div id="menu-bl" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1">
-                    <a href="BL23g Dashboard/BL23gM1_Main Dashboard_Yakitori.html?v=20260617-04" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#8b5cf6]">BL 23G R15 Dashboard (M1)</a>
-                    <a href="BL23g Dashboard/BL23g_Main Dashboard_Yakitori.html" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#8b5cf6]">BL 23G R15 Dashboard (M2)</a>
+                    <a href="BL23g Dashboard/BL23gM1_Main Dashboard_Yakitori.html?v=20260617-04" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#8b5cf6]">BL 23G R15 Dashboard (M1)</a>
+                    <a href="BL23g Dashboard/BL23g_Main Dashboard_Yakitori.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#8b5cf6]">BL 23G R15 Dashboard (M2)</a>
                 </div>
             </div>
 
             <div>
-                <button onclick="toggleMenu('menu-gizzard', 'icon-gizzard')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                <button type="button" onclick="toggleMenu('menu-gizzard', 'icon-gizzard')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
                     <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#009ef7]" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#009ef7] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/>
                         </svg>
                         <span class="font-medium text-sm">Gizzard DASHBOARD</span>
                     </div>
-                    <svg id="icon-gizzard" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg id="icon-gizzard" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div id="menu-gizzard" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1">
-                    <a href="Gizzard Main Dashboard/GizzardS18_Main DashBoard_Yakitori.html" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#009ef7]">Gizzard 40G S18 Dashboard</a>
-                    <a href="GizzardR15 Main Dashboard/GizzardR15_Main DashBoard_Yakitori.html" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#009ef7]">Gizzard 30G R15 Dashboard</a>
+                    <a href="Gizzard Main Dashboard/GizzardS18_Main DashBoard_Yakitori.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#009ef7]">Gizzard 40G S18 Dashboard</a>
+                    <a href="GizzardR15 Main Dashboard/GizzardR15_Main DashBoard_Yakitori.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#009ef7]">Gizzard 30G R15 Dashboard</a>
                 </div>
             </div>
 
             <div>
-                <button onclick="toggleMenu('menu-bb-skin', 'icon-bb-skin')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                <button type="button" onclick="toggleMenu('menu-bb-skin', 'icon-bb-skin')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
                     <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89]" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#50cd89] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/>
                         </svg>
                         <span class="font-medium text-sm">BB SKIN DASHBOARD</span>
                     </div>
-                    <svg id="icon-bb-skin" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg id="icon-bb-skin" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div id="menu-bb-skin" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1">
-                    <a href="BB Skin Dashboard.html?v=20260904-01" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 25G R12 Dashboard</a>
-                    <a href="BB Skin 30G R15 Dashboard.html" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 30G R15 Dashboard</a>
-                    <a href="BB Skin 35G F15 Dashboard.html" target="_blank" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 35G F15 Dashboard</a>
+                    <a href="BB Skin Dashboard.html?v=20260904-01" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 25G R12 Dashboard</a>
+                    <a href="BB Skin 30G R15 Dashboard.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 30G R15 Dashboard</a>
+                    <a href="BB Skin 35G F15 Dashboard.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#50cd89]">BB SKIN 35G F15 Dashboard</a>
                 </div>
             </div>
             <div>
-                <button onclick="toggleMenu('menu-neck-skin', 'icon-neck-skin')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
+                <button type="button" onclick="toggleMenu('menu-neck-skin', 'icon-neck-skin')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white transition group">
                     <div class="flex items-center gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#ffc700]" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#ffc700] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/>
                         </svg>
                         <span class="font-medium text-sm">NECK SKIN DASHBOARD</span>
                     </div>
-                    <svg id="icon-neck-skin" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg id="icon-neck-skin" class="w-4 h-4 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div id="menu-neck-skin" class="sidebar-dropdown pl-9 pr-2 py-1 space-y-1">
-                    <a href="Neck Skin 40G R15 Dashboard.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#ffc700]">NECK SKIN 40 G R15</a>
+                    <a href="Neck Skin 40G R15 Dashboard.html" class="block px-3 py-2 rounded-md text-[12px] whitespace-nowrap text-[#b5b9cc] hover:bg-[#2b2b40] hover:text-white hover:translate-x-1 transition-all border-l-2 border-transparent hover:border-[#ffc700]">NECK SKIN 40G R15 Dashboard</a>
                 </div>
             </div>
             <div>
-                <a href="#" aria-label="YAGEN DASHBOARD (coming soon)" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#a1a5b7] hover:bg-[#2b2b40] hover:text-white transition group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#f1416c]" viewBox="0 0 16 16">
+                <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" aria-label="YAGEN DASHBOARD (coming soon)" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[#9499ad]/75 opacity-75">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-[#f1416c] flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/>
                     </svg>
                     <span class="font-medium text-sm">YAGEN DASHBOARD</span>
-                    <span class="ml-auto text-[9px] uppercase tracking-[0.14em] text-[#6b7280]">Soon</span>
+                    <span class="ml-auto text-[10px] uppercase tracking-[0.12em] text-[#9499ad]">Soon</span>
                 </a>
             </div>
         </div>
-        <footer class="sidebar-build-info border-t border-[#323248] px-6 py-4 pr-16">
-            <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#6b7280]">Web Dashboard</p>
-            <p id="dashboardBuildVersion" class="build-version mt-1 text-xs font-bold">Version checking...</p>
-            <p id="dashboardBuildUpdated" class="mt-1 text-[11px] text-[#7e8299]">Latest update checking...</p>
+        <footer class="sidebar-build-info border-t border-[#323248] px-5 py-3 pr-16">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9499ad]">Web Dashboard</p>
+            <p id="dashboardBuildVersion" class="build-version mt-0.5 text-xs font-bold">Version checking...</p>
+            <p id="dashboardBuildUpdated" class="mt-0.5 text-[11px] text-[#9499ad]">Latest update checking...</p>
         </footer>
     </aside>
 
@@ -360,116 +356,238 @@
 
     <main id="appMainShell" class="flex-1 flex flex-col h-full overflow-hidden relative">
         
-        <header class="h-[70px] bg-[#1a1d27] border-b border-[#323248] flex items-center justify-between px-8 flex-shrink-0">
+        <header class="h-[60px] bg-[#1a1d27] border-b border-[#323248] flex items-center justify-between px-8 flex-shrink-0">
             <nav id="apexCrumbs" aria-label="ตำแหน่งปัจจุบัน"><a id="homeCrumb" href="index.html" hidden>Main Summary</a><span id="currentPage" aria-live="polite">Main Summary</span></nav>
-            <div class="apex-clock flex items-center gap-4 ml-auto">
+            <div class="apex-clock flex items-center gap-3 ml-auto">
                 <div class="text-right">
                     <div id="headerDateTime" class="text-sm text-[#e4e6ef] font-semibold whitespace-nowrap">--</div>
                 </div>
-                <div class="w-10 h-10 rounded-full bg-[#2b2b40] border-2 border-[#323248] overflow-hidden flex items-center justify-center text-[#a1a5b7]">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
-                        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
-                    </svg>
-                </div>
             </div>
-        <div id="apexTools"><button type="button" class="apex-action" aria-controls="apexOptions" aria-expanded="false" id="toolsToggle">เครื่องมือ</button><section id="apexOptions" hidden></section></div>
+        <div id="apexTools"><button type="button" class="apex-action" aria-controls="apexOptions" aria-expanded="false" id="toolsToggle" title="Export CSV และคำอธิบายสูตรคำนวณ">เครื่องมือ / CSV</button><section id="apexOptions" hidden></section></div>
         </header>
 
-        <div id="appHomeView" class="flex-1 overflow-y-auto p-4 md:p-8">
+        <div id="appHomeView" class="flex-1 overflow-y-auto p-4 md:p-6">
             
-            <div class="mb-10">
-                <h1 class="text-3xl font-bold text-white mb-2 font-en">Project APEX Flow</h1>
-                <p class="text-[#a1a5b7]">Process Improvement Data</p>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-5">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-white font-en leading-tight">Project APEX Flow</h1>
+                    <p class="text-sm text-[#b5b9cc]">ภาพรวมประสิทธิภาพกระบวนการเสียบไม้และทางลัดเข้าแดชบอร์ดแต่ละสินค้า</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-[#9499ad]">
+                    <span id="refreshTime" aria-live="polite"></span>
+                    <button id="manualRefreshBtn" type="button" class="apex-action inline-flex items-center gap-1.5 text-xs py-1.5 px-3" title="ดึงข้อมูลล่าสุดจาก Google Sheets ทันที">
+                        <svg id="manualRefreshIcon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/></svg>
+                        <span>รีเฟรชข้อมูล</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mb-10">
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-6 shadow-lg border-t-4 border-t-[#8b5cf6]">
-                    <div class="w-10 h-10 rounded-lg bg-[rgba(139,92,246,0.1)] text-[#8b5cf6] flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
+                <div class="bg-card-gradient border border-[#323248] rounded-xl p-4 border-t-4 border-t-[#8b5cf6] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-[rgba(139,92,246,0.14)] text-[#c4b5fd] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg>
+                            </span>
+                            <span id="card-kpi-bl" class="text-xs font-bold font-en text-[#c4b5fd]">--</span>
+                        </div>
+                        <h3 class="text-white font-bold text-base leading-snug">BL Experimental</h3>
+                        <p class="text-xs text-[#9499ad] mt-0.5">กระบวนการเสียบไม้สินค้า BL</p>
                     </div>
-                    <h3 class="text-white font-bold text-lg mb-1">BL Experimental</h3>
-                    <p class="text-xs text-[#a1a5b7] mb-4">การปรับปรุงกระบวนการเสียบไม้สินค้า BL</p>
-                    <a href="BL23g Dashboard/BL23g_Main Dashboard_Yakitori.html" target="_blank" class="text-[#8b5cf6] text-sm font-bold hover:text-white transition flex items-center gap-1">
-                        ไปที่ Dashboard <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <a href="BL23g Dashboard/BL23gM1_Main Dashboard_Yakitori.html?v=20260617-04" class="px-2.5 py-1 rounded-md bg-[rgba(139,92,246,0.16)] border border-[#8b5cf6]/35 text-[#c4b5fd] text-xs font-semibold hover:bg-[#8b5cf6] hover:text-white transition">M1 &rsaquo;</a>
+                        <a href="BL23g Dashboard/BL23g_Main Dashboard_Yakitori.html" class="px-2.5 py-1 rounded-md bg-[rgba(139,92,246,0.16)] border border-[#8b5cf6]/35 text-[#c4b5fd] text-xs font-semibold hover:bg-[#8b5cf6] hover:text-white transition">M2 &rsaquo;</a>
+                    </div>
                 </div>
 
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-6 shadow-lg border-t-4 border-t-[#009ef7]">
-                    <div class="w-10 h-10 rounded-lg bg-[rgba(0,158,247,0.1)] text-[#009ef7] flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
+                <div class="bg-card-gradient border border-[#323248] rounded-xl p-4 border-t-4 border-t-[#009ef7] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-[rgba(0,158,247,0.14)] text-[#7dd3fc] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07"/></svg>
+                            </span>
+                            <span id="card-kpi-gizzard" class="text-xs font-bold font-en text-[#7dd3fc]">--</span>
+                        </div>
+                        <h3 class="text-white font-bold text-base leading-snug">Gizzard Experimental</h3>
+                        <p class="text-xs text-[#9499ad] mt-0.5">กระบวนการเสียบไม้สินค้า Gizzard</p>
                     </div>
-                    <h3 class="text-white font-bold text-lg mb-1">Gizzard Experimental</h3>
-                    <p class="text-xs text-[#a1a5b7] mb-4">การปรับปรุงกระบวนการเสียบไม้สินค้า Gizzard</p>
-                    <a href="Gizzard Main Dashboard/GizzardS18_Main DashBoard_Yakitori.html" target="_blank" class="text-[#009ef7] text-sm font-bold hover:text-white transition flex items-center gap-1">
-                        ไปที่ Dashboard <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <a href="Gizzard Main Dashboard/GizzardS18_Main DashBoard_Yakitori.html" class="px-2.5 py-1 rounded-md bg-[rgba(0,158,247,0.16)] border border-[#009ef7]/35 text-[#7dd3fc] text-xs font-semibold hover:bg-[#009ef7] hover:text-white transition">40G S18 &rsaquo;</a>
+                        <a href="GizzardR15 Main Dashboard/GizzardR15_Main DashBoard_Yakitori.html" class="px-2.5 py-1 rounded-md bg-[rgba(0,158,247,0.16)] border border-[#009ef7]/35 text-[#7dd3fc] text-xs font-semibold hover:bg-[#009ef7] hover:text-white transition">30G R15 &rsaquo;</a>
+                    </div>
                 </div>
 
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-6 shadow-lg border-t-4 border-t-[#50cd89]">
-                    <div class="w-10 h-10 rounded-lg bg-[rgba(80,205,137,0.1)] text-[#50cd89] flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
+                <div class="bg-card-gradient border border-[#323248] rounded-xl p-4 border-t-4 border-t-[#50cd89] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-[rgba(80,205,137,0.14)] text-[#50cd89] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8.5 1.5a.5.5 0 0 0-1 0V3H6a.5.5 0 0 0 0 1h1.5v1.5a.5.5 0 0 0 1 0V4H10a.5.5 0 0 0 0-1H8.5zM2 6.5A1.5 1.5 0 0 1 3.5 5h9A1.5 1.5 0 0 1 14 6.5v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5zm1.5-.5a.5.5 0 0 0-.5.5v6a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-6a.5.5 0 0 0-.5-.5z"/></svg>
+                            </span>
+                            <span id="card-kpi-bbskin" class="text-xs font-bold font-en text-[#50cd89]">--</span>
+                        </div>
+                        <h3 class="text-white font-bold text-base leading-snug">BOILED BB SKIN</h3>
+                        <p id="bbskin-card-status" class="text-xs text-[#9499ad] mt-0.5" aria-live="polite">กำลังโหลดข้อมูล BB SKIN 25G R12</p>
                     </div>
-                    <h3 class="text-white font-bold text-lg mb-1">BOILED BB SKIN</h3>
-                    <p id="bbskin-card-status" class="text-xs text-[#a1a5b7] mb-4" aria-live="polite">กำลังโหลดข้อมูล BB SKIN 25G R12</p>
-                    <a href="BB Skin Dashboard.html" class="text-[#50cd89] text-sm font-bold hover:text-white">ไปที่ Dashboard</a>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <a href="BB Skin Dashboard.html?v=20260904-01" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.16)] border border-[#50cd89]/35 text-[#50cd89] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">25G R12 &rsaquo;</a>
+                        <a href="BB Skin 30G R15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.12)] border border-[#50cd89]/25 text-[#b5b9cc] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">30G R15</a>
+                        <a href="BB Skin 35G F15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.16)] border border-[#50cd89]/35 text-[#50cd89] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">35G F15 &rsaquo;</a>
+                    </div>
                 </div>
 
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-6 shadow-lg border-t-4 border-t-[#ffc700]">
-                    <div class="w-10 h-10 rounded-lg bg-[rgba(255,199,0,0.1)] text-[#ffc700] flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
+                <div class="bg-card-gradient border border-[#323248] rounded-xl p-4 border-t-4 border-t-[#ffc700] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-[rgba(255,199,0,0.14)] text-[#ffc700] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 2a.5.5 0 0 1 .5.5V4a.5.5 0 0 1-1 0V2.5A.5.5 0 0 1 8 2M3.732 3.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 8a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 7.31A.91.91 0 1 0 8.85 8.569l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M6.664 15.889A8 8 0 1 1 9.336.11a8 8 0 0 1-2.672 15.78zm-4.665-4.283A11.95 11.95 0 0 1 8 10c2.186 0 4.236.585 6.001 1.606a7 7 0 1 0-12.002 0"/></svg>
+                            </span>
+                            <span id="card-kpi-neckskin" class="text-xs font-bold font-en text-[#ffc700]">--</span>
+                        </div>
+                        <h3 class="text-white font-bold text-base leading-snug">NECK SKIN</h3>
+                        <p class="text-xs text-[#9499ad] mt-0.5">กระบวนการเสียบไม้สินค้า NECK SKIN</p>
                     </div>
-                    <h3 class="text-white font-bold text-lg mb-1">NECK SKIN</h3>
-                    <p class="text-xs text-[#a1a5b7] mb-4">การปรับปรุงกระบวนการเสียบไม้สินค้า NECK SKIN</p>
-                    <span class="text-[#ffc700] text-sm font-bold flex items-center gap-1">
-                        เตรียม Dashboard <span class="rounded-full border border-[#ffc700]/40 px-2 py-0.5 text-[9px] tracking-wider">SOON</span>
-                    </span>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <a href="Neck Skin 40G R15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(255,199,0,0.16)] border border-[#ffc700]/35 text-[#ffc700] text-xs font-semibold hover:bg-[#ffc700] hover:text-[#11111b] transition">40G R15 &rsaquo;</a>
+                    </div>
                 </div>
 
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-6 shadow-lg border-t-4 border-t-[#f1416c]">
-                    <div class="w-10 h-10 rounded-lg bg-[rgba(241,65,108,0.1)] text-[#f1416c] flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
+                <div class="bg-card-gradient border border-[#323248] rounded-xl p-4 border-t-4 border-t-[#f1416c]/70 flex flex-col justify-between gap-3 opacity-85">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-[rgba(241,65,108,0.14)] text-[#f1416c] flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/></svg>
+                            </span>
+                            <span class="rounded-full border border-[#f1416c]/40 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#f1416c]">SOON</span>
+                        </div>
+                        <h3 class="text-white font-bold text-base leading-snug">YAGEN</h3>
+                        <p class="text-xs text-[#9499ad] mt-0.5">มีแพลนติดตามกระบวนการในอนาคต</p>
                     </div>
-                    <h3 class="text-white font-bold text-lg mb-1">YAGEN</h3>
-                    <p class="text-xs text-[#a1a5b7] mb-4">มีแพลนติดตามกระบวนการในอนาคต</p>
-                    <span class="text-[#f1416c] text-sm font-bold flex items-center gap-1">
-                        เตรียม Dashboard <span class="rounded-full border border-[#f1416c]/40 px-2 py-0.5 text-[9px] tracking-wider">SOON</span>
-                    </span>
+                    <div class="pt-1">
+                        <span class="text-[#9499ad] text-xs font-semibold">รอกำหนด Target &amp; แหล่งข้อมูล</span>
+                    </div>
                 </div>
             </div>
 
             <div class="mb-8">
-                <div class="bg-card rounded-xl border border-[#323248] shadow-sm p-6">
-                    <div class="flex flex-col gap-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-[#151521] rounded-xl p-5 border border-[#323248] shadow-sm flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-[rgba(80,205,137,0.1)] flex items-center justify-center text-[#50cd89] flex-shrink-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M13.442 2.558a.625.625 0 0 1 0 .884l-8.5 8.5a.625.625 0 0 1-.884 0l-3.5-3.5a.625.625 0 1 1 .884-.884l3.058 3.058 8.058-8.058a.625.625 0 0 1 .884 0z"/></svg>
+                <div class="bg-card rounded-xl border border-[#323248] p-4 md:p-6">
+                    <div class="flex flex-col gap-5">
+                        <div class="rounded-xl border border-[#323248] bg-[#151521] p-4">
+                            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+                                <div id="shiftFilterBar" class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[11px] uppercase tracking-[0.2em] text-[#9499ad] font-bold mr-1">Shift Filter</span>
+                                    <button type="button" data-shift-filter="all" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2b2b40] text-white border border-[#323248]">All</button>
+                                    <button type="button" data-shift-filter="A" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151521] text-[#b5b9cc] border border-[#323248]">Shift A</button>
+                                    <button type="button" data-shift-filter="B" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151521] text-[#b5b9cc] border border-[#323248]">Shift B</button>
                                 </div>
-                                <div>
-                                    <p class="text-[11px] text-[#a1a5b7] font-bold mb-0.5">ไลน์/เครื่องที่มีข้อมูลในช่วงที่เลือก</p>
-                                    <h4 class="text-2xl font-bold text-white font-en"><span id="active-lines-display">--</span> <span class="text-xs font-normal text-[#6b7280]">รายการ (นับรวมกะครั้งเดียว)</span></h4>
+                                <div id="dateFilterBar" class="flex flex-wrap items-end gap-2.5 text-xs">
+                                    <label class="text-[#b5b9cc]">ตั้งแต่วันที่<input id="dateFrom" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#1a1d27] text-white px-2.5 py-1.5"></label>
+                                    <label class="text-[#b5b9cc]">ถึงวันที่<input id="dateTo" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#1a1d27] text-white px-2.5 py-1.5"></label>
+                                    <button id="clearDateRange" type="button" class="rounded-lg border border-[#323248] bg-[#1a1d27] hover:border-[#009ef7] px-3 py-2 text-white">ทุกวันที่</button>
+                                    <button type="button" id="resetFilters" class="apex-action">ล้างวันที่และกะ</button>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-[#2b2b40] flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span id="dateRangeNote" class="text-[#b5b9cc]" aria-live="polite">ทุกวันที่ · แสดงวันที่ของข้อมูลแต่ละกะ</span>
+                                <p id="dashboardLoadStatus" class="text-[#9499ad]" aria-live="polite">กำลังเตรียมข้อมูลผลิต...</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                            <div class="bg-[#151521] rounded-xl p-4 border border-[#323248] flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-full bg-[rgba(80,205,137,0.12)] flex items-center justify-center text-[#50cd89] flex-shrink-0" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.442 2.558a.625.625 0 0 1 0 .884l-8.5 8.5a.625.625 0 0 1-.884 0l-3.5-3.5a.625.625 0 1 1 .884-.884l3.058 3.058 8.058-8.058a.625.625 0 0 1 .884 0z"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] text-[#b5b9cc] font-semibold">ไลน์/เครื่องที่มีข้อมูล</p>
+                                    <h4 class="text-2xl font-bold text-white font-en leading-tight"><span id="active-lines-display">--</span></h4>
+                                    <p class="text-[11px] text-[#9499ad] truncate">นับรวมกะครั้งเดียวในช่วงที่เลือก</p>
                                 </div>
                             </div>
 
-                            <div class="bg-[#151521] rounded-xl p-5 border border-[#323248] shadow-sm flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-[rgba(0,158,247,0.1)] flex items-center justify-center text-[#009ef7] flex-shrink-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M4 11H2v3h2v-3zm5-4H7v7h2V7zm5-5v12h-2V2h2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3z"/></svg>
+                            <div class="bg-[#151521] rounded-xl p-4 border border-[#323248] flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-full bg-[rgba(0,158,247,0.12)] flex items-center justify-center text-[#009ef7] flex-shrink-0" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4 11H2v3h2v-3zm5-4H7v7h2V7zm5-5v12h-2V2h2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3z"/></svg>
                                 </div>
-                                <div>
-                                    <p class="text-[11px] text-[#a1a5b7] uppercase font-bold tracking-wider mb-0.5">Avg Efficiency</p>
-                                    <h4 class="text-2xl font-bold text-white font-en" id="avg-eff-display">--<span class="text-lg text-[#a1a5b7]">%</span></h4>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] text-[#b5b9cc] font-semibold">Avg Efficiency (เทียบเป้า)</p>
+                                    <h4 class="text-2xl font-bold text-white font-en leading-tight" id="avg-eff-display">--<span class="text-lg text-[#b5b9cc]">%</span></h4>
+                                    <p class="text-[11px] text-[#9499ad] truncate">ค่าเฉลี่ย ผลผลิต ÷ Target × 100</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#151521] rounded-xl p-4 border border-[#323248] flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-full bg-[rgba(255,199,0,0.12)] flex items-center justify-center text-[#ffc700] flex-shrink-0" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a1 1 0 0 1 .894.553l5.5 11A1 1 0 0 1 13.5 14H2.5a1 1 0 0 1-.894-1.447l5.5-11A1 1 0 0 1 8 1zm0 4a.5.5 0 0 0-.5.5V9a.5.5 0 0 0 1 0V5.5A.5.5 0 0 0 8 5zm0 7.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] text-[#b5b9cc] font-semibold">Top Bottleneck (คอขวด)</p>
+                                    <h4 id="kpi-bottleneck-value" class="text-xl font-bold text-[#ffc700] font-en leading-tight truncate">--</h4>
+                                    <p id="kpi-bottleneck-meta" class="text-[11px] text-[#9499ad] truncate">รอข้อมูล Cycle Time</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#151521] rounded-xl p-4 border border-[#323248] flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-full bg-[rgba(241,65,108,0.12)] flex items-center justify-center text-[#f1416c] flex-shrink-0" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm1 8.5H4.5v-1H9V4.5h1v4z"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] text-[#b5b9cc] font-semibold">Breakdown / Downtime</p>
+                                    <h4 id="kpi-downtime-value" class="text-xl font-bold text-white font-en leading-tight truncate">--</h4>
+                                    <p id="kpi-downtime-meta" class="text-[11px] text-[#9499ad] truncate"><a href="MachineBreakdownLog.html" class="hover:text-[#009ef7] underline">ดู Breakdown Log</a></p>
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <h3 class="text-sm font-bold text-white mb-5 border-b border-[#323248] pb-3">Productivity Progress vs Target (ไม้/คน/ชม.)</h3>
+                            <h3 class="text-sm font-bold text-white mb-4 border-b border-[#323248] pb-3">Productivity Progress vs Target (ไม้/คน/ชม.)</h3>
                             
-                            <div id="productivitySectionBody" class="space-y-3">
-                        <div id="progressPanelList" class="overflow-x-auto"></div>
+                            <div id="productivitySectionBody" class="space-y-4">
+                                <div id="progressPanelList" class="overflow-x-auto"></div>
 
-                    </div>
+                                <div id="comparePanel" class="bg-[#151521] border border-[#323248] rounded-xl p-4 md:p-5">
+                                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">Compare A vs B</h4>
+                                            <p class="text-xs text-[#b5b9cc]">เทียบผลผลิตล่าสุดและค่าสูงสุดระหว่าง Shift A กับ Shift B (หน่วย: ไม้/คน/ชม.)</p>
+                                        </div>
+                                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#9499ad]">Real sheet records</span>
+                                    </div>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left whitespace-nowrap text-sm" aria-label="Compare Shift A vs Shift B">
+                                            <thead class="text-[11px] uppercase text-[#9499ad] border-b border-[#2b2b40]">
+                                                <tr>
+                                                    <th class="py-2 pr-4">Line</th>
+                                                    <th class="py-2 pr-4">A Latest</th>
+                                                    <th class="py-2 pr-4">B Latest</th>
+                                                    <th class="py-2 pr-4">Latest Gap B-A</th>
+                                                    <th class="py-2 pr-4">Latest % Gap</th>
+                                                    <th class="py-2 pr-4">A Best</th>
+                                                    <th class="py-2 pr-4">B Best</th>
+                                                    <th class="py-2 pr-4">Best Gap B-A</th>
+                                                    <th class="py-2 pr-4">Best % Gap</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="compareBody" class="divide-y divide-[#2b2b40]"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div id="insightPanelRow" class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+                                    <div id="freshnessPanel" class="bg-[#151521] rounded-xl border border-[#323248] p-5"></div>
+                                    <div id="recentChangePanel" class="xl:col-span-2 bg-[#151521] rounded-xl border border-[#323248] p-5"></div>
+                                </div>
+
+                                <section class="rounded-xl border border-[#323248] bg-[#151521] p-4 md:p-5">
+                                    <div class="flex flex-col gap-1 mb-4">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <h4 class="text-sm font-bold text-white">Operational Summary</h4>
+                                            <span class="text-[11px] uppercase tracking-[0.18em] text-[#9499ad] font-bold">Live operational view</span>
+                                        </div>
+                                        <p class="text-xs text-[#b5b9cc]">สรุปเป้าหมาย คอขวด Breakdown และประเด็นที่ต้องติดตามจากข้อมูลล่าสุด</p>
+                                    </div>
+                                    <div id="overviewCards" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-4"></div>
+                                </section>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -604,9 +722,80 @@
         let dashboardRenderFrame = null;
         let dashboardFeedsCompleted = 0;
         let dashboardFeedsTotal = 0;
+        const DASHBOARD_CACHE_KEY = 'apex-main-summary-cache-v1';
+        const DASHBOARD_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
         let renderedProductionSignature = null;
         let renderedBreakdownSignature = null;
+        let dashboardShowingCache = false;
         let dateRange = { from: '', to: '' };
+
+        function readDashboardCache() {
+            try {
+                if (typeof localStorage === 'undefined') return null;
+                const raw = localStorage.getItem(DASHBOARD_CACHE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.results) || !parsed.savedAt) return null;
+                if (Date.now() - Number(parsed.savedAt) > DASHBOARD_CACHE_TTL_MS) return null;
+                const byPrefix = new Map(parsed.results.map(item => [item.prefix, item]));
+                const results = lineConfigs.map(config => {
+                    const cached = byPrefix.get(config.prefix);
+                    return {
+                        ...config,
+                        records: Array.isArray(cached?.records) ? cached.records : [],
+                        summary: cached?.summary || normalizeSheetSummary({}),
+                        failedShifts: [],
+                        loadingShifts: [],
+                        feedErrors: {}
+                    };
+                });
+                if (!results.some(item => item.records.length > 0)) return null;
+                return {
+                    savedAt: Number(parsed.savedAt),
+                    snapshot: {
+                        results,
+                        breakdownFeed: parsed.breakdownFeed && Array.isArray(parsed.breakdownFeed._records)
+                            ? { _records: parsed.breakdownFeed._records, failed: false }
+                            : { _records: [] }
+                    }
+                };
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function writeDashboardCache(snapshot) {
+            try {
+                if (typeof localStorage === 'undefined' || !snapshot || !Array.isArray(snapshot.results)) return;
+                if (!snapshot.results.some(item => Array.isArray(item.records) && item.records.length > 0)) return;
+                const payload = {
+                    savedAt: Date.now(),
+                    results: snapshot.results.map(item => ({
+                        prefix: item.prefix,
+                        records: item.records || [],
+                        summary: item.summary || normalizeSheetSummary({})
+                    })),
+                    breakdownFeed: {
+                        _records: Array.isArray(snapshot.breakdownFeed?._records) ? snapshot.breakdownFeed._records : []
+                    }
+                };
+                localStorage.setItem(DASHBOARD_CACHE_KEY, JSON.stringify(payload));
+            } catch (error) {
+                // Ignore storage quota or private-mode restrictions.
+            }
+        }
+
+        function hydrateDashboardFromCache() {
+            const cached = readDashboardCache();
+            if (!cached) return false;
+            dashboardSnapshot = cached.snapshot;
+            dashboardShowingCache = true;
+            lastDashboardRefreshAt = new Date(cached.savedAt);
+            const stamp = document.getElementById('refreshTime');
+            if (stamp) stamp.textContent = 'ข้อมูลแคชล่าสุด ' + lastDashboardRefreshAt.toLocaleString('th-TH');
+            renderDashboardSnapshot(true);
+            return true;
+        }
 
         window.onload = function() {
             document.querySelectorAll('.sidebar-dropdown').forEach(menu => syncMenuDisclosure(menu,menu.classList.contains('open')));
@@ -618,6 +807,7 @@
             startHeaderClock();
             refreshDashboardBuildInfo();
             setActiveShiftFilter('all');
+            hydrateDashboardFromCache();
             renderDashboardData();
             setInterval(renderDashboardData, 30000);
             document.addEventListener('visibilitychange', () => {
@@ -656,54 +846,38 @@
             if (dashboardReady) return;
             dashboardReady = true;
 
-            const title = Array.from(document.querySelectorAll('h3')).find(node =>
-                node.textContent.includes('Productivity Progress vs Target')
-            );
+            const applyDates = () => {
+                const from = document.getElementById('dateFrom')?.value || '';
+                const to = document.getElementById('dateTo')?.value || '';
+                if (from && to && from > to) {
+                    const note = document.getElementById('dateRangeNote');
+                    if (note) note.textContent = 'วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด · ยังใช้ช่วงเดิม';
+                    return;
+                }
+                dateRange = { from, to };
+                renderDashboardSnapshot(true);
+            };
 
-            if (title && !document.getElementById('shiftFilterBar')) {
-                title.insertAdjacentHTML('afterend', `
-                    <div id="shiftFilterBar" class="flex flex-wrap items-center gap-2 mt-4 mb-4">
-                        <span class="text-[11px] uppercase tracking-[0.24em] text-[#6b7280] font-bold">Shift Filter</span>
-                        <button type="button" data-shift-filter="all" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2b2b40] text-white border border-[#323248]">All</button>
-                        <button type="button" data-shift-filter="A" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151521] text-[#a1a5b7] border border-[#323248]">Shift A</button>
-                        <button type="button" data-shift-filter="B" class="shift-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151521] text-[#a1a5b7] border border-[#323248]">Shift B</button>
-                    </div>
-                `);
-            }
-
-            const shiftBar = document.getElementById('shiftFilterBar');
-            if (shiftBar && !document.getElementById('dateFilterBar')) {
-                shiftBar.insertAdjacentHTML('afterend', `
-                    <div id="dateFilterBar" class="flex flex-wrap items-end gap-3 mb-4 text-xs">
-                        <label class="text-[#a1a5b7]">ตั้งแต่วันที่<input id="dateFrom" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#151521] text-white px-3 py-2"></label>
-                        <label class="text-[#a1a5b7]">ถึงวันที่<input id="dateTo" type="date" class="block mt-1 rounded-lg border border-[#323248] bg-[#151521] text-white px-3 py-2"></label>
-                        <button id="clearDateRange" type="button" class="rounded-lg border border-[#323248] px-3 py-2 text-white">ทุกวันที่</button>
-                        <button type="button" id="resetFilters" class="apex-action">ล้างวันที่และกะ</button>
-                        <span id="refreshTime" class="text-[#a1a5b7]"></span>
-                        <span id="dateRangeNote" class="w-full text-[#a1a5b7]" aria-live="polite">ทุกวันที่ · แสดงวันที่ของข้อมูลแต่ละกะ</span>
-                    </div>
-                `);
-                byId('resetFilters').onclick = () => {
+            const resetBtn = byId('resetFilters');
+            if (resetBtn) {
+                resetBtn.onclick = () => {
                     setActiveShiftFilter('all');
-                    byId('clearDateRange').click();
+                    byId('clearDateRange')?.click();
                 };
-                const applyDates = () => {
-                    const from = document.getElementById('dateFrom').value;
-                    const to = document.getElementById('dateTo').value;
-                    if (from && to && from > to) {
-                        document.getElementById('dateRangeNote').textContent = 'วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด · ยังใช้ช่วงเดิม';
-                        return;
-                    }
-                    dateRange = { from, to };
-                    renderDashboardSnapshot(true);
-                };
-                ['dateFrom', 'dateTo'].forEach(id => document.getElementById(id).addEventListener('change', applyDates));
-                document.getElementById('clearDateRange').addEventListener('click', () => {
-                    document.getElementById('dateFrom').value = '';
-                    document.getElementById('dateTo').value = '';
-                    applyDates();
-                });
             }
+            ['dateFrom', 'dateTo'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', applyDates);
+            });
+            document.getElementById('clearDateRange')?.addEventListener('click', () => {
+                const fromEl = document.getElementById('dateFrom');
+                const toEl = document.getElementById('dateTo');
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+                applyDates();
+            });
+            document.getElementById('manualRefreshBtn')?.addEventListener('click', () => {
+                renderDashboardData();
+            });
 
             document.querySelectorAll('[data-shift-filter]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -711,56 +885,6 @@
                     renderDashboardSnapshot(true);
                 });
             });
-
-            const summaryCard = title ? title.closest('div.bg-card.rounded-xl.border') : null;
-            if (summaryCard && !document.getElementById('comparePanel')) {
-                const summaryBody = document.getElementById('productivitySectionBody');
-                if (summaryBody) {
-                    summaryBody.insertAdjacentHTML('beforeend', `
-                        <div id="comparePanel" class="bg-[#151521] border border-[#323248] rounded-xl p-4 md:p-5">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">Compare A vs B</h4>
-                                    <p class="text-xs text-[#a1a5b7]">Latest / Best / Gap by shift for the same line</p>
-                                </div>
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#a1a5b7]">Real sheet records</span>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left whitespace-nowrap text-sm">
-                                    <thead class="text-[11px] uppercase text-[#6b7280] border-b border-[#2b2b40]">
-                                        <tr>
-                                            <th class="py-2 pr-4">Line</th>
-                                            <th class="py-2 pr-4">A Latest</th>
-                                            <th class="py-2 pr-4">B Latest</th>
-                                            <th class="py-2 pr-4">Latest Gap B-A</th>
-                                            <th class="py-2 pr-4">Latest % Gap</th>
-                                            <th class="py-2 pr-4">A Best</th>
-                                            <th class="py-2 pr-4">B Best</th>
-                                            <th class="py-2 pr-4">Best Gap B-A</th>
-                                            <th class="py-2 pr-4">Best % Gap</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="compareBody" class="divide-y divide-[#2b2b40]"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div id="insightPanelRow" class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-                            <div id="freshnessPanel" class="bg-[#151521] rounded-xl border border-[#323248] shadow-sm p-5"></div>
-                            <div id="recentChangePanel" class="xl:col-span-2 bg-[#151521] rounded-xl border border-[#323248] shadow-sm p-6"></div>
-                        </div>
-                        <section class="rounded-xl border border-[#323248] bg-[#151521] p-4 md:p-5">
-                            <div class="flex flex-col gap-1 mb-4">
-                                <div class="flex items-center justify-between gap-3">
-                                    <h4 class="text-sm font-bold text-white">Operational Summary</h4>
-                                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#6b7280] font-bold">Live operational view</span>
-                                </div>
-                                <p class="text-xs text-[#a1a5b7]">สรุปเป้าหมาย คอขวด Breakdown และข้อมูลที่ต้องติดตามจากข้อมูลล่าสุด</p>
-                            </div>
-                            <div id="overviewCards" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-4"></div>
-                        </section>
-                    `);
-                }
-            }
         }
 
         function setActiveShiftFilter(filter) {
@@ -873,14 +997,7 @@
         }
 
         function getExperimentalDisplayName(label) {
-            const map = {
-                'BL23G R15 (M2)': 'BL23G R15 (M2)',
-                'BL23G R15 (M1)': 'BL23G R15 (M1)',
-                'Gizzard 40G S18': 'Gz40g Experimental',
-                'Gz 30G R15': 'Gz30g Experimental',
-                'BB SKIN': 'BB Skin Experimental'
-            };
-            return map[label] || `${label} Experimental`;
+            return label || '--';
         }
 
         function buildSheetStatusRows(results) {
@@ -907,7 +1024,7 @@
                     return {
                         name: getExperimentalDisplayName(label),
                         status: 'ยังไม่มีข้อมูล',
-                        tone: 'text-[#6b7280]',
+                        tone: 'text-[#9499ad]',
                         detail: currentShiftFilter === 'all' ? 'ยังไม่พบข้อมูลทั้ง Shift A / B' : `ยังไม่พบข้อมูล Shift ${currentShiftFilter}`,
                         statusKey: 'no-data'
                     };
@@ -1059,14 +1176,14 @@
             const markup = `
                 <div class="flex items-start justify-between gap-4 mb-4">
                     <div>
-                        <p class="text-[11px] uppercase tracking-[0.24em] text-[#6b7280] font-bold mb-2">Data Freshness</p>
+                        <p class="text-[11px] uppercase tracking-[0.24em] text-[#9499ad] font-bold mb-2">Data Freshness</p>
                         <h3 class="text-lg font-bold text-white">อัปเดตล่าสุดของระบบ</h3>
                     </div>
                     <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] border border-[#323248] ${overallStatus.tone}">${overallStatus.badge}</span>
                 </div>
                 <div class="mb-5">
                     <div class="text-2xl font-bold text-white font-en">${latestTime}</div>
-                    <div class="text-xs text-[#6b7280] mt-1">${timeNote}</div>
+                    <div class="text-xs text-[#9499ad] mt-1">${timeNote}</div>
                 </div>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3">
@@ -1090,7 +1207,7 @@
                                 <div class="pt-3 flex items-start justify-between gap-3">
                                     <div>
                                         <div class="text-white font-semibold">${item.name}</div>
-                                        <div class="text-xs text-[#6b7280] mt-1">${item.detail}</div>
+                                        <div class="text-xs text-[#9499ad] mt-1">${item.detail}</div>
                                     </div>
                                     <div class="${item.tone} font-semibold text-right whitespace-nowrap">${item.status}</div>
                                 </div>
@@ -1111,14 +1228,14 @@
             const markup = `
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
                     <div>
-                        <p class="text-[11px] uppercase tracking-[0.24em] text-[#6b7280] font-bold mb-2">Latest Change Feed</p>
+                        <p class="text-[11px] uppercase tracking-[0.24em] text-[#9499ad] font-bold mb-2">Latest Change Feed</p>
                         <h3 class="text-lg font-bold text-white">เทียบรอบก่อนเพื่อดูการเปลี่ยนแปลงล่าสุด</h3>
                     </div>
-                    <span class="text-[11px] uppercase tracking-[0.2em] text-[#6b7280] font-bold">Recent trial-to-trial movement</span>
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-[#9499ad] font-bold">Recent trial-to-trial movement</span>
                 </div>
                 <div class="overflow-x-auto max-h-[420px] pr-1">
                     <table class="w-full text-left whitespace-nowrap text-sm">
-                        <thead class="text-[11px] uppercase text-[#6b7280] border-b border-[#2b2b40]">
+                        <thead class="text-[11px] uppercase text-[#9499ad] border-b border-[#2b2b40]">
                             <tr>
                                 <th class="py-2 pr-4">Line / Shift</th>
                                 <th class="py-2 pr-4">Latest</th>
@@ -1136,7 +1253,7 @@
                                 const totalClass = (item.deltaTotal || 0) >= 0 ? 'text-[#50cd89]' : 'text-[#f1416c]';
                                 return `
                                     <tr>
-                                        <td class="py-3 pr-4 text-white font-semibold">${item.line} <span class="text-[#6b7280] font-normal">/ Shift ${item.shift}</span></td>
+                                        <td class="py-3 pr-4 text-white font-semibold">${item.line} <span class="text-[#9499ad] font-normal">/ Shift ${item.shift}</span></td>
                                         <td class="py-3 pr-4 text-white">T${item.latest.trial} <span class="text-[#7dd3fc] font-semibold">${item.latest.prod.toFixed(1)}</span>${item.stale ? ' <span class="text-xs text-[#ffc700]">ข้อมูลก่อนหน้า</span>' : ''}</td>
                                         <td class="py-3 pr-4 text-[#a1a5b7]">T${item.previous.trial} <span class="font-semibold">${item.previous.prod.toFixed(1)}</span></td>
                                         <td class="py-3 pr-4 ${prodClass} font-semibold">${item.deltaProd >= 0 ? '+' : ''}${item.deltaProd.toFixed(1)}</td>
@@ -1147,11 +1264,11 @@
                                 `;
                             }).join('') : `
                                 <tr>
-                                    <td colspan="7" class="py-6 text-center text-[#6b7280]">ยังมีข้อมูลไม่พอสำหรับสร้าง recent change feed</td>
+                                    <td colspan="7" class="py-6 text-center text-[#9499ad]">ยังมีข้อมูลไม่พอสำหรับสร้าง recent change feed</td>
                                 </tr>
                             `}
                             <tr data-line="${pendingBbSkinLine.prefix}">
-                                <td class="py-3 pr-4 text-white font-semibold"><a href="${pendingBbSkinLine.href}" class="hover:text-[#50cd89] focus-visible:underline">${pendingBbSkinLine.label}</a> <span class="text-[#6b7280] font-normal">/ รอเชื่อมข้อมูล</span></td>
+                                <td class="py-3 pr-4 text-white font-semibold"><a href="${pendingBbSkinLine.href}" class="hover:text-[#50cd89] focus-visible:underline">${pendingBbSkinLine.label}</a> <span class="text-[#9499ad] font-normal">/ รอเชื่อมข้อมูล</span></td>
                                 <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
                                 <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
                                 <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
@@ -1231,108 +1348,7 @@
             };
         }
 
-        function renderLegacyOverviewCards(results) {
-            const container = document.getElementById('overviewCards');
-            if (!container) return;
-
-            const summary = buildOverviewData(results);
-            const shiftLabel = summary.currentShiftFilter === 'all' ? 'All Shift' : `Shift ${summary.currentShiftFilter}`;
-            const avgColor = summary.avgLatest === null ? 'text-[#a1a5b7]' : 'text-white';
-            const strongestLine = summary.strongest
-                ? `${summary.strongest.label} / ${formatMetricValue(summary.strongest.currentStats.latestProd / summary.strongest.target * 100)}% ของ Target`
-                : '--';
-            const weakestLine = summary.weakest
-                ? `${summary.weakest.label} / ${formatMetricValue(summary.weakest.currentStats.latestProd / summary.weakest.target * 100)}% ของ Target`
-                : '--';
-            const shiftGap = (summary.avgA !== null && summary.avgB !== null) ? (summary.avgB - summary.avgA) : null;
-            const shiftLeader = shiftGap === null ? '--' : (shiftGap >= 0 ? 'Shift B lead' : 'Shift A lead');
-            const shiftGapText = shiftGap === null ? '--' : `${Math.abs(shiftGap).toFixed(1)} pts`;
-            const breakdownSource = summary.weakest;
-            const breakdownGap = breakdownSource
-                ? Math.max((breakdownSource.target || 0) - breakdownSource.currentStats.latest.prod, 0)
-                : null;
-            const breakdownPct = breakdownSource && breakdownSource.target > 0
-                ? ((breakdownGap || 0) / breakdownSource.target) * 100
-                : null;
-
-            container.innerHTML = `
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-5 shadow-lg border-t-4 border-t-[#009ef7] min-h-[220px]">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-[rgba(0,158,247,0.1)] text-[#009ef7] flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 1a.5.5 0 0 1 .5.5v13a.5.5 0 0 1-.8.4l-3.2-2.4-3.2 2.4a.5.5 0 0 1-.8-.4v-13A.5.5 0 0 1 6.5 1h7zM7 2v11l2.7-2.025a.5.5 0 0 1 .6 0L13 13V2H7z"/></svg>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">${shiftLabel}</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white mb-1">Target Attainment</h3>
-                    <div class="flex items-end gap-2 mb-4">
-                        <span class="${avgColor} text-3xl font-bold font-en">${formatMetricValue(summary.avgLatest)}</span>
-                        <span class="text-[#6b7280] text-sm">ไม้/คน/ชม.</span>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Lines active</span><span class="text-white font-semibold">${summary.activeLines.length}/3</span></div>
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Best line</span><span class="text-[#50cd89] font-semibold">${strongestLine}</span></div>
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Weakest line</span><span class="text-[#f1416c] font-semibold">${weakestLine}</span></div>
-                    </div>
-                </div>
-
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-5 shadow-lg border-t-4 border-t-[#8b5cf6] min-h-[220px]">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-[rgba(139,92,246,0.1)] text-[#8b5cf6] flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M6 10.117 4.117 8.23l-.707.707L6 11.53 12.59 4.94l-.707-.707L6 10.117z"/><path d="M8 1a7 7 0 1 0 7 7A7 7 0 0 0 8 1z"/></svg>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">A vs B</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white mb-1">Shift Comparison</h3>
-                    <div class="flex items-end gap-2 mb-4">
-                        <span class="${shiftGap === null ? 'text-[#a1a5b7]' : (shiftGap >= 0 ? 'text-[#50cd89]' : 'text-[#f1416c]')} text-3xl font-bold font-en">${shiftGap === null ? '--' : (shiftGap >= 0 ? '+' : '-') + shiftGapText}</span>
-                        <span class="text-[#6b7280] text-sm">avg gap</span>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Shift A avg</span><span class="text-[#c4b5fd] font-semibold">${formatMetricValue(summary.avgA)}</span></div>
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Shift B avg</span><span class="text-[#7dd3fc] font-semibold">${formatMetricValue(summary.avgB)}</span></div>
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Lead status</span><span class="text-white font-semibold">${shiftLeader}</span></div>
-                    </div>
-                </div>
-
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-5 shadow-lg border-t-4 border-t-[#ffc700] min-h-[220px]">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-[rgba(255,199,0,0.1)] text-[#ffc700] flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a1 1 0 0 1 .894.553l5.5 11A1 1 0 0 1 13.5 14H2.5a1 1 0 0 1-.894-1.447l5.5-11A1 1 0 0 1 8 1zm0 4a.5.5 0 0 0-.5.5V9a.5.5 0 0 0 1 0V5.5A.5.5 0 0 0 8 5zm0 7.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">Proxy</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white mb-1">Breakdown Impact</h3>
-                    <div class="flex items-end gap-2 mb-4">
-                        <span class="text-[#ffc700] text-3xl font-bold font-en">${breakdownGap === null ? '--' : formatMetricValue(breakdownGap)}</span>
-                        <span class="text-[#6b7280] text-sm">gap to target</span>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">At-risk line</span><span class="text-white font-semibold">${breakdownSource ? breakdownSource.label : '--'}</span></div>
-                        <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Loss proxy</span><span class="text-[#ffc700] font-semibold">${breakdownPct === null ? '--' : `${breakdownPct.toFixed(1)}%`}</span></div>
-                        <div class="text-[12px] text-[#a1a5b7] leading-relaxed">ใช้เป็นสัญญาณเฝ้าระวัง breakdown เบื้องต้นจาก productivity gap จนกว่าจะผูก log downtime แยกจริง</div>
-                    </div>
-                </div>
-
-                <div class="bg-card-gradient border border-[#323248] rounded-2xl p-5 shadow-lg border-t-4 border-t-[#50cd89] min-h-[220px]">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-[rgba(80,205,137,0.1)] text-[#50cd89] flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm1 8.5H4.5v-1H9V4.5h1v4z"/></svg>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">Next step</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white mb-1">Action Needed</h3>
-                    <div class="space-y-2 text-sm mb-4">
-                        <div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[#50cd89]"></span><span class="text-[#a1a5b7]">ตรวจ line ที่ตก target มากสุดก่อน</span></div>
-                        <div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[#009ef7]"></span><span class="text-[#a1a5b7]">เปิด Compare A/B เพื่อดูความต่างของกะ</span></div>
-                        <div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[#ffc700]"></span><span class="text-[#a1a5b7]">ถ้ามี breakdown ให้โยนเข้า log แยกทันที</span></div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="DataRecordingApproval.html" target="_blank" class="px-3 py-2 rounded-lg bg-[#009ef7] text-white text-xs font-bold hover:opacity-90 transition">Open Data Entry</a>
-                        <a href="BL23g_All new Idel Prodution time.html" target="_blank" class="px-3 py-2 rounded-lg bg-[#2b2b40] text-white text-xs font-bold hover:bg-[#323248] transition">Breakdown Detail</a>
-                    </div>
-                </div>
-            `;
-        }
+        // Legacy overview card renderer removed; renderOverviewCards handles current operational summary.
 
         function getBottleneckSnapshot(results) {
             const stations = [
@@ -1395,7 +1411,23 @@
                 : '--';
             const shiftGap = (summary.avgA !== null && summary.avgB !== null) ? (summary.avgB - summary.avgA) : null;
             const shiftLeader = shiftGap === null ? '--' : (shiftGap >= 0 ? 'Shift B lead' : 'Shift A lead');
-            const shiftGapText = shiftGap === null ? '--' : `${Math.abs(shiftGap).toFixed(1)} pts`;
+            const shiftGapText = shiftGap === null ? '--' : `${Math.abs(shiftGap).toFixed(1)}`;
+
+            const kpiBnVal = document.getElementById('kpi-bottleneck-value');
+            const kpiBnMeta = document.getElementById('kpi-bottleneck-meta');
+            if (kpiBnVal && kpiBnMeta) {
+                kpiBnVal.textContent = bottleneck ? `${formatMetricValue(bottleneck.value, 2)} วิ · ${bottleneck.station}` : '--';
+                kpiBnMeta.textContent = bottleneck ? `${bottleneck.line} / Shift ${bottleneck.shift} (T${bottleneck.trial})` : 'รอข้อมูล Cycle Time';
+            }
+            const kpiDtVal = document.getElementById('kpi-downtime-value');
+            const kpiDtMeta = document.getElementById('kpi-downtime-meta');
+            if (kpiDtVal && kpiDtMeta) {
+                kpiDtVal.textContent = breakdown.failed
+                    ? 'โหลดไม่สำเร็จ'
+                    : `${breakdown.open} Open · ${formatMetricValue(breakdown.totalDowntime, 0)} นาที`;
+                kpiDtVal.className = `text-xl font-bold font-en leading-tight truncate ${breakdown.open ? 'text-[#f1416c]' : 'text-[#50cd89]'}`;
+                kpiDtMeta.innerHTML = '<a href="MachineBreakdownLog.html" class="hover:text-[#009ef7] underline">เปิด Breakdown Log &rsaquo;</a>';
+            }
             const breakdownSource = summary.weakest;
             const ownerSuggestion = breakdownSource
                 ? `${breakdownSource.label} line owner + R&D`
@@ -1424,12 +1456,12 @@
                         <div class="w-10 h-10 rounded-lg bg-[rgba(0,158,247,0.1)] text-[#009ef7] flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 1a.5.5 0 0 1 .5.5v13a.5.5 0 0 1-.8.4l-3.2-2.4-3.2 2.4a.5.5 0 0 1-.8-.4v-13A.5.5 0 0 1 6.5 1h7zM7 2v11l2.7-2.025a.5.5 0 0 1 .6 0L13 13V2H7z"/></svg>
                         </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">${shiftLabel}</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#9499ad] font-bold">${shiftLabel}</span>
                     </div>
                     <h3 class="text-sm font-bold text-white mb-1">Target Attainment</h3>
                     <div class="flex items-end gap-2 mb-4">
                         <span class="${avgColor} text-3xl font-bold font-en">${formatMetricValue(summary.avgLatest)}</span>
-                        <span class="text-[#6b7280] text-sm">average productivity</span>
+                        <span class="text-[#9499ad] text-xs">ไม้/คน/ชม. เฉลี่ย</span>
                     </div>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Target achieved</span><span class="text-[#50cd89] font-semibold">${targetHits}/${summary.activeLines.length || 0} feeds</span></div>
@@ -1444,12 +1476,12 @@
                         <div class="w-10 h-10 rounded-lg bg-[rgba(139,92,246,0.1)] text-[#8b5cf6] flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M6 10.117 4.117 8.23l-.707.707L6 11.53 12.59 4.94l-.707-.707L6 10.117z"/><path d="M8 1a7 7 0 1 0 7 7A7 7 0 0 0 8 1z"/></svg>
                         </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">A vs B</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#9499ad] font-bold">A vs B</span>
                     </div>
                     <h3 class="text-sm font-bold text-white mb-1">Shift Comparison</h3>
                     <div class="flex items-end gap-2 mb-4">
                         <span class="${shiftGap === null ? 'text-[#a1a5b7]' : (shiftGap >= 0 ? 'text-[#50cd89]' : 'text-[#f1416c]')} text-3xl font-bold font-en">${shiftGap === null ? '--' : (shiftGap >= 0 ? '+' : '-') + shiftGapText}</span>
-                        <span class="text-[#6b7280] text-sm">avg gap</span>
+                        <span class="text-[#9499ad] text-xs">ไม้/คน/ชม. (B−A)</span>
                     </div>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Shift A avg</span><span class="text-[#c4b5fd] font-semibold">${formatMetricValue(summary.avgA)}</span></div>
@@ -1463,12 +1495,12 @@
                         <div class="w-10 h-10 rounded-lg bg-[rgba(255,199,0,0.1)] text-[#ffc700] flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a1 1 0 0 1 .894.553l5.5 11A1 1 0 0 1 13.5 14H2.5a1 1 0 0 1-.894-1.447l5.5-11A1 1 0 0 1 8 1zm0 4a.5.5 0 0 0-.5.5V9a.5.5 0 0 0 1 0V5.5A.5.5 0 0 0 8 5zm0 7.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg>
                         </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">Cycle time</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#9499ad] font-bold">Cycle time</span>
                     </div>
                     <h3 class="text-sm font-bold text-white mb-1">Top Bottleneck</h3>
                     <div class="flex items-end gap-2 mb-4">
                         <span class="text-[#ffc700] text-3xl font-bold font-en">${bottleneck ? formatMetricValue(bottleneck.value, 2) : '--'}</span>
-                        <span class="text-[#6b7280] text-sm">seconds</span>
+                        <span class="text-[#9499ad] text-sm">seconds</span>
                     </div>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between gap-3"><span class="text-[#a1a5b7]">Station</span><span class="text-white font-semibold">${bottleneck ? bottleneck.station : '--'}</span></div>
@@ -1482,7 +1514,7 @@
                         <div class="w-10 h-10 rounded-lg bg-[rgba(80,205,137,0.1)] text-[#50cd89] flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm1 8.5H4.5v-1H9V4.5h1v4z"/></svg>
                         </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#6b7280] font-bold">Breakdown & data</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#9499ad] font-bold">Breakdown & data</span>
                     </div>
                     <h3 class="text-sm font-bold text-white mb-1">Operational Follow-up</h3>
                     <div class="space-y-2 text-sm mb-4">
@@ -1718,7 +1750,7 @@
                                 ${renderShiftBadge(shift)}
                                 <span class="text-[11px] text-[#a1a5b7]">${config.pending ? 'รอเชื่อมข้อมูล' : config.feedErrors?.[shift] === 'route' ? 'แหล่งข้อมูลไม่ตรงสินค้า/กะ' : config.failedShifts?.includes(shift) ? 'โหลดไม่สำเร็จ' : config.loadingShifts?.includes(shift) ? 'กำลังโหลดข้อมูล' : 'ยังไม่มีข้อมูล'}</span>
                             </div>
-                            <div class="mt-3 text-sm font-semibold text-[#6b7280]">--</div>
+                            <div class="mt-3 text-sm font-semibold text-[#9499ad]">--</div>
                         </div>
                     `;
                 }
@@ -1732,7 +1764,7 @@
                     <div class="min-w-[170px] rounded-lg border border-[#323248] bg-[#151521] px-3 py-2.5">
                         <div class="flex items-center justify-between gap-2">
                             ${renderShiftBadge(shift)}
-                            <span class="text-[11px] text-[#6b7280]" ${config.failedShifts?.includes(shift) ? 'title="โหลดข้อมูลรอบล่าสุดไม่สำเร็จ แสดงข้อมูลก่อนหน้า"' : ''}>T${stats.latestTrial || stats.latest.trial}${config.failedShifts?.includes(shift) ? ' · ข้อมูลก่อนหน้า' : ''}</span>
+                            <span class="text-[11px] text-[#9499ad]" ${config.failedShifts?.includes(shift) ? 'title="โหลดข้อมูลรอบล่าสุดไม่สำเร็จ แสดงข้อมูลก่อนหน้า"' : ''}>T${stats.latestTrial || stats.latest.trial}${config.failedShifts?.includes(shift) ? ' · ข้อมูลก่อนหน้า' : ''}</span>
                         </div>
                         <div class="mt-2 flex items-baseline justify-between gap-2">
                             <span class="text-xl font-bold font-en" style="color:${accent.text}">${stats.latestProd.toFixed(1)}</span>
@@ -1756,7 +1788,7 @@
 
             const markup = `
                 <div class="rounded-xl border border-[#323248] overflow-hidden bg-[#1a1d27]" style="min-width:${visibleShifts.length === 2 ? 640 : 430}px">
-                    <div class="grid ${visibleShifts.length === 2 ? 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]' : 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)]'} gap-3 px-4 py-2.5 border-b border-[#323248] text-[10px] uppercase tracking-[0.16em] font-bold text-[#6b7280]">
+                    <div class="grid ${visibleShifts.length === 2 ? 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]' : 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)]'} gap-3 px-4 py-2.5 border-b border-[#323248] text-[10px] uppercase tracking-[0.16em] font-bold text-[#9499ad]">
                         <span>Line / Target</span>
                         ${visibleShifts.map(shift => `<span>Shift ${shift}</span>`).join('')}
                     </div>
@@ -1769,7 +1801,7 @@
                             <div data-line="${config.prefix}" class="grid ${visibleShifts.length === 2 ? 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]' : 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)]'} gap-3 items-stretch px-4 py-3 border-b border-[#2b2b40] last:border-b-0">
                                 <div class="flex flex-col justify-center min-w-[150px] py-1">
                                     <div class="flex items-center gap-2 text-white font-bold text-sm"><span class="w-2 h-2 rounded-full" style="background:${config.color}"></span>${config.pending ? `<a href="${config.href}" class="hover:text-[#50cd89] focus-visible:underline">${config.label}</a>` : config.label}</div>
-                                    <div class="mt-1 text-[11px] text-[#6b7280]">${config.pending ? 'รอกำหนด Target · เตรียมเชื่อมข้อมูล' : `Target ${config.target} ไม้/คน/ชม.`}</div>
+                                    <div class="mt-1 text-[11px] text-[#9499ad]">${config.pending ? 'รอกำหนด Target · เตรียมเชื่อมข้อมูล' : `Target ${config.target} ไม้/คน/ชม.`}</div>
                                 </div>
                                 ${cells}
                             </div>
@@ -1778,18 +1810,18 @@
                     <div class="grid ${visibleShifts.length === 2 ? 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]' : 'grid-cols-[minmax(190px,0.8fr)_minmax(0,1fr)]'} gap-3 items-stretch px-4 py-3 last:border-b-0">
                         <div class="flex flex-col justify-center min-w-[150px] py-1">
                             <div class="flex items-center gap-2 text-white font-bold text-sm"><span class="w-2 h-2 rounded-full bg-[#f1416c]"></span>YAGEN</div>
-                            <div class="mt-1 text-[11px] text-[#6b7280]">Planning</div>
+                            <div class="mt-1 text-[11px] text-[#9499ad]">Planning</div>
                         </div>
                         <div class="rounded-lg border border-dashed border-[#323248] bg-[#151521] px-3 py-2.5 flex items-center justify-between gap-3" style="grid-column: span ${visibleShifts.length};">
                             <div>
                                 <div class="text-sm font-semibold text-[#a1a5b7]">เตรียมเชื่อมข้อมูล YAGEN</div>
-                                <div class="mt-1 text-[11px] text-[#6b7280]">รอกำหนด Target, โครงสร้างการบันทึก และข้อมูล Productivity แยกกะ</div>
+                                <div class="mt-1 text-[11px] text-[#9499ad]">รอกำหนด Target, โครงสร้างการบันทึก และข้อมูล Productivity แยกกะ</div>
                             </div>
                             <span class="text-[10px] uppercase tracking-[0.16em] font-bold text-[#f1416c]">Planning</span>
                         </div>
                     </div>
                 </div>
-                <p class="mt-2 text-[11px] text-[#6b7280]">ตัวเลขสีหลักคือ Productivity ล่าสุด · แถบแสดงสัดส่วนเทียบ Target · Best แสดงค่าดีที่สุดของแต่ละกะ<span class="block sm:hidden">เลื่อนตารางแนวนอนเพื่อดูข้อมูลแต่ละกะ</span></p>
+                <p class="mt-2 text-[11px] text-[#9499ad]">ตัวเลขสีหลักคือ Productivity ล่าสุด · แถบแสดงสัดส่วนเทียบ Target · Best แสดงค่าดีที่สุดของแต่ละกะ<span class="block sm:hidden">เลื่อนตารางแนวนอนเพื่อดูข้อมูลแต่ละกะ</span></p>
             `;
 
             updateDashboardMarkup(container, markup);
@@ -1867,7 +1899,7 @@
                             ${renderShiftBadge(shift)}
                             <div class="flex items-center gap-2">
                                 <span class="${accentClass} font-semibold">${stats.latestProd.toFixed(1)}</span>
-                                <span class="text-[11px] text-[#6b7280]">T${stats.latestTrial || stats.latest.trial}</span>
+                                <span class="text-[11px] text-[#9499ad]">T${stats.latestTrial || stats.latest.trial}</span>
                             </div>
                             ${failedShifts.includes(shift) ? '<span class="text-xs text-[#ffc700]">ข้อมูลก่อนหน้า</span>' : ''}
                         </div>
@@ -1876,7 +1908,7 @@
 
                 return `
                     <tr data-line="${prefix}">
-                        <td class="py-3 pr-4 text-white font-semibold align-top">${pending ? `<a href="${href}" class="hover:text-[#50cd89] focus-visible:underline">${label}</a><span class="block mt-1 text-[11px] text-[#6b7280] font-normal">รอเชื่อมข้อมูล</span>` : label}</td>
+                        <td class="py-3 pr-4 text-white font-semibold align-top">${pending ? `<a href="${href}" class="hover:text-[#50cd89] focus-visible:underline">${label}</a><span class="block mt-1 text-[11px] text-[#9499ad] font-normal">รอเชื่อมข้อมูล</span>` : label}</td>
                         <td class="py-3 pr-4 align-top">${renderMetric(aStats, 'A', 'text-[#c4b5fd]')}</td>
                         <td class="py-3 pr-4 align-top">${renderMetric(bStats, 'B', 'text-[#7dd3fc]')}</td>
                         <td class="py-3 pr-4 font-semibold ${getGapClass(latestGap)}">${renderDelta(latestGap)}</td>
@@ -1945,6 +1977,8 @@
         async function renderDashboardData() {
             if (dashboardLoading || document.hidden || document.getElementById('appHomeView')?.classList.contains('hidden')) return;
             dashboardLoading = true;
+            const refreshIconEl = document.getElementById('manualRefreshIcon');
+            if (refreshIconEl && typeof refreshIconEl.classList?.add === 'function') refreshIconEl.classList.add('is-spinning');
             const generation = ++dashboardLoadGeneration;
             if (dashboardRenderFrame !== null) {
                 cancelAnimationFrame(dashboardRenderFrame);
@@ -2014,16 +2048,22 @@
             try {
                 await Promise.all(lineConfigs.map(config => loadDashboardLine(config, feed => receiveFeed(config, feed))));
                 if (generation === dashboardLoadGeneration) {
+                    dashboardShowingCache = false;
                     lastDashboardRefreshAt = new Date();
                     const stamp = document.getElementById('refreshTime');
-                    if (stamp) stamp.textContent = 'ตรวจแหล่งข้อมูลผลิตล่าสุด ' + lastDashboardRefreshAt.toLocaleString('th-TH');
+                    if (stamp) stamp.textContent = 'อัปเดตล่าสุด ' + lastDashboardRefreshAt.toLocaleString('th-TH');
                 }
                 await breakdownPromise;
+                if (generation === dashboardLoadGeneration && typeof writeDashboardCache === 'function') {
+                    writeDashboardCache(dashboardSnapshot);
+                }
             } catch (error) {
                 console.error('Failed to refresh dashboard', error);
             } finally {
                 if (generation === dashboardLoadGeneration) {
                     dashboardLoading = false;
+                    const refreshIconDone = document.getElementById('manualRefreshIcon');
+                    if (refreshIconDone && typeof refreshIconDone.classList?.remove === 'function') refreshIconDone.classList.remove('is-spinning');
                     scheduleRender();
                 }
             }
@@ -2039,9 +2079,11 @@
                 loadStatus.setAttribute('aria-live', 'polite');
                 document.getElementById('dateRangeNote').after(loadStatus);
             }
-            const loadText = dashboardFeedsCompleted < dashboardFeedsTotal
-                ? `กำลังโหลดข้อมูลผลิต ${dashboardFeedsCompleted}/${dashboardFeedsTotal} แหล่ง · ตัวเลขสรุปอาจยังไม่ครบ`
-                : `ตรวจข้อมูลผลิตครบ ${dashboardFeedsTotal} แหล่ง · ดูสถานะผิดพลาดแยกตามสินค้า/กะ`;
+            const loadText = dashboardShowingCache && dashboardFeedsCompleted < dashboardFeedsTotal
+                ? `แสดงข้อมูลแคช · กำลังอัปเดตล่าสุด (${dashboardFeedsCompleted}/${dashboardFeedsTotal} แหล่ง)`
+                : dashboardFeedsCompleted < dashboardFeedsTotal
+                    ? `กำลังโหลดข้อมูลผลิต ${dashboardFeedsCompleted}/${dashboardFeedsTotal} แหล่ง · ตัวเลขสรุปอาจยังไม่ครบ`
+                    : `ตรวจข้อมูลผลิตครบ ${dashboardFeedsTotal} แหล่ง · พร้อมใช้งาน`;
             if (loadStatus.textContent !== loadText) loadStatus.textContent = loadText;
             const productionSignature = JSON.stringify(dashboardSnapshot.results);
             const breakdownSignature = JSON.stringify({
@@ -2085,6 +2127,25 @@
             document.getElementById('bbskin-card-status').textContent = bbShifts.length
                 ? `มีข้อมูล Shift ${bbShifts.join(', ')} ในช่วงที่เลือก${failed.length ? ` · โหลดกะ ${failed.join(', ')} ไม่สำเร็จ` : ''}`
                 : failed.length ? 'โหลดข้อมูลไม่สำเร็จในกะที่เลือก' : 'ยังไม่มีข้อมูลในช่วง/กะที่เลือก';
+
+            const updateGroupCardKpi = (elId, prefixes) => {
+                const el = document.getElementById(elId);
+                if (!el) return;
+                const pcts = results
+                    .filter(item => prefixes.includes(item.prefix) && item.target > 0)
+                    .flatMap(item => shifts.map(shift => {
+                        const st = getStats(filterByShift(item.records, shift), item.summary?.byShift?.[shift]);
+                        return st ? (st.latestProd / item.target) * 100 : null;
+                    }))
+                    .filter(Number.isFinite);
+                el.textContent = pcts.length
+                    ? `${(pcts.reduce((a, b) => a + b, 0) / pcts.length).toFixed(1)}% Target`
+                    : '--';
+            };
+            updateGroupCardKpi('card-kpi-bl', ['blm1', 'bl']);
+            updateGroupCardKpi('card-kpi-gizzard', ['giz', 'gz30g']);
+            updateGroupCardKpi('card-kpi-bbskin', ['bbskin', 'bbskinf15']);
+            updateGroupCardKpi('card-kpi-neckskin', ['neckskin']);
 
             renderFreshnessAndAlerts(results);
             renderRecentChanges(results);
