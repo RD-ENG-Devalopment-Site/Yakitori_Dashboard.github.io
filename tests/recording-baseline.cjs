@@ -18,12 +18,14 @@ test('GAS targets retain BL/Gizzard values and all three skin targets at 120', (
     assert.equal(gas.GZ40G_TARGET_PRODUCTIVITY, 84);
     assert.equal(gas.GZ30G_TARGET_PRODUCTIVITY, 69);
     assert.equal(gas.BBSKIN_R12_TARGET_PRODUCTIVITY, 120);
+    assert.equal(gas.ADDITIONAL_SKIN_LINES.BBSKINR15.targetProductivity, 120);
     assert.equal(gas.ADDITIONAL_SKIN_LINES.BBSKINF15.targetProductivity, 120);
     assert.equal(gas.ADDITIONAL_SKIN_LINES.NECKSKINR15.targetProductivity, 120);
 });
 
 for (const [project, sheet] of [
     ['BBSKINR12', 'BBSKINR12_DataLog_Shift B'],
+    ['BBSKINR15', 'BBSKINR15_DataLog_Shift B'],
     ['BBSKINF15', 'BBSKINF15_Datalog_Shift B'],
     ['NECKSKINR15', 'NECKSKINR15_Datalog_Shift B']
 ]) {

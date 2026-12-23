@@ -26,7 +26,7 @@ const skinConfig = {
 };
 
 for (const file of [
-    'bb-skin-dashboard.js', 'bb-skin-35g-f15-dashboard.js',
+    'bb-skin-dashboard.js', 'bb-skin-30g-r15-dashboard.js', 'bb-skin-35g-f15-dashboard.js',
     'neck-skin-40g-r15-dashboard.js',
     'BL23g Dashboard/BL23gM1_Main Dashboard_Yakitori.html',
     'BL23g Dashboard/BL23g_Main Dashboard_Yakitori.html'
@@ -178,10 +178,11 @@ test('old generation cannot overwrite a newer refresh; overlapping refresh is ig
 
 test('skin configs and targets are present; revisions are deduplicated', () => {
     const configs = vm.runInNewContext(section(index, 'const lineConfigs =', 'let currentShiftFilter') + ';lineConfigs;');
-    assert.equal(configs.length, 7);
-    assert.deepEqual(Array.from(configs.slice(-3), item => item.target), [120, 120, 120]);
-    assert.equal(configs[5].projectKey, 'BBSKINF15');
-    assert.equal(configs[6].projectKey, 'NECKSKINR15');
+    assert.equal(configs.length, 8);
+    assert.deepEqual(Array.from(configs.slice(-4), item => item.target), [120, 120, 120, 120]);
+    assert.equal(configs[5].projectKey, 'BBSKINR15');
+    assert.equal(configs[6].projectKey, 'BBSKINF15');
+    assert.equal(configs[7].projectKey, 'NECKSKINR15');
     const context = loader(async () => response([]));
     const rows = context.normalizeSheetData({ _records: [
         record('SKIN', 'A', 100), record('SKIN', 'A', 80), record('SKIN', 'B', 60)

@@ -430,7 +430,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 pt-1">
                         <a href="BB Skin Dashboard.html?v=20260904-01" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.16)] border border-[#50cd89]/35 text-[#50cd89] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">25G R12 &rsaquo;</a>
-                        <a href="BB Skin 30G R15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.12)] border border-[#50cd89]/25 text-[#b5b9cc] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">30G R15</a>
+                        <a href="BB Skin 30G R15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.16)] border border-[#50cd89]/35 text-[#50cd89] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">30G R15 &rsaquo;</a>
                         <a href="BB Skin 35G F15 Dashboard.html" class="px-2.5 py-1 rounded-md bg-[rgba(80,205,137,0.16)] border border-[#50cd89]/35 text-[#50cd89] text-xs font-semibold hover:bg-[#50cd89] hover:text-[#11111b] transition">35G F15 &rsaquo;</a>
                     </div>
                 </div>
@@ -692,6 +692,10 @@
                 sheetsByShift: { A: 'BBSKINR12_DataLog_Shift A', B: 'BBSKINR12_DataLog_Shift B' }
             },
             {
+                prefix: 'bbskinr15', label: 'BB SKIN 30G R15', projectKey: 'BBSKINR15', target: 120, color: '#50cd89',
+                sheetsByShift: { A: 'BBSKINR15_DataLog_Shift A', B: 'BBSKINR15_DataLog_Shift B' }
+            },
+            {
                 prefix: 'bbskinf15', label: 'BB SKIN 35G F15', projectKey: 'BBSKINF15', target: 120, color: '#50cd89',
                 sheetsByShift: { A: 'BBSKINF15_Datalog_Shift A', B: 'BBSKINF15_Datalog_Shift B' }
             },
@@ -700,17 +704,6 @@
                 sheetsByShift: { A: 'NECKSKINR15_Datalog_Shift A', B: 'NECKSKINR15_Datalog_Shift B' }
             }
         ];
-
-        const pendingBbSkinLine = {
-            prefix: 'bbskinr15', label: 'BB SKIN 30G R15', color: '#50cd89',
-            href: 'BB Skin 30G R15 Dashboard.html', pending: true, records: []
-        };
-
-        function withPendingBbSkinLine(results) {
-            return results.flatMap(config => config.prefix === 'bbskin'
-                ? [config, pendingBbSkinLine]
-                : [config]);
-        }
 
         let currentShiftFilter = 'all';
         let dashboardReady = false;
@@ -1267,15 +1260,6 @@
                                     <td colspan="7" class="py-6 text-center text-[#9499ad]">ยังมีข้อมูลไม่พอสำหรับสร้าง recent change feed</td>
                                 </tr>
                             `}
-                            <tr data-line="${pendingBbSkinLine.prefix}">
-                                <td class="py-3 pr-4 text-white font-semibold"><a href="${pendingBbSkinLine.href}" class="hover:text-[#50cd89] focus-visible:underline">${pendingBbSkinLine.label}</a> <span class="text-[#9499ad] font-normal">/ รอเชื่อมข้อมูล</span></td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                                <td class="py-3 pr-4 text-[#a1a5b7]">--</td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1792,7 +1776,7 @@
                         <span>Line / Target</span>
                         ${visibleShifts.map(shift => `<span>Shift ${shift}</span>`).join('')}
                     </div>
-                    ${withPendingBbSkinLine(results).map(config => {
+                    ${results.map(config => {
                         const cells = visibleShifts.map(shift => {
                             const stats = config.pending ? null : getStats(filterByShift(config.records, shift), config.summary?.byShift?.[shift]);
                             return `<div>${renderShiftCell(config, shift, stats)}</div>`;
@@ -1868,7 +1852,7 @@
             const tbody = document.getElementById('compareBody');
             if (!tbody) return;
 
-            const markup = withPendingBbSkinLine(results).map(({ prefix, label, records, summary, failedShifts = [], pending, href }) => {
+            const markup = results.map(({ prefix, label, records, summary, failedShifts = [], pending, href }) => {
                 const aStats = getStats(filterByShift(records, 'A'), summary?.byShift?.A);
                 const bStats = getStats(filterByShift(records, 'B'), summary?.byShift?.B);
                 const aLatest = aStats ? aStats.latestProd : null;
@@ -2144,7 +2128,7 @@
             };
             updateGroupCardKpi('card-kpi-bl', ['blm1', 'bl']);
             updateGroupCardKpi('card-kpi-gizzard', ['giz', 'gz30g']);
-            updateGroupCardKpi('card-kpi-bbskin', ['bbskin', 'bbskinf15']);
+            updateGroupCardKpi('card-kpi-bbskin', ['bbskin', 'bbskinr15', 'bbskinf15']);
             updateGroupCardKpi('card-kpi-neckskin', ['neckskin']);
 
             renderFreshnessAndAlerts(results);

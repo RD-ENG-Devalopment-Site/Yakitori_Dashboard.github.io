@@ -285,7 +285,7 @@ function breakdownLayoutSnapshot_(value,auth){
   }
   if(value.isHistorical)breakdownError_("VALIDATION","Historical events require explicit manual snapshot");
   var aliases={
-    "BL 23G R15 (M1)":"BL23G_M1","BL 23G R15 (M2)":"BL23G_M2","BB SKIN 25G R12":"BBSKINR12","NECK SKIN 40G R15":"NECKSKINR15","BB SKIN 35G F15":"BBSKINF15","GIZZARD 40G S18":"GZ40G","GIZZARD 30G R15":"GZ30G"
+    "BL 23G R15 (M1)":"BL23G_M1","BL 23G R15 (M2)":"BL23G_M2","BB SKIN 25G R12":"BBSKINR12","BB SKIN 30G R15":"BBSKINR15","NECK SKIN 40G R15":"NECKSKINR15","BB SKIN 35G F15":"BBSKINF15","GIZZARD 40G S18":"GZ40G","GIZZARD 30G R15":"GZ30G"
   };
   var records=readMachineLayoutRecords_().records.filter(function(row){
     return row.machine_id===value.machineId;

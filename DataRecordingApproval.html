@@ -110,6 +110,7 @@
                             <option value="BL23G_M1">BL 23G R15 Dashboard (M1)</option>
                             <option value="BL23G_M2" selected>BL 23G R15 Dashboard (M2)</option>
                             <option value="BBSKINR12">BB SKIN 25G R12</option>
+                            <option value="BBSKINR15">BB SKIN 30G R15</option>
                             <option value="NECKSKINR15">Neck Skin 40G R15</option>
                             <option value="BBSKINF15">BB SKIN 35G F15</option>
                             <option value="GZ40G">Gizzard 40G S18</option>
@@ -294,6 +295,7 @@
         const BREAKDOWN_HISTORY_KEY = 'yakitori-breakdown-history';
         const lineTargets = {
             BBSKINR12: 120,
+            BBSKINR15: 120,
             NECKSKINR15: 120,
             BBSKINF15: 120,
             BL23G_M1: 130,
@@ -311,6 +313,10 @@
             BBSKINR12: {
                 A: 'BBSKINR12_DataLog_Shift A',
                 B: 'BBSKINR12_DataLog_Shift B'
+            },
+            BBSKINR15: {
+                A: 'BBSKINR15_DataLog_Shift A',
+                B: 'BBSKINR15_DataLog_Shift B'
             },
             NECKSKINR15: {
                 A: 'NECKSKINR15_Datalog_Shift A',

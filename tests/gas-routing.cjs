@@ -8,6 +8,7 @@ const routes = [
     ['GZ30G', 'GZ30gR15_DataLog', 'GZ30gR15_ShiftB_DataLog', 69],
     ['GZ40G', 'GZ40gS18_DataLog', 'GZ40gS18_ShiftB_DataLog', 84],
     ['BBSKINR12', 'BBSKINR12_DataLog_Shift A', 'BBSKINR12_DataLog_Shift B', 120],
+    ['BBSKINR15', 'BBSKINR15_DataLog_Shift A', 'BBSKINR15_DataLog_Shift B', 120],
     ['BBSKINF15', 'BBSKINF15_Datalog_Shift A', 'BBSKINF15_Datalog_Shift B', 120],
     ['NECKSKINR15', 'NECKSKINR15_Datalog_Shift A', 'NECKSKINR15_Datalog_Shift B', 120]
 ];

@@ -93,6 +93,11 @@ var BBSKIN_R12_SHIFT_A_SHEET = "BBSKINR12_DataLog_Shift A";
 var BBSKIN_R12_SHIFT_B_SHEET = "BBSKINR12_DataLog_Shift B";
 var ADDITIONAL_SKIN_SPREADSHEET_ID = "1o1dAQCU6mp43qzJcgst2wn5xH5-ILjMZ4nqrO5Txjhg";
 var ADDITIONAL_SKIN_LINES = {
+  BBSKINR15: {
+    targetProductivity: 120,
+    shiftA: "BBSKINR15_DataLog_Shift A",
+    shiftB: "BBSKINR15_DataLog_Shift B"
+  },
   NECKSKINR15: {
     targetProductivity: 120,
     shiftA: "NECKSKINR15_Datalog_Shift A",

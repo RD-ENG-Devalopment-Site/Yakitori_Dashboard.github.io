@@ -3,7 +3,7 @@
     const client = window.BreakdownClient, domain = window.BreakdownDomain;
     const page = document.body.dataset.breakdownPage;
     const $ = id => document.getElementById(id);
-    const products = { BL23G_M1:'BL 23G R15 (M1)', BL23G_M2:'BL 23G R15 (M2)', BBSKINR12:'BB SKIN 25G R12', NECKSKINR15:'Neck Skin 40G R15', BBSKINF15:'BB SKIN 35G F15', GZ40G:'Gizzard 40G S18', GZ30G:'Gizzard 30G R15' };
+    const products = { BL23G_M1:'BL 23G R15 (M1)', BL23G_M2:'BL 23G R15 (M2)', BBSKINR12:'BB SKIN 25G R12', BBSKINR15:'BB SKIN 30G R15', NECKSKINR15:'Neck Skin 40G R15', BBSKINF15:'BB SKIN 35G F15', GZ40G:'Gizzard 40G S18', GZ30G:'Gizzard 30G R15' };
     let records = [], current = null, operation = null, busy = false, layouts = new Map(), readSequence = 0;
     const draftKey = page === 'detail' ? 'detail:' + new URLSearchParams(location.search).get('id') : 'report';
     function element(tag, text) { const node = document.createElement(tag); if (text !== undefined) node.textContent = String(text ?? '—'); return node; }
